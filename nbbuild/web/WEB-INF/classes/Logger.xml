@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="qcc.entity.LoggerEntity" table="users">
+		<id name="userId" type="string" unsaved-value="null">
+			<column name="Users_UserID" not-null="true"/>
+		</id>
+		<property name="password" column="Users_Password"/>
+	<property name="clientCode" column="Users_Client_Code"/>
+	</class>
+</hibernate-mapping>

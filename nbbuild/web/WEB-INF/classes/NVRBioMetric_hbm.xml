@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.NVRBioMetric_Actionform" table="tbl_transaction">
+	 <id name="id" column="id" type="integer">
+	 <generator class="identity"></generator></id>
+	 <property name="uniqueid" column="unique_id" type="string"/> 
+	 <property name="biouserID" column="user_id" type="string"/> 
+	 <property name="bioTransType" column="Trans_type" type="string"/> 
+	 
+   </class>
+
+
+</hibernate-mapping>

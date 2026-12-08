@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.form.SBAccount" table="SB_Online_Accountopening">
+                <id name="userreferenceNumber" type="java.lang.Long" column="UserReferenceNumber" >
+                    <generator class="native"/>
+                </id>
+                <property name="CustomerID" column="CustomerID" type="java.lang.Long"/>
+                <property name="customerIc" column="CustomerIc" type="string"/>
+                <property name="date" column="DateTime" type="string"/>
+                
+                <property name="customershortName" column="CustomershortName" type="string"/>
+                <property name="prefix" column="Title" type="string"/>
+                <property name="firstName" column="FirstName" type="string"/>
+                <property name="middleName" column="MiddleName" type="string"/>
+                <property name="lastName" column="LastName" type="string"/>
+                <property name="dateOfBirth" column="Date_Of_Birth" type="string"/>
+                <property name="sex" column="Gender" type="string"/>
+                <property name="profession" column="Profession" type="string"/>
+                <property name="religion" column="Religion" type="string"/>
+                <property name="maritalStatus" column="MaritalStatus" type="string"/>	
+                
+                <property name="custMobile" column="Mobile_Number" type="string"/>
+                <property name="custPhone" column="Alternate_Phone_No" type="string"/>
+                <property name="emailID" column="Email_ID" type="string"/>
+                  
+                <property name="custAddress1" column="Address1" type="string"/>
+                <property name="custAddress2" column="Address2" type="string"/>
+                <property name="custAddress3" column="Address3" type="string"/>
+                <property name="custCity" column="City" type="string"/>
+                <property name="custState" column="State" type="string"/>
+                <property name="zipcode" column="PIN_Code" type="string"/>
+                <property name="branchCode" column="BranchCode" type="string"/>
+                <property name="productCode" column="Product_Type" type="string"/>
+                <property name="stateCode" column="StateCode" type="string"/>
+                <property name="districtCode" column="DistrictCode" type="string"/>
+                <property name="subdistrictCode" column="SubdistrictCode" type="string"/>
+                <property name="villageCode" column="VillageCode" type="string"/>
+                
+                <property name="AadhaarNumber" column="Aadhaar_Number" type="string"/>
+                <property name="PANCard" column="PAN_Number" type="string"/>
+                <property name="voterID" column="Voter_ID" type="string"/>
+                <property name="passport" column="Passport_Number" type="string"/>
+                <property name="drivingLicense" column="Driving_License" type="string"/>
+<!--                <property name="IDCard" column="IDCard_Type" type="string"/>
+                <property name="otherDocID" column="OtherDoc_ID" type="string"/>-->
+                
+                <property name="SameIDFrAddrProof" column="Same_As_IDProof" type="string"/>
+                <property name="TelephoneBill" column="Telephone_Bill" type="string"/>
+                <property name="BankStatement" column="BankStatement" type="string"/>
+                <property name="ElectricityBill" column="Electricity_Bill" type="string"/>
+                <property name="RationCard" column="RationCard" type="string"/>
+                <property name="EmployeeLetter" column="EmployeeLetter" type="string"/>
+                <property name="LetterFromPub" column="LetterFrom_Public_Authority" type="string"/>
+                <property name="OthersDocAddr" column="Other_Addr_Proof" type="string"/>
+                
+                <property name="accountopenstatus" column="AccountOpenstatus" type="string"/>
+                <property name="dedupCheck" column="DedupCheck" type="string"/>
+                <property name="dedupStatus" column="DedupStatus" type="string"/>
+                <property name="externalreferencenumber" column="Externalreferencenumber" type="string"/>
+                <!--<property name="CustomerID" column="Bank_CustomerID" type="java.lang.Long"/>-->
+                <property name="accountnumber" column="Accountnumber" type="string"/>
+                <property name="cust_ekyc_mobileNo" column="cust_ekyc_mobileNo" type="string"/>
+                <property name="currentAddress1" column="CurrentAddress1" type="string"/>
+                <property name="currentAddress2" column="CurrentAddress2" type="string"/>
+                <property name="currentAddress3" column="CurrentAddress3" type="string"/>
+                <property name="currentCity" column="CurrentCity" type="string"/>
+                <property name="permanentaddrs_sameas_currentaddrs" column="Permanentaddrs_sameas_currentaddrs" type="string"/>
+                <property name="selfDeclaration" column="SelfDeclaration" type="string"/>
+   
+	</class>
+</hibernate-mapping>

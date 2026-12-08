@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.Master_TxionLimitForm" table="Master_TxionLimit" lazy="false">
+            <id name="id" type="integer" unsaved-value="null" >
+                <column name="id" not-null="true"/>
+            </id>
+            
+<!--                <id name="serviceProvider" type="string" unsaved-value="null" >
+			<column name="Bank_Associated" not-null="true" />
+		</id>-->
+                
+		<property name="perDay" column="Per_Day" type="integer"/> 
+		<property name="perWeek" column="Per_Week"  type="integer"/> 
+		<property name="permonth" column="Per_month" type="integer"/> 
+		<property name="noOfTxionDay" column="NoOfTxion_Day" type="integer"/> 
+		<property name="mintxion" column="Min_txion"  type="integer"/> 
+		<property name="maxtxion" column="Max_txion" type="integer"/> 
+		<!--<property name="id" column="id" type="integer"/>--> 
+                <property name="serviceProvider" column="Bank_Associated" type="string" />
+                <property name="transTypes" column="Trans_Types" type="string" />
+        
+        
+	</class>
+</hibernate-mapping>

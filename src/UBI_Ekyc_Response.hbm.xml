@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.ubiekyc.model.EkycResponse" table="UBI_Ekyc_Response">
+                <id name="request_Id" type="java.lang.Long" column="Request_Id" >
+                </id>
+                <property name="Name" column="Name" type="string"/>
+                <property name="Gender" column="Gender" type="string"/>
+                <property name="DOB" column="DOB" type="string"/>
+                
+                <property name="PhoneNumber" column="PhoneNumber" type="string"/>
+                <property name="FatherName" column="FatherName" type="string"/>
+                <property name="District" column="District" type="string"/>
+                <property name="SubDistrict" column="SubDistrict" type="string"/>
+                <property name="Street" column="Street" type="string"/>
+                <property name="House" column="House" type="string"/>
+                <property name="PostalCode" column="PostalCode" type="string"/>
+                <property name="PostOffice" column="PostOffice" type="string"/>
+                <property name="State" column="State" type="string"/>
+                <property name="Photo" column="Photo" type="string"/>	
+                
+                <property name="code" column="code" type="string"/>
+                <property name="ResponseCode" column="ResponseCode" type="string"/>
+                <property name="ResponseMsg" column="ResponseMsg" type="string"/>
+                  
+                <property name="TransDatetime" column="TransDatetime" type="string"/>
+                
+	</class>
+</hibernate-mapping>

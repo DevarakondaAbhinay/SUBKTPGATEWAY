@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated Dec 5, 2016 12:36:38 AM by Hibernate Tools 3.4.0.CR1 -->
+<hibernate-mapping>
+    <class name="com.subk.form.LoanPreacquisition" table="LoanPreacquisition">
+        <id name="applicationId" type="java.lang.Long">
+            <column name="ApplicationId" />
+            <generator class="assigned" />
+<!--            <generator class="foreign">
+				<param name="property">employee</param>
+			</generator>-->
+        </id>
+        <property name="createdDatetime" type="java.lang.String">
+            <column name="CreatedDatetime" />
+        </property>
+        <property name="applicantName" type="java.lang.String">
+            <column name="ApplicantName" />
+        </property>
+		 <property name="cus_MobileNo" type="java.lang.String">
+            <column name="MobileNo" />
+        </property>
+        <property name="address" type="java.lang.String">
+            <column name="Address" />
+        </property>
+        <property name="loanAmount" type="java.lang.String">
+            <column name="LoanAmount" />
+        </property>
+        <property name="loanPurpose" type="java.lang.String">
+            <column name="SubkLoanPurpose" />
+        </property>
+        <property name="EMI" type="java.lang.String">
+            <column name="EquatedWeeklyInstalment" />
+        </property>
+        <property name="CibilId" type="java.lang.String">
+            <column name="CibilId" />
+        </property>
+
+<!--        <one-to-one name="loanOrigination" class="com.subk.form.LoanOrigination" constrained="true">
+            <column name="ApplicationId" />
+        </one-to-one>-->
+        <one-to-one name="loanOrigination" class="com.subk.form.LoanOrigination"
+			constrained="true"></one-to-one>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.BCOProfile" table="BCO_Profile">
+		<id name="bcoMobile" type="string" unsaved-value="null">
+			<column name="BCO_MobileNo" not-null="true"/>
+		</id>
+		<property name="bcoID" column="BCO_ID" /> 
+		<property name="bcoName" column="BCO_Name" type="string"/>
+		<property name="agentId" column="Agent_ID" type="string"/>               
+                <property name="terminalId" column="TerminalID" type="string"/>
+                <property name="terminalLoc" column="TerminalLoc" type="string"/>
+                
+	</class>
+</hibernate-mapping>

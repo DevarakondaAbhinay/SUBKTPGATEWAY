@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.BCOAlertResponseHistory" table="BCO_Alert_Response_History">
+		<id name="messageId" unsaved-value="null" >
+			<column name="Message_Id" not-null="true" />
+			<generator class="assigned" />
+		</id>
+                <property name="responseDateTime" column="Response_DateTime" type="string"/>
+                <property name="response" column="Response" type="string"/>	
+	</class>
+	
+</hibernate-mapping>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.ISORequestForm" table="ISO_Request">
+		<id name="stn" type="long" unsaved-value="null">
+			<column name="STN" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>
+		<property name="ser1" column="CATI_Ser1" type="string"/> 
+		<property name="transNumber" column="TransNumber" type="long"/> 
+		
+	</class>
+	
+</hibernate-mapping>

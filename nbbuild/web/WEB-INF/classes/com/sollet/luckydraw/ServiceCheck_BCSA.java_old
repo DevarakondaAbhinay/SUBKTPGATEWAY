@@ -1,0 +1,47 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.sollet.luckydraw;
+import com.uniphore.util.getCustAccNo;
+import java.sql.*;
+import org.apache.log4j.Logger;
+
+/**
+ *
+ * @author 1033
+ */
+public class ServiceCheck_BCSA {
+
+    public boolean serviceCheck(String bcoMobile, String servType, Logger logger) throws SQLException {
+        logger.info("Reached ServiceCheck_BCSA");
+        Connection con = null;
+        CallableStatement csmt = null;
+        getCustAccNo conObj=new getCustAccNo();
+        try {
+            con = conObj.getConnetion();
+            logger.info("Calling ServiceCheck_BCSA(?,?,?) with input params bcoMobile: "+bcoMobile+"--service type :"+servType);
+            csmt = con.prepareCall("{ call ServiceCheck_BCSA(?,?,?)}");
+            csmt.setString(1, bcoMobile);
+            csmt.setString(2, servType);
+            csmt.registerOutParameter(3, java.sql.Types.VARCHAR);
+            csmt.executeUpdate();
+            logger.info("Result after calling ServiceCheck_BCSA proc "+csmt.getString(3));
+            if (csmt.getString(3).equalsIgnoreCase("yes")) {
+                logger.info("Return value from serviceCheck method as true");
+                return true;
+            } else {
+                logger.info("Return value from serviceCheck method as false");
+                return false;
+            }
+        } catch (Exception e) {
+            logger.error("Exception occured at ServiceCheck:serviceChk method " + e);
+            logger.info("Return value from serviceCheck method as false");
+            return false;
+        }
+        finally{
+           conObj.closeConnection(con); 
+        }
+
+    }
+}

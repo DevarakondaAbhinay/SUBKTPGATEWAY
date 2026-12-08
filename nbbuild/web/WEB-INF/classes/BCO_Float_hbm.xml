@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.BCOFloatForm" table="BCO_Float">
+		<id name="bcoID" type="long" unsaved-value="null">
+			<column name="BCO_ID" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>
+		<property name="currentFloatAmount" column="CurrentFloat_Amount" /> 
+		<property name="allowedFloat" column="Allowed_Float"  update="false"/>
+		<property name="depositAmount" column="Deposit_Amount" /> 
+                <property name="updatedDateTime" column="Updated_DateTime" /> 
+                <property name="lastTransID" column="Last_TransID" /> 
+                <property name="lastFloatAmount" column="Last_FloatAmount" /> 
+                <property name="perDay" column="Per_day_limit" /> 
+                <property name="maxtxion" column="Per_trans_limit" /> 
+                <property name="userID" column="User_id" /> 
+                
+	</class>
+	
+</hibernate-mapping>

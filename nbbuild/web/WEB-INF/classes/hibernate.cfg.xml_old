@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration
+PUBLIC "-//Hibernate/Hibernate Configuration DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+	<session-factory>
+		<!-- property name="hibernate.dialect">org.hibernate.dialect.DB2Dialect</property>
+	  	<property name="transaction.manager_lookup_class">org.hibernate.transaction.WebSphereTransactionManagerLookup</property>
+		<property name="hibernate.transaction.factory_class">org.hibernate.transaction.JTATransactionFactory</property>
+	    <property name="jta.UserTransaction">java:comp/UserTransaction</property-->
+	    
+	    <property name="hibernate.dialect">org.hibernate.dialect.SQLServerDialect</property>
+<!-- <property name="hibernate.connection.pool_size">10</property>-->
+ <property name="hibernate.connection.pool_size">100</property>
+	    <!--property name="transaction.manager_lookup_class">org.hibernate.transaction.WebSphereTransactionManagerLookup</property-->
+<!--		property name="hibernate.connection.driver_class">oracle.jdbc.driver.OracleDriver</property>
+		<property name="hibernate.connection.url">jdbc:oracle:thin:@10.128.3.201:1521:c1ssoddb</property>
+		<property name="hibernate.connection.username">c1s</property>
+		<property name="hibernate.connection.password">chennai123</property -->
+		 
+	    <!-- following mapping files have a dependendy on  -->
+	    <!-- 'jbpm-identity-{version}.jar', mapping files  -->
+	    <!-- of the pluggable jbpm identity component.     -->
+	    <!-- comment out the following 3 lines if you don't-->
+	    <!-- want to use the default jBPM identity mgmgt   -->
+	    <!-- component                                     -->
+	
+		<!-- <mapping resource="Registration.xml"/>-->
+	<mapping resource="Customer_hbm.xml"/>		
+        <mapping resource="BCORegistration_hbm.xml"/>
+	<mapping resource="Login.xml"/>
+	<mapping resource="NVRBioMetric_hbm.xml"/>
+	<mapping resource="SubkConfig.xml"/>
+	<mapping resource="SubkMapServer.xml"/>
+	<mapping resource="TransactionDetails.xml"/>
+	<mapping resource="UCIDTransDetails.xml"/>
+	<mapping resource="STAN.xml"/>
+	<mapping resource="Outdial_hbm.xml"/>
+	<mapping resource="ISORequest_hbm.xml"/>
+	<mapping resource="BCO_Float_hbm.xml"/>
+	<mapping resource="Master_TxionLimit.xml"/>
+	<mapping resource="Customer_LimitAmt.xml"/>
+	<mapping resource="ResponseCode.xml"/>
+	<mapping resource="StaffEmpAccess.xml"/>
+	<mapping resource="CusFPReg.xml"/>
+	<mapping resource="ErrorUCIDTransDetails.xml"/>
+	<mapping resource="OXIDTHProvider.xml"/>
+	</session-factory>
+</hibernate-configuration>

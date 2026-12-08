@@ -1,0 +1,576 @@
+
+<%@page import="com.subk.util.ParseInputStream"%>
+<%@page import="org.apache.log4j.Logger"%>
+<%@page import="com.subk.dao.TransactionDao"%>
+<%@page import="com.subk.dao.BCOProfileDao"%>
+<%@page import="com.subk.validator.BcoFpValidator"%>
+<%@page import="com.uniphore.util.ResourceBundleObject"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="java.util.List"%>
+<%@page import="com.subk.util.BcoServices"%>
+<%@page import="com.subk.dao.BcoServicesDao"%>
+<%@page import="com.uniphore.base64Coder.Base64Coder"%>
+<%@page import="java.util.ResourceBundle"%>
+<%@page import="org.w3c.dom.Node"%>
+<%@page import="org.w3c.dom.NodeList"%>
+<%@page import="java.io.InputStream"%>
+<%@page import="sun.misc.BASE64Decoder"%>
+<%@page import="javax.xml.transform.OutputKeys"%>
+<%@page import="javax.xml.transform.dom.DOMSource"%>
+<%@page import="java.io.StringWriter"%>
+<%@page import="javax.xml.transform.Transformer"%>
+<%@page import="javax.xml.transform.TransformerFactory"%>
+<%@page import="javax.xml.transform.stream.StreamResult"%>
+<%@page import="java.io.IOException"%>
+<%@page import="java.io.OutputStream"%>
+<%@page import="java.io.PrintWriter"%>
+<%@page import="org.w3c.dom.Text"%>
+<%@page import="javax.xml.parsers.DocumentBuilder"%>
+<%@page import="javax.xml.parsers.DocumentBuilderFactory"%>
+<%@page import="org.w3c.dom.Element"%>
+<%@page import="org.w3c.dom.Document"%>
+<%@page import="javax.xml.parsers.ParserConfigurationException"%>
+<%@page import="java.util.Vector"%>
+<%@page import="java.util.Date"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+
+<%!    int resultset_length = 0;
+    Vector ServiceName = null;
+    String xmlString = null;
+    String mobile_num = null;
+    String bcoUUID = null;
+    String Version = null;
+    /*   String[] ServiceList={"Cash Deposit","Cash Withdrawal","ACC to ACC","Balance Enquiry",
+     "Registration","Mini Statement","Mobile Top Up","DTH Top Up"}; */
+    String serviceString = null;
+    Vector serv_List = null;
+    Vector availBCOServices = null;
+    String bank_id = null;
+    String UUID_resetCode = "0";
+    // ip config
+    Vector Mis_IP = null;
+    Vector Trans_IP = null;
+    Vector FP_IP = null;
+    boolean hasFIServices;
+    String mobileOs = null;
+    String fingerprint = null;
+    Logger logger = null;
+
+%>
+<%
+
+    logger = Logger.getLogger(BcoServices.class);
+    logger.info("------ BCO services checking ------");
+    InputStream iStream = request.getInputStream();
+
+    String parsedString = readXML(iStream);
+    logger.info("Input request:" + parsedString);
+    String[] splitted_String = splitString(parsedString, '!');
+    String mobile_num_string = splitted_String[0];
+    mobileOs = splitted_String[3];
+    fingerprint = splitted_String[4];
+
+    // System.out.println("encoded mobile string: " + mobile_num_string);
+    mobile_num = Base64Coder.decodeString(mobile_num_string);
+    logger.info("Bco mobile:" + mobile_num);
+
+    serviceString = splitted_String[1];
+
+    // System.out.println("encoded service string: " + serviceString);
+    String decodedString = Base64Coder.decodeString(serviceString);
+    logger.info("Services:" + decodedString);
+    // System.out.println("decoded service string: " + decodedString);
+
+    String[] both = splitString(decodedString, '#');
+    serv_List = new Vector();
+
+    for (int i = 0; i < both.length; i++) {
+        String[] splitted = splitString(both[i], '!');
+        for (int j = 1; j < splitted.length; j++) {
+            serv_List.addElement(splitted[j]);
+        }
+    }
+    logger.info("Request service:" + serv_List);
+
+    String uuid_string = splitted_String[2];
+
+    // System.out.println("encoded uuid string: " + uuid_string);
+    bcoUUID = Base64Coder.decodeString(uuid_string);
+    logger.info("uuid:" + bcoUUID);
+    // System.out.println("decoded uuid string: " + bcoUUID);
+
+    //create response xml document
+    createDocument();
+
+%>
+<%!    public String readXML(InputStream is) {
+        String parsed = null;
+        try {
+            HashMap map = new ParseInputStream().parseByDom(is);
+            String bcMobile = (String) map.get("BCOMOBILE");
+            String services = (String) map.get("SERVICES");
+            String uuid = (String) map.get("UUID");
+            String os = (String) map.get("OS");
+            String fp = (String) map.get("BIO_DATA");
+            parsed = bcMobile + "!" + services + "!" + uuid + "!" + os + "!" + fp;
+            return parsed;
+
+            /*    DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+             DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
+             Document doc = docBuilder.parse(is);
+             doc.getDocumentElement().normalize();
+             NodeList firstNameList = doc.getElementsByTagName("BCOMOBILE");
+             Element firstNameElement = (Element) firstNameList.item(0);
+             NodeList textFNList = firstNameElement.getChildNodes();
+             String str = ((Node) textFNList.item(0)).getNodeValue().toString();
+             NodeList firstNameList1 = doc.getElementsByTagName("SERVICES");
+             Element firstNameElement1 = (Element) firstNameList1.item(0);
+             NodeList textFNList1 = firstNameElement1.getChildNodes();
+             String str1 = ((Node) textFNList1.item(0)).getNodeValue().toString();
+             NodeList firstNameList2 = doc.getElementsByTagName("UUID");
+             Element firstNameElement2 = (Element) firstNameList2.item(0);
+             NodeList textFNList2 = firstNameElement2.getChildNodes();
+             String str2 = ((Node) textFNList2.item(0)).getNodeValue().toString();
+             parsed = str + "!" + str1 + "!" + str2;
+             String str3 = null;
+             try {
+             NodeList firstNameList3 = doc.getElementsByTagName("OS");
+             Element firstNameElement3 = (Element) firstNameList3.item(0);
+             NodeList textFNList3 = firstNameElement3.getChildNodes();
+             str3 = ((Node) textFNList3.item(0)).getNodeValue().toString();
+             } catch (Exception e) {
+             System.out.println("Ex:" + e.getMessage());
+             }
+             parsed += "!" + str3;
+             String str4 = null;
+             try {
+             NodeList firstNameList4 = doc.getElementsByTagName("BIO_DATA");
+             Element firstNameElement4 = (Element) firstNameList4.item(0);
+             NodeList textFNList4 = firstNameElement4.getChildNodes();
+             str4 = ((Node) textFNList4.item(0)).getNodeValue().toString();
+             } catch (Exception e) {
+             System.out.println("Ex:" + e.getMessage());
+             }
+             parsed += "!" + str4;
+             */
+
+//            System.out.println("Inputdata:"+parsed);
+
+        } catch (Exception err) {
+            System.out.println("Read XML Exception: " + err.getMessage());
+        }
+        return parsed;
+    }
+%>
+<%! public static String[] splitString(String str, char separatorChar) {
+        if (str == null) {
+            return null;
+        }
+        int len = str.length();
+        if (len == 0) {
+            return null;
+        }
+        Vector list = new Vector();
+        int i = 0;
+        int start = 0;
+        boolean match = false;
+        while (i < len) {
+            if (str.charAt(i) == separatorChar) {
+                if (match) {
+                    list.addElement(str.substring(start, i).trim());
+                    match = false;
+                }
+                start = ++i;
+                continue;
+            }
+            match = true;
+            i++;
+        }
+        if (match) {
+            list.addElement(str.substring(start, i).trim());
+        }
+        String[] arr = new String[list.size()];
+        list.copyInto(arr);
+        return arr;
+    }
+%>
+
+<%! Document dom = null;
+    Element subkRoot = null;
+
+    private void createDocument() {
+        //  // System.out.println("Create Document");
+        //get an instance of factory
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        try {
+            //get an instance of builder
+            DocumentBuilder db = dbf.newDocumentBuilder();
+
+            //create an instance of DOM
+            dom = db.newDocument();
+
+            // System.out.println("add Document");
+            //add subkRoot
+            subkRoot = dom.createElement("SubK-OTA");
+
+            /*
+             //add headerRoot
+             Element headerRoot = dom.createElement("Header");
+             Date d = new Date();
+             headerRoot.appendChild(createTextElement("Created-On", d.toString()));
+             // headerRoot.appendChild(createTextElement("Version", "1.0"));                     
+             subkRoot.appendChild(headerRoot);
+             */
+
+            //check UUID validation for BCO
+
+            String bcoValidation = new BcoServices().checkBcoUUID(mobile_num, bcoUUID);
+            TransactionDao tDao = new TransactionDao();
+            boolean isBiometricLogin = false;
+            if (bcoValidation.equalsIgnoreCase("SUCCESS")) {
+                try {
+                    int bcoId = tDao.getBcoId(mobile_num);
+                    BCOProfileDao bDao = new BCOProfileDao();
+                    if (bDao.isBioAuthEnabled(bcoId)) {
+                        isBiometricLogin = true;
+                        if (fingerprint == null || fingerprint.equalsIgnoreCase("null")) {
+                            Element servicesBinary = dom.createElement("STATUS");
+                            servicesBinary.appendChild(dom.createTextNode("S5"));
+                            subkRoot.appendChild(servicesBinary);
+
+                            Element servicesBinary2 = dom.createElement("REASON");
+                            servicesBinary2.appendChild(dom.createTextNode("BC Fp missing"));
+                            subkRoot.appendChild(servicesBinary2);
+                            dom.appendChild(subkRoot);
+                            printXML();
+                            return;
+                        } else {
+                            String req = "";
+                            String fpVerification = new BcoFpValidator().isValidFP(mobile_num, fingerprint);
+                            if (!fpVerification.equalsIgnoreCase("SUCCESS")) {
+                                Element servicesBinary = dom.createElement("STATUS");
+                                servicesBinary.appendChild(dom.createTextNode("S5"));
+                                subkRoot.appendChild(servicesBinary);
+
+                                Element servicesBinary2 = dom.createElement("REASON");
+                                servicesBinary2.appendChild(dom.createTextNode(fpVerification));
+                                subkRoot.appendChild(servicesBinary2);
+                                dom.appendChild(subkRoot);
+                                printXML();
+                                return;
+                            } else {
+                                Element servicesBinary = dom.createElement("STATUS");
+                                servicesBinary.appendChild(dom.createTextNode("00"));
+                                subkRoot.appendChild(servicesBinary);
+                                Element servicesBinary2 = dom.createElement("REASON");
+                                servicesBinary2.appendChild(dom.createTextNode("SUCCESS"));
+                                subkRoot.appendChild(servicesBinary2);
+//                                dom.appendChild(subkRoot);
+                            }
+
+
+                        }
+                    } else {
+                        Element servicesBinary = dom.createElement("STATUS");
+                        servicesBinary.appendChild(dom.createTextNode("00"));
+                        subkRoot.appendChild(servicesBinary);
+                        Element servicesBinary2 = dom.createElement("REASON");
+                        servicesBinary2.appendChild(dom.createTextNode("SUCCESS"));
+                        subkRoot.appendChild(servicesBinary2);
+                    }
+
+                } catch (Exception e) {
+                    System.out.println("Ex:" + e.getMessage());
+                    Element servicesBinary = dom.createElement("STATUS");
+                    servicesBinary.appendChild(dom.createTextNode("S5"));
+                    subkRoot.appendChild(servicesBinary);
+
+                    Element servicesBinary2 = dom.createElement("REASON");
+                    servicesBinary2.appendChild(dom.createTextNode("Unable to veify bc finger print"));
+                    subkRoot.appendChild(servicesBinary2);
+                    dom.appendChild(subkRoot);
+                    printXML();
+                    return;
+                }
+
+                //send bco valid response
+                Element bco_status_Tag = dom.createElement("BCOVALIDATION");
+                bco_status_Tag.setAttribute("STATUS", "00");
+                subkRoot.appendChild(bco_status_Tag);
+
+                //get bank ID
+
+                bank_id = tDao.getBankId(tDao.getBCOBank(mobile_num));
+                // System.out.println("Retrieved Bank ID: " + bank_id);
+
+                //get version
+                Version = new BcoServicesDao().getBuildVersion();
+                // System.out.println("before checking version length: " + Version);
+                if (Version.length() == 1) {
+                    Version = "0" + Version;
+                }
+                // System.out.println("Version: " + Version);
+
+                //add Services binary
+                addBinary();
+
+                //add default IP
+                addDefaultIP();
+
+                //add IP configurations for available services
+                addIPConfig();
+
+                //add FISwitch banks
+//                addFI_Switch_Banks();
+
+                //add upgrade tag
+                addUpgrade();
+
+                //add servicedown details
+                addserviceDownDetails(bank_id);
+
+                //Code to save login request in DB
+                try {
+                    String bcoId = String.valueOf(tDao.getBcoId(mobile_num));
+                    boolean rslt = false;
+                    if (isBiometricLogin) {
+                        rslt = new BcoServicesDao().saveLoginDetails(Integer.valueOf(bcoId), mobileOs, "Biometric");
+                    } else {
+                        rslt = new BcoServicesDao().saveLoginDetails(Integer.valueOf(bcoId), mobileOs, "Normal");
+                    }
+
+                    logger.info("Audit details save status:" + rslt);
+                } catch (Exception e) {
+                  logger.error("Exception while save loginAudit:" + e.getMessage());
+                }
+
+            } else {
+                //send bco invalid response
+                Element bco_status_Tag = dom.createElement("BCOVALIDATION");
+                bco_status_Tag.setAttribute("STATUS", "01");
+                subkRoot.appendChild(bco_status_Tag);
+
+
+                Element servicesBinary = dom.createElement("STATUS");
+                servicesBinary.appendChild(dom.createTextNode("S5"));
+                subkRoot.appendChild(servicesBinary);
+
+                Element servicesBinary2 = dom.createElement("REASON");
+                servicesBinary2.appendChild(dom.createTextNode(bcoValidation));
+                subkRoot.appendChild(servicesBinary2);
+
+            }
+
+            dom.appendChild(subkRoot);
+
+            // printToFile();
+            printXML();
+        } catch (ParserConfigurationException pce) {
+            System.out.println("Error while trying to instantiate DocumentBuilder " + pce);
+            System.exit(1);
+        }
+
+    }
+%>
+
+
+
+
+<%! public void addBinary() {
+        Element servicesBinary = dom.createElement("OTAServices");
+        String binaryString = getBinary();
+        //   Text binaryText = dom.createTextNode("0111110101"); 
+        Text binaryText = dom.createTextNode(binaryString);
+        servicesBinary.appendChild(binaryText);
+        subkRoot.appendChild(servicesBinary);
+    }
+%>
+<%! private String getBinary() {
+        String binary = null;
+        try {
+            binary = Version;
+            Vector avail_services = new Vector();
+            Vector avail_Mis_IP = new Vector();
+            Vector avail_Trans_IP = new Vector();
+            Vector avail_FP_IP = new Vector();
+
+            availBCOServices = new Vector();
+            Mis_IP = new Vector();
+            Trans_IP = new Vector();
+            FP_IP = new Vector();
+
+            BcoServicesDao serDao = new BcoServicesDao();
+            List availableList = serDao.getServicesMappedToBco(mobile_num);
+
+            if (!availableList.isEmpty()) {
+                for (int i = 0; i < availableList.size(); i++) {
+                    HashMap map = (HashMap) availableList.get(i);
+//                    String serviceName = (String) map.get("SERVICE_NAME");
+//                    String serRefNo = serDao.getServiceRefNo(serviceName);
+                    String serRefNo = (String) map.get("SERVICE_REF");
+                    if (serRefNo != null) {
+                        avail_services.addElement(serRefNo);
+                        avail_Mis_IP.addElement((String) map.get("SSM_Mis_IP"));
+                        avail_Trans_IP.addElement((String) map.get("SSM_Trans_IP"));
+                        avail_FP_IP.addElement((String) map.get("SSM_FP_IP"));
+                    }
+                }
+            }
+
+            for (int i = 0; i < serv_List.size(); i++) {
+                String available_srv = serv_List.elementAt(i).toString();
+                if (avail_services.contains(available_srv)) {
+                    availBCOServices.addElement(available_srv);
+                    Mis_IP.addElement(avail_Mis_IP.elementAt(avail_services.indexOf(available_srv)));
+                    Trans_IP.addElement(avail_Trans_IP.elementAt(avail_services.indexOf(available_srv)));
+                    FP_IP.addElement(avail_FP_IP.elementAt(avail_services.indexOf(available_srv)));
+                    binary = binary + "1";
+                } else {
+                    binary = binary + "0";
+                }
+            }
+        } catch (Exception ex) {
+            System.out.println("Error generating binary number: " + ex.getMessage());
+        }
+        System.out.println("getBinary:" + binary);
+        return binary;
+    }
+%>
+<%! private void addDefaultIP() {
+        try {
+            // System.out.println("in add default IP");
+            ResourceBundle rb2 = ResourceBundleObject.getInstance();
+            Element Def_IP_Tag = dom.createElement("DefaultAccessIP");
+            Def_IP_Tag.setAttribute("DefaultIP", rb2.getString("defaultIP").trim());
+            subkRoot.appendChild(Def_IP_Tag);
+        } catch (Exception ex) {
+            System.out.println("error adding default IP: " + ex.getMessage());
+        }
+    }
+%>
+<%! private void addIPConfig() {
+        // System.out.println("in addIPConfig");
+
+        try {
+            ResourceBundle rb2 = ResourceBundleObject.getInstance();
+            int availServLength = availBCOServices.size();
+            // System.out.println("lengthhhhh: " + availServLength);
+            for (int i = 0; i < availServLength; i++) {
+//                System.out.println(availBCOServices.elementAt(i) + "-->" + Mis_IP.elementAt(i) + ","
+//                        + Trans_IP.elementAt(i) + "," + FP_IP.elementAt(i));
+                Element IP_Tag = dom.createElement("AccessIP");
+                IP_Tag.setAttribute("ServRef", availBCOServices.elementAt(i).toString());
+                if (Mis_IP.elementAt(i) != null) {
+                    if (Mis_IP.elementAt(i).toString().equalsIgnoreCase("")
+                            || Mis_IP.elementAt(i).toString().equalsIgnoreCase("NULL")) {
+//                        System.out.println("No Mis_IP ");
+                        IP_Tag.setAttribute("Mis_IP", rb2.getString("defaultMisIP").trim());
+                    } else {
+                        IP_Tag.setAttribute("Mis_IP", Mis_IP.elementAt(i).toString().trim());
+                    }
+                } else {
+//                    System.out.println("No Mis_IP ");
+                    IP_Tag.setAttribute("Mis_IP", rb2.getString("defaultMisIP").trim());
+                }
+                if (Trans_IP.elementAt(i) != null) {
+                    if (Trans_IP.elementAt(i).toString().equalsIgnoreCase("")
+                            || Trans_IP.elementAt(i).toString().equalsIgnoreCase("NULL")) {
+//                        System.out.println("No Trans_IP ");
+                        IP_Tag.setAttribute("Trans_IP", rb2.getString("defaultTransIP").trim());
+                    } else {
+                        IP_Tag.setAttribute("Trans_IP", Trans_IP.elementAt(i).toString().trim());
+                    }
+                } else {
+//                    System.out.println("No Trans_IP ");
+                    IP_Tag.setAttribute("Trans_IP", rb2.getString("defaultTransIP").trim());
+                }
+                if (FP_IP.elementAt(i) != null) {
+                    if (FP_IP.elementAt(i).toString().equalsIgnoreCase("")
+                            || FP_IP.elementAt(i).toString().equalsIgnoreCase("NULL")) {
+//                        System.out.println("No FP_IP ");
+                        IP_Tag.setAttribute("FP_IP", rb2.getString("defaultFPIP").trim());
+                    } else {
+                        IP_Tag.setAttribute("FP_IP", FP_IP.elementAt(i).toString().trim());
+                    }
+                } else {
+//                    System.out.println("No FP_IP ");
+                    IP_Tag.setAttribute("FP_IP", rb2.getString("defaultFPIP").trim());
+                }
+                subkRoot.appendChild(IP_Tag);
+            }
+        } catch (Exception ex) {
+            System.out.println("Error adding IPs: " + ex.getMessage());
+        }
+    }
+%>
+
+<%! private void addUpgrade() {
+        try {
+
+            String upgraderPath = new BcoServicesDao().getUpgradeBuildPath();
+
+            Element upgradeTag = dom.createElement("Upgrade");
+            if (upgraderPath != null) {
+                upgradeTag.setAttribute("Url", upgraderPath);
+            }
+            subkRoot.appendChild(upgradeTag);
+        } catch (Exception ex) {
+            System.out.println("Error adding upgrade tag: " + ex.getMessage());
+        }
+    }
+%>
+
+<%! private void addserviceDownDetails(String Bankid) {
+        try {
+//            DBHelper dbHelper = new DBHelper();
+//            String bankid = dbHelper.getBankIdByName(dbHelper.getBcoBank(mobile_num));
+            List list = new BcoServicesDao().getserviceDownDetails(Bankid);
+            ServiceName = new Vector();
+            if (!list.isEmpty()) {
+                for (int i = 0; i < list.size(); i++) {
+                    HashMap map = (HashMap) list.get(i);
+                    ServiceName.add((String) map.get("Service_Name"));
+                    Element serviceTag = dom.createElement("ServiceDown");
+                    serviceTag.appendChild(createTextElement("Id", (String) map.get("Service_Ref")));
+                    serviceTag.appendChild(createTextElement("Message", (String) map.get("Reason")));
+                    subkRoot.appendChild(serviceTag);
+                }
+            }
+            // System.out.println("resultset length: " + resultset_length);
+        } catch (Exception ex) {
+            System.out.println("Error adding service down details: " + ex.getMessage());
+        }
+    }
+%>
+
+<%! public Element createTextElement(String name, String text) {
+        Element txtElement = dom.createElement(name);
+        Text TextNode = dom.createTextNode(text);
+        txtElement.appendChild(TextNode);
+        return txtElement;
+    }
+%>
+
+<%!   private void printXML() {
+        try {
+            //print
+            Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+
+            //initialize StreamResult with File object to save to file
+            StreamResult result = new StreamResult(new StringWriter());
+            DOMSource source = new DOMSource(dom);
+            transformer.transform(source, result);
+
+            xmlString = result.getWriter().toString();
+            System.out.println(xmlString);
+
+        } catch (Exception ex) {
+            System.out.println("transform exception: " + ex.getMessage());
+        }
+
+    }%> 
+<%
+    out.print(xmlString);
+%>

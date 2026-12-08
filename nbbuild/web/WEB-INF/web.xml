@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app id="WebApp_ID" version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+    <display-name>SUBK-TPV4</display-name>
+    
+    <!--    <filter>
+        <filter-name>RequestHandleFilter</filter-name>
+        <filter-class>com.subk.filter.RequestHandleFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RequestHandleFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    -->
+   <listener>
+        <listener-class>com.uniphore.util.DBUtilPropertiesListener</listener-class>
+    </listener>
+    <servlet id="Servlet_1184659235963">
+        <servlet-name>action</servlet-name>
+        <servlet-class>org.apache.struts.action.ActionServlet</servlet-class>
+        <init-param id="InitParam_1184659496948">
+            <param-name>config</param-name>
+            <param-value>/WEB-INF/xml/gateway-config.xml</param-value>
+        </init-param>
+        <init-param id="InitParam_1184659496949">
+            <param-name>debug</param-name>
+            <param-value>2</param-value>
+        </init-param>
+        <init-param id="InitParam_1184659496950">
+            <param-name>detail</param-name>
+            <param-value>2</param-value>
+        </init-param>
+        <init-param id="InitParam_1184659496951">
+            <param-name>validate</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping id="ServletMapping_1184659496948">
+        <servlet-name>action</servlet-name>
+        <url-pattern>*.do</url-pattern>
+    </servlet-mapping>
+    <session-config>
+        <session-timeout>5</session-timeout>
+    </session-config>
+    <welcome-file-list id="WelcomeFileList_1184659496958">
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+    <resource-ref>
+        <res-ref-name>jdbc/SUBKDB</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+        <res-sharing-scope>Shareable</res-sharing-scope>
+    </resource-ref>
+    <resource-ref>
+        <res-ref-name>jdbc/Biometric</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+        <res-sharing-scope>Shareable</res-sharing-scope>
+    </resource-ref>
+    <!-- RBL DB added Newly -->
+    <resource-ref>
+        <res-ref-name>jdbc/RBLDB</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+        <res-sharing-scope>Shareable</res-sharing-scope>
+    </resource-ref>
+    <!--UBI EKYC -->
+   
+    <servlet>
+        <servlet-name>jersey-serlvet</servlet-name>
+        <servlet-class>
+            com.sun.jersey.spi.container.servlet.ServletContainer
+        </servlet-class>
+        <init-param>
+            <param-name>com.sun.jersey.config.property.packages</param-name>
+            <param-value>com.subk</param-value>
+        </init-param>
+
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>jersey-serlvet</servlet-name>
+        <url-pattern>/API/*</url-pattern>
+    </servlet-mapping>
+    
+    <!--<security-constraint>
+        <web-resource-collection>
+            <web-resource-name>CSC</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <user-data-constraint>
+            <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint> -->
+    
+    <error-page>
+        <!-- Missing login -->
+        <error-code>400</error-code>
+        <location>/Error400.jsp</location>
+    </error-page>
+    <error-page>
+        <!-- Missing login -->
+        <error-code>401</error-code>
+        <location>/Error401.jsp</location>
+    </error-page>
+    <error-page>
+        <!-- Forbidden directory listing -->
+        <error-code>403</error-code>
+        <location>/Error403.jsp</location>
+    </error-page>
+    <error-page>
+        <!-- Missing resource -->
+        <error-code>404</error-code>
+        <location>/Error404.jsp</location>
+    </error-page>
+    <error-page>
+        <!-- Method Not Allowed -->
+        <error-code>405</error-code>
+        <location>/Error405.jsp</location>
+    </error-page>
+    <error-page>
+        <!-- Uncaught exception -->
+        <error-code>500</error-code>
+        <location>/Error500.jsp</location>
+    </error-page>
+    <error-page>
+        <!-- Unsupported servlet method -->
+        <error-code>503</error-code>
+        <location>/Error503.jsp</location>
+    </error-page>
+     <filter>
+            <filter-name>CSPFilter</filter-name>
+            <filter-class>com.subk.util.HeadersFilter</filter-class>
+        </filter>
+
+        <filter-mapping>
+            <filter-name>CSPFilter</filter-name>
+            <url-pattern>/*</url-pattern> 
+        </filter-mapping>
+</web-app>

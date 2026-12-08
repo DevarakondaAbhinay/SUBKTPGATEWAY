@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.HOLC_TransactionForm" table="holc_members">
+		<id name="empId" type="int" unsaved-value="null">
+			<column name="empid" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>
+		<property name="empName" column="emp_name" /> 
+		<property name="designation" column="designation"  />
+		<property name="role" column="role" /> 
+                <property name="password" column="password" /> 
+                <property name="createDateTime" column="create_date_time" /> 
+                <property name="updateDateTime" column="update_date_time" /> 
+                <property name="holcStatus" column="status" /> 
+                
+	</class>
+	
+</hibernate-mapping>

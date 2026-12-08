@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.Customer_LimitAmtForm" table="Customer_LimitAmt" lazy="false">
+		<id name="id" type="integer" unsaved-value="null">
+			<column name="id" not-null="true"/>
+			<generator class="identity" />
+		</id>
+		<property name="transDate" column="TransDate" /> 
+		<property name="cusMobileNumber" column="CusMobileNumber" type="string"/>
+		<property name="transAmount" column="TransAmount" /> 
+                <property name="transType" column="Trans_Type" /> 
+
+                
+	</class>
+	
+</hibernate-mapping>

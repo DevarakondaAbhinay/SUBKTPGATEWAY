@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.form.NPALoanCollection" table="SB_NPA_LoanCollection">
+<!--                <id name="transactionId" type="long" column="TransactionID" >
+                    <generator class="assigned"/>
+                </id>-->
+                <id name="transactionId" type="java.lang.Long">
+                    <column name="TransactionID" />
+                    <generator class="identity" />
+                </id>
+                <property name="Account_No" column="Account_Number"/>
+                <property name="npaType" column="NPA_Type"/>
+                <property name="collectionDate" column="Colleciton_date"/>
+                <property name="submittedDate" column="Submitted_date"/>
+                <property name="amount" column="Amount"/>
+                <property name="bcoId" column="BCO_ID"/>
+                <property name="incentiveAmount" column="Incentive_Amount"/>
+                
+      
+	</class>
+</hibernate-mapping>

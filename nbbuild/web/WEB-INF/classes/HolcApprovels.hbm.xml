@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated Dec 5, 2016 12:36:38 AM by Hibernate Tools 3.4.0.CR1 -->
+<hibernate-mapping>
+    <class name="com.subk.form.HolcApprovels" table="holc_approvels ">
+        <composite-id>
+            <key-property name="applicationid" column="applicationid"/>
+            <key-property name="empid" column="empid"/>
+        </composite-id>
+        <property name="approvelStatus" type="java.lang.String">
+            <column name="approvel_status" />
+        </property>
+        <property name="updateDateTime" type="java.lang.String">
+            <column name="update_date_time" />
+        </property>
+        <property name="recommendedInstalmentAmount" type="java.lang.String">
+            <column name="recommendedInstalmentAmount" />
+        </property>
+        <property name="recommendedLoanAmount" type="java.lang.String">
+            <column name="recommendedLoanAmount" />
+        </property>
+        <property name="recommendedNoOfMonths" type="java.lang.String">
+            <column name="recommendedNoOfMonths" />
+        </property>
+        <property name="remarks" type="java.lang.String">
+            <column name="remarks" />
+        </property>
+    </class>
+</hibernate-mapping>

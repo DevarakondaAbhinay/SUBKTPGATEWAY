@@ -1,0 +1,2230 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.uniphore.util;
+
+import com.uniphore.forms.TransactionDetailsForm;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLConnection;
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.Statement;
+import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
+import java.util.*;
+import java.util.logging.Level;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.apache.log4j.Logger;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+/**
+ *
+ * @author pradeep
+ */
+public class DBHelper {
+
+    public static com.uniphore.log.Log log = new com.uniphore.log.Log();
+    org.apache.log4j.Logger logger;
+    String DRIVER = null;
+    String URL = null;
+    String USER_NAME = null;
+    String PWD = null;
+    StringBuffer sb = new StringBuffer();
+    String Enable_console = null;
+    String CUS_PERDAY_TRANS_LIMIT = "0";
+    String CUS_PERDAY_TRANS = "0";
+    private boolean nullrep = true;
+    SimpleDateFormat yyyyMMdd = null;
+    SimpleDateFormat yyyyMMddHHmmssSSS = null;
+    SimpleDateFormat yyyyMMddHHmmss = null;
+    SimpleDateFormat formatter2 = null;
+    Date today = new Date();
+    ArrayList inputParam = new ArrayList();
+    ArrayList outputParam = new ArrayList();
+    DBUtil dbutil = null;
+    String stanId;
+    String transactionId;
+//    private static Logger log = Logger.getLogger(com.uniphore.util.DBHelper.class);
+
+    public DBHelper() {
+        try {
+            logger = log.getLogger(DBHelper.class);
+            ResourceBundle rb1 = ResourceBundle.getBundle("com.uniphore.Resources//uniphoreResource");
+            DRIVER = rb1.getString("DRIVER");
+            URL = rb1.getString("DB-URL");
+            Enable_console = rb1.getString("ENABLE_CONSOLE");
+            System.out.println(Enable_console);
+            //  CUS_PERDAY_TRANS_LIMIT = rb1.getString("CUS_PERDAY_TRANS_LIMIT");
+            //  System.out.println("CUS_PERDAY_TRANS_LIMIT Amount is: " + CUS_PERDAY_TRANS_LIMIT);
+            USER_NAME = rb1.getString("USERNAME");
+            PWD = rb1.getString("PASSWORD");
+
+            showOut("DB url : " + URL);
+            showOut("Driver: " + DRIVER);
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+//            Logger.getLogger(DBHelper.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+
+    }
+
+    public Connection getConnection() {
+        Connection con = null;
+        try {
+            Class.forName(DRIVER);
+            String urlpath = URL + ";user=" + USER_NAME + ";password=" + PWD;
+            showOut(urlpath);
+            con = DriverManager.getConnection(urlpath);
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            //  Logger.getLogger(DBHelper.class.getName()).log(Level.SEVERE, null, ex);
+            ex.printStackTrace();
+        }
+
+        showOut("connection Object  " + con);
+          logger.info("connection Object  " + con);
+        return con;
+    }
+
+    public boolean checkNull(Hashtable ht) {
+        Enumeration e = ht.keys();
+        while (e.hasMoreElements()) {
+            String key = e.nextElement().toString();
+            if (ht.get(key) == null || ht.get(key).equals("")) {
+                nullrep = false;
+            }
+        }
+        showOut("Resp NULL::" + nullrep);
+        logger.info("Resp NULL::" + nullrep);
+        return nullrep;
+    }
+
+    public String xmlresp(Hashtable xml_ht) {
+
+        sb.append("<SUBK_GATEWAY>\n");
+
+        Set set = xml_ht.keySet();
+        Iterator iterator = set.iterator();
+        while (iterator.hasNext()) {
+            String key = iterator.next().toString();
+            sb.append("<" + key + ">" + xml_ht.get(key) + "</" + key + ">\n");
+        }
+        sb.append("</SUBK_GATEWAY>");
+         logger.info("THE XML REPONSE :\n" + sb.toString());
+//        showOut("THE XML REPONSE :\n" + sb.toString());
+        return sb.toString();
+    }
+
+    /**
+     * **************************************************************************************************************
+     *
+     * Method : authenticateCustomerandBCO Functionality : 1.validates both Bco
+     * & customer with their associated pins. and extracts Bank Associated
+     * 2.Also validates Bco Bank & customer Bank return : Success if Valid /
+     * Reason if Not Valid
+     *
+     *
+     ****************************************************************************************************
+     */
+    public String authenticateBCOandCustomer(String bcoMobile, String bcoPin, String custMobile, String custPin, String transAmt, String serviceName) {
+
+        Connection con = getConnection(); //  creating new Connection
+
+        showOut("Connection");
+        logger.info("Connection");
+        Statement stmt = null;
+        String responseString = null;
+        String bcoBank = null;
+        String custBank = null;
+        String bcoStatus = null;
+        String cusStatus = null;
+        ResultSet rs = null;
+        try {
+
+            //  Validate bco
+
+            // converting bcopin into tripledes format
+
+            TripleDES des = new TripleDES("THISISASAMPLETRIPLEDESKEY");
+            bcoPin = des.encrypt(bcoPin);
+
+            String qry = "select Bank_Associated,Status from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'  and Auth_PIN='" + bcoPin + "'";
+            showOut(qry);
+            logger.info(qry);
+            stmt = con.createStatement();
+
+            rs = stmt.executeQuery(qry);
+
+            if (rs.next()) { // returns true If Valid   mobileno,pin
+                bcoBank = rs.getString("Bank_Associated"); //   get the bcoBank  
+                bcoStatus = rs.getString("Status");
+                showOut(rs.getString(1));
+                logger.info(rs.getString(1));
+            } else {
+              
+                return "BCO NOT AUTHENTICATED";
+            }
+
+            showOut("Before customer Validate");
+            logger.info("Before customer Validate");
+            // Validate Customer 
+            custPin = des.encrypt(custPin);
+            qry = "select Bank_Associated,Status from Cus_Profile where Cus_MobileNo='" + custMobile + "' and Auth_PIN='" + custPin + "'";
+            showOut(qry);
+            logger.info(qry);
+            stmt = con.createStatement();
+
+            rs = stmt.executeQuery(qry);
+            if (rs.next()) {// returns true If Valid   mobileno,pin
+                custBank = rs.getString("Bank_Associated");
+                cusStatus = rs.getString("Status");
+            } else {
+                logger.info("CUSTOMER NOT AUTHENTICATED");
+                return "CUSTOMER NOT AUTHENTICATED";
+            }
+
+            //  CHECKING FOR   BANK MATCH
+            showOut("Custbank:" + custBank);
+            logger.info("Custbank:" + custBank);
+            showOut("BcoBank:" + bcoBank);
+            logger.info("BcoBank:" + bcoBank);
+            if (cusStatus.equalsIgnoreCase("Inactive")) {
+                logger.info("Customer Status is InActive");
+                return "Customer Status is InActive";
+            } else if (bcoStatus.equalsIgnoreCase("Inactive")) {
+                logger.info("Bco Status is InActive");
+                return "Bco Status is InActive";
+            }
+
+            if (!custBank.equalsIgnoreCase(bcoBank)) {
+                logger.info("BCO AND CUSTOMER BANK MISMATCH");    
+                return "BCO AND CUSTOMER BANK MISMATCH";
+            }
+
+            if (!checkWalletFloat(bcoMobile, serviceName, Long.valueOf(transAmt))) {
+                logger.info("Wallet Does not have sufficient balance");
+                return "Wallet Does not have sufficient balance";
+            }
+
+
+        } catch (Exception ex) {
+            
+            responseString = "Exception : Could Not Validate  Bco & Customer";
+           logger.info("Exception:"+ex.getMessage());
+            ex.printStackTrace();
+
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+                logger.info("All DB Connections Closed");
+                showOut("All DB Connections Closed");
+            } catch (Exception e) {
+                logger.info("Exception:"+e.getMessage());
+            }
+
+
+        }
+
+
+        return "SUCCESS";
+    }
+
+    public List executeRawQuery(String Qry) {
+        List lst = new ArrayList<Hashtable>();
+        ResultSet Rst = null;
+        Connection con = null;
+        Statement stmt = null;
+        try {
+            showOut("Inside executeRaw Query " + Qry);
+            logger.info("Inside executeRaw Query " + Qry);
+            con = getConnection();
+            stmt = con.createStatement();
+            Rst = stmt.executeQuery(Qry);
+
+            ResultSetMetaData mdata = Rst.getMetaData();
+            while (Rst.next()) {
+                HashMap ht = new HashMap();
+                for (int i = 1; i <= mdata.getColumnCount(); i++) {
+                    Object key = mdata.getColumnName(i);
+                    Object val = Rst.getObject(mdata.getColumnName(i));
+                    showOut("V=" + val);
+                    ht.put(key, val);
+                }
+                lst.add(ht);
+            }
+            Rst.close();
+            stmt.close();
+            con.close();
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            showOut(e.toString());
+        }
+
+
+
+        logger.info("Before Leaving Raw Query" + Rst);
+        return lst;
+    }
+
+    public boolean validateVillage(String vilPin) {
+        Statement stmt = null;
+        boolean b = false;
+        ResultSet rs = null;
+        Connection con = null;
+        //  String lsrid = null;
+
+        try {
+            con = getConnection();
+            System.out.println("vill pin " + vilPin);
+            logger.info("vill pin " + vilPin);
+            stmt = con.createStatement();
+            String query = "select LVM_LSR_MobileNo from LSR_Village_Map where LVM_Village_Pin='" + vilPin + "'";
+            logger.info(query);
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                //  lsrid = rs.getString("LVM_LSR_MobileNo");
+                b = true;
+            } else {
+                b = false;
+            }
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            b = false;
+        } finally {
+            try {
+                con.close();
+
+            } catch (Exception ex) {
+                 logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        return b;
+
+    }
+
+    public String getBCO_Id(String bcoMobile) {
+        Connection con = getConnection(); //  creating new Connection
+        Statement stmt = null;
+        String bcoId = null;
+        ResultSet rs = null;
+
+        try {
+            stmt = con.createStatement();
+            String query = "select BCO_ID  from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'";
+            rs = stmt.executeQuery(query);
+            if (rs.next()) {
+                bcoId = rs.getString("BCO_ID");
+            }
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            return null;
+        } finally {
+            try {
+                stmt.close();
+                con.close();
+            } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+            }
+        }
+        logger.info("getBCO_ID:"+bcoId);
+        return bcoId;
+    }
+
+    public String bcoLogin(String bcoMobile, String pin) {
+        Connection con = getConnection(); //  creating new Connection
+
+        Statement stmt = null;
+        String responseString = null;
+        ResultSet rs = null;
+        String skoid = null;
+
+        try {
+            TripleDES des = new TripleDES("THISISASAMPLETRIPLEDESKEY");
+            pin = des.encrypt(pin);
+            stmt = con.createStatement();
+          //  System.out.println("Mobile number" + bcoMobile + "  pin is: " + pin);
+            logger.info("Mobile number" + bcoMobile + "  pin is: " + pin);
+            String query = "select BCO_ID  from BCO_Profile where BCO_MobileNo='" + bcoMobile + "' and Auth_PIN='" + pin + "'";
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                skoid = rs.getString("BCO_ID");
+                responseString = "SUCCESS";
+            } else {
+                responseString = "FAIL";
+            }
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            responseString = "LOGIN FAILED";
+        } finally {
+            try {
+
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        return responseString;
+    }
+
+    public boolean checkWalletFloat(String bcoMobile, String serviceName, long transAmt) {
+
+
+        Connection con = getConnection(); //  creating new Connection
+
+        CallableStatement callable = null;
+        String floatAmount = null;
+        ResultSet rs = null;
+        float currFloat = 0, maxFloat = 0;
+        boolean status = false;
+        String strCurFloat = null, strMaxFloat = null;
+        try {
+            showOut("before callable");
+            showOut("bacomobiole " + bcoMobile);
+            showOut("service name " + serviceName);
+            callable = con.prepareCall("{ call pro_GetWallet_Outlet_Float(?,?) }");
+            callable.setString(1, bcoMobile);
+            callable.setString(2, serviceName);
+            showOut("before execute");
+            rs = callable.executeQuery();
+            showOut("after execute");
+
+            showOut("RS = " + rs);
+            if (rs.next()) {
+                currFloat = rs.getFloat(1);
+                showOut("" + currFloat);
+                maxFloat = rs.getFloat(2);
+                showOut("" + maxFloat);
+
+
+            }
+//            strCurFloat=strCurFloat.format("%.0f",currFloat);
+//            strMaxFloat=strCurFloat.format("%.0f",maxFloat);
+//            currFloat=Float.valueOf(strCurFloat);
+//            maxFloat=Float.valueOf(strMaxFloat);
+            long r = Math.round(currFloat) - transAmt;
+            long k = Math.round(currFloat);
+            logger.info("r***" + r);
+            logger.info("k***" + k);
+            if (r >= 0) {
+                status = true;
+            }
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                // rs.close();
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+                 logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        return status;
+    }
+
+    public String getWalletFloat(String bcoMobile, String serviceName) {
+        Connection con = getConnection(); //  creating new Connection
+
+        CallableStatement callable = null;
+        String floatAmount = null;
+        ResultSet rs = null;
+        float currFloat = 0, maxFloat = 0;
+        boolean status = false;
+        try {
+            showOut("before callable");
+            showOut("bacomobiole " + bcoMobile);
+            showOut("service name " + serviceName);
+            callable = con.prepareCall("{ call pro_GetWallet_Outlet_Float(?,?) }");
+            callable.setString(1, bcoMobile);
+            callable.setString(2, serviceName);
+            showOut("before execute");
+            rs = callable.executeQuery();
+            showOut("after execute");
+
+            showOut("RS = " + rs);
+            if (rs.next()) {
+                floatAmount = rs.getString(1);
+                showOut(floatAmount);
+
+
+
+            }
+
+
+
+        } catch (Exception ex) {
+           logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                // rs.close();
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+        logger.info("getWalletFloat:"+floatAmount);
+        return floatAmount;
+    }
+
+    public String getWalletPoolAccountNo(String bcoMobile, String serviceName) {
+
+
+        Connection con = getConnection(); //  creating new Connection
+
+        CallableStatement callable = null;
+        String accountNo = null;
+        ResultSet rs = null;
+
+        try {
+            showOut("before callable");
+            showOut("bacomobiole " + bcoMobile);
+            showOut("service name " + serviceName);
+            callable = con.prepareCall("{ call pro_GetWallet_PoolAccount(?,?) }");
+            callable.setString(1, bcoMobile);
+            callable.setString(2, serviceName);
+            showOut("before execute");
+            rs = callable.executeQuery();
+            showOut("after execute");
+
+            showOut("RS = " + rs);
+            logger.info("RS = " + rs);
+            if (rs.next()) {
+                accountNo = rs.getString(1);
+
+            }
+
+        } catch (Exception ex) {
+           logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                // rs.close();
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+               logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+
+
+        logger.info("getWalletPoolAccountNo:"+accountNo);
+
+        return accountNo;
+    }
+
+    public String valiateBCOFloat(String bcoMobile, float amount) {
+        String respString = "";
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+            System.out.println("inside try of validate BCO float");
+
+            stmt = con.createStatement();
+
+            //start getting loan bsfl limits
+            String date1 = "replace(replace(replace(CONVERT([varchar],getdate(),(120)),'-',''),':',''),' ','')";
+
+            //String limtQuery = "select BLL_ID,BLL_Max_Lmt_Per_Txn,BLL_No_Of_Txn_Per_Day from BSFL_Loan_Limits where BLL_LS_Service_Ref='046'";
+            String limtQuery = "select BLL_ID,BLL_Max_Lmt_Per_Txn,BLL_No_Of_Txn_Per_Day from BSFL_Loan_Limits where bll_effective_fromdate <=" + date1 + " and (BLL_Effective_ToDate is null or BLL_Effective_ToDate >=" + date1 + ") and BLL_LS_Service_Ref='046' ";
+            logger.info("limit query " + limtQuery);
+
+            rs = stmt.executeQuery(limtQuery);
+            if (rs.next()) {
+               // System.out.println("inside the result ");
+                CUS_PERDAY_TRANS_LIMIT = rs.getString("BLL_Max_Lmt_Per_Txn");
+                CUS_PERDAY_TRANS = rs.getString("BLL_No_Of_Txn_Per_Day");
+            } else {
+                respString = "Loan limits not found";
+                logger.info(respString);
+                return respString;
+            }
+
+
+            // end getting loan bsfl limits
+
+
+            //   Checking Bco Balance
+            String query = "select CurrentFloat_Amount from BCO_Float where BCO_ID=(select BCO_ID from BCO_Profile where BCO_MobileNo='" + bcoMobile + "')";
+            logger.info("query for getting curent float: " + query);
+            showOut(query);
+
+            rs = stmt.executeQuery(query);
+            logger.info("result set  obtained is: " + rs);
+            if (rs.next()) {
+                long amt = rs.getLong("CurrentFloat_Amount");
+                showOut("Inside Resultset" + amt);
+                if (amt - amount < 0 || amount <= 0) {
+                    respString = "Float amount insufficient";
+                } else if (amount > Float.parseFloat(CUS_PERDAY_TRANS_LIMIT)) {
+                    respString = " Transaction exceeds daily limit";
+                } else {
+                    respString = "SUCCESS";
+                }
+            } else {
+                respString = "Invalid Bco Mobile No";
+            }
+            //  End of  Checking Bco Balance
+        } catch (Exception ex) {
+           logger.info("Exception:"+ex.getMessage());
+            ex.printStackTrace();
+            respString = ex.getMessage();
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+            }
+        }
+        logger.info("valiateBCOFloat:"+respString);
+        return respString;
+    }
+
+    public String getSubkMobileNo(String custMobile) {
+        String respString = "";
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select Mobile from Subk_Config where Bank_ID=(select bank_id from AssociateBank_MappingURL where AssociateBank=(select Bank_Associated from Cus_Profile where Cus_MobileNo='" + custMobile + "'))";
+            showOut(query);
+
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                respString = rs.getString("Mobile");
+            } else {
+                respString = "Invalid Bank Name";
+            }
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+           logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+        showOut("getSubkMobileNo:" + respString);
+        return respString;
+
+    }
+
+    synchronized public boolean checkTransactionInProcess(String cusMobile, long time, String bcoMobile, String threadProcess) {
+        
+        
+        //select top 1 record in transaction details.
+        Connection con = getConnection();
+        Statement stmt;
+        ResultSet rs;
+        String inprocesThread = threadProcess;
+        int inProcessSleep = Integer.parseInt(inprocesThread);
+
+        try {
+            SimpleDateFormat transDatetime;
+            java.util.Date today = new java.util.Date();
+            transDatetime = new SimpleDateFormat("yyyyMMddHHmmss");//hhmmss//yyyyMMddHHmmss
+            final String currentTime = transDatetime.format(new java.sql.Timestamp(today.getTime() - (time * 1000)));
+
+
+            String transquery = "SELECT TOP 1 Trans_ID, Trans_DateTime, Trans_Status FROM Transaction_details WHERE (CusMobileNo = '" + cusMobile + "') and BCO_ID = (select BCO_ID from BCO_Profile where BCO_MobileNo='" + bcoMobile + "')  and Trans_DateTime >= '" + currentTime + "' ORDER BY Trans_DateTime DESC";
+            logger.info("checkTransactionInProcess query:"+transquery);
+            stmt = con.createStatement();
+            Iterator it;
+            String Trans_Status = null;
+            String Trans_DateTime = null;
+            rs = stmt.executeQuery(transquery);
+
+
+            if (rs.next()) {
+
+                Trans_Status = (String) rs.getString("Trans_Status");
+
+                Trans_DateTime = (String) rs.getString("Trans_DateTime").toString();
+                Thread.sleep(inProcessSleep * 1000);
+                return true;
+
+            } else {
+                showOut("false");
+                return false;
+            }
+        } catch (Exception errt) {
+            
+           logger.info("Exception:"+errt.getMessage());
+
+            errt.printStackTrace();
+            return true;
+        }
+
+
+    }
+
+    public int getBcoId(String bcoMobile) {
+        int bcoId = 0;
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select BCO_ID from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'";
+            showOut(query);
+            logger.info("getBcoId query:"+query);
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                bcoId = rs.getInt("BCO_ID");
+            }
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+           logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+               logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        logger.info("getBcoId:"+bcoId);
+        return bcoId;
+
+    }
+
+    public String getBcoBank(String bcoMobile) {
+        String bank = null;
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select Bank_Associated from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'";
+            showOut(query);
+
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                bank = rs.getString("Bank_Associated");
+            }
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+         logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+        logger.info("getBcoBank:"+bank);
+        return bank;
+
+    }
+
+    public HashMap insertIntoTransaction(TransactionDetailsForm transBean, String bcoMobile, float transAmt, String LoanNumber, String channel_type, String Center_Code, String cusName, DBUtil dbutil) {
+        logger.info("inside insertIntoTransaction of DBHELPER");
+        logger.info("channel type is: " + channel_type);
+        logger.info("center code is: " + Center_Code);
+
+        yyyyMMddHHmmssSSS = new SimpleDateFormat("yyyyMMddHHmmssSSS");
+        yyyyMMddHHmmss = new SimpleDateFormat("yyyyMMddHHmmss");
+        yyyyMMdd = new SimpleDateFormat("yyyyMMdd");
+        formatter2 = new SimpleDateFormat("MM/dd/yyyy");
+        String respString = "Failed";
+        ResultSet rs = null;
+        Connection con = getConnection();
+        Statement stmt = null;
+        HashMap responseMap = new HashMap();
+
+
+        try {
+
+            //System.out.println("inside try block of insert into Transaction method of BDHELPER111");
+            // dbutil = new DBUtil("url", "DRIVER");
+            //System.out.println("inside try block of insert into Transaction method of BDHELPER222");
+            stmt = con.createStatement();
+            ///Stored Prodcedure for inserting transaction details into the transactionDetails table
+            String unique = yyyyMMddHHmmssSSS.format(new java.sql.Timestamp(today.getTime()));
+            String todayDate = yyyyMMdd.format(new java.sql.Timestamp(today.getTime()));
+            System.out.println("todaydate is: " + todayDate);
+            System.out.println("Loan Number is: " + LoanNumber);
+            String transactionDatetime = yyyyMMddHHmmss.format(new java.sql.Timestamp(today.getTime()));
+            transBean.setTransDateTime(transactionDatetime);
+            //Checking for if any transaction made for that loan number on that particular day
+
+            // edited by arun
+
+            String transCount_Query = "select COUNT(*) as transactions from Transaction_details where CusMobileNo='" + LoanNumber + "' and Trans_DateTime like '" + todayDate + "%' and Trans_Status='success'";
+
+            logger.info("transCount_Query " + transCount_Query);
+            System.out.println("trans limit  " + CUS_PERDAY_TRANS);
+            int dbTransCount = 0;
+            rs = stmt.executeQuery(transCount_Query);
+            if (rs.next()) {
+                dbTransCount = rs.getInt("transactions");
+            }
+
+            if (dbTransCount >= Integer.parseInt(CUS_PERDAY_TRANS)) {
+                responseMap.put("STATUS", "FAIL");
+                responseMap.put("REASON", "Cannot allow more than " + CUS_PERDAY_TRANS + " transaction(s) in a day");
+                logger.info(responseMap);
+                return responseMap;
+            }
+
+            // end of edited by arun
+
+            /*
+             * String query = "select cusMobileNo,UCID from Transaction_details
+             * where BCO_Id in (select BCO_ID from BCO_Profile where
+             * BCO_MobileNo='" + bcoMobile + "') Order by UCID DESC";
+             * System.out.println("query from transaction details:" + query); rs
+             * = stmt.executeQuery(query); String LoanNo = null; String UCID =
+             * null; if (rs.next()) { LoanNo = rs.getString("cusMobileNo");
+             * System.out.println("Loan Number form DB is: " + LoanNo); UCID =
+             * rs.getString("UCID").substring(0, 8); System.out.println("UCID
+             * for DATE si: " + UCID); if (LoanNumber.equalsIgnoreCase(LoanNo)
+             * && todayDate.equalsIgnoreCase(UCID)) {
+             * System.out.println("*****inside if*******");
+             * responseMap.put("STATUS", "FAIL"); responseMap.put("REASON",
+             * "CUSTOMER PER DAY TRANSACTION EXCEEDED"); return responseMap; }
+             *
+             * }
+             */
+            //Generating  Stan value
+            transBean.setServiceType("046");
+            inputParam.add(transBean.getServiceType());  // example  :  Insurence 
+          // System.out.println("service type is: " + transBean.getServiceType());
+//            System.out.println("inside try block of insert into Transaction method of BDHELPER3333");
+//            outputParam = dbutil.executeProcReturnsOutParams("Get_NewSeqVal", inputParam, 1);
+//            System.out.println("inside try block of insert into Transaction method of BDHELPER4444");
+//
+//
+//            if (outputParam.size() > 0) {
+//                stanId = outputParam.get(0).toString();
+//                System.out.println("Stand id in if: " + stanId);
+//            } else {
+//                responseMap.put("STATUS", "FAIL");
+//                responseMap.put("REASON", "UNABLE TO GENERATE STANID");
+//                return responseMap;
+//            }
+
+            //@StanNo    ,@BcoID,   @Ucid,  @TransAMT,  @TransDateTime,@CapDateTime	,
+            //@TransType	,@TransStatus,@CusMob,@BcoBank,
+            //@Channel	,@AuthType,@Remarks,@TransId	
+            float TransAmount = transAmt;
+            logger.info("channel type is: " + channel_type);
+            logger.info("stand id" + stanId);
+            logger.info("unique" + unique);
+            String query1 = "select BCO_ID,BCO_Name from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'";
+            logger.info("BCO id is:" + query1);
+            rs = stmt.executeQuery(query1);
+            String bcoid = null;
+            String bco_Name = null;
+            logger.info("result set is: " + rs);
+            while (rs.next()) {
+                bcoid = rs.getString("BCO_ID");
+                bco_Name = rs.getString("bco_Name");
+            }
+            //bco_id, Bco_Name, Transid, 
+            //transdatetime,loan no, customer name, trans amt, reason and status
+
+            logger.info("BCO ID is: " + bcoid);
+
+            int id = Integer.parseInt(bcoid);
+            transBean.setBcoID(id);
+            transBean.setBcoName(bco_Name);
+            //   transBean.setTransAMT(transAmt);
+
+            String seq = "BLRP_Seq";
+            int random_num = 0;
+            CallableStatement cstmt = con.prepareCall("{ call Get_NewSeqVal1(?,?)}");
+            cstmt.setString(1, seq);
+            cstmt.registerOutParameter(2, java.sql.Types.INTEGER);
+            cstmt.execute();
+            random_num = cstmt.getInt(2);
+            String pattern = "000000";
+            DecimalFormat myFormatter = new DecimalFormat(pattern);
+            String receiptId = "BLRP" + myFormatter.format(random_num);
+
+            // generating receipt id
+
+//            
+//        CallableStatement cstmt = con.prepareCall("{ call Get_NewSeqVal(?,?)}");
+//        cstmt.setString(1, seq);
+//        cstmt.registerOutParameter(2, java.sql.Types.INTEGER);
+//        cstmt.execute();
+//        random_num = cstmt.getInt(2);
+
+            // end of generating receipt id
+
+
+            inputParam.clear(); // removing previous data
+            outputParam.clear();// removing previous data
+
+            inputParam.add("0");
+            inputParam.add(bcoid);
+            inputParam.add(unique);
+            //money as integer it become to change to money datatype 
+            inputParam.add(TransAmount);
+            inputParam.add(transactionDatetime);
+            inputParam.add(transBean.getTransDateTime());// Not a duplicate entry  it is for Captured date Time
+            inputParam.add(transBean.getServiceType());
+            inputParam.add("success");// in surcemobile no we are stroing stan Id 
+            inputParam.add(LoanNumber);
+            inputParam.add("SUBK");
+            inputParam.add(channel_type);
+            inputParam.add("VB");
+            inputParam.add(cusName + "~" + Center_Code);
+            inputParam.add(receiptId);
+
+            logger.info("input parameters in InsuranceTransactions class: " + inputParam.toString());
+            logger.info("before insert into transaction details");
+
+            outputParam = dbutil.executeProcReturnsOutParams("TRANSACTION_DTLS_INSERT_PROC1", inputParam, 1);
+            logger.info("size of output Parameter in InsuranceTransactions class: " + outputParam.size());
+            if (outputParam.size() > 0) {
+                transactionId = outputParam.get(0).toString();
+                transBean.setTranID(transactionId);
+                logger.info("transactionId ----" + transactionId);
+                responseMap.put("STATUS", "SUCCESS");
+                responseMap.put("REASON", "SUCCESS");
+                responseMap.put("TRANS_ID", transactionId);
+                responseMap.put("TRANS_DATETIME", transBean.getTransDateTime());
+                responseMap.put("BCO_ID", transBean.getBcoID());
+                responseMap.put("BCO_NAME", transBean.getBcoName());
+                responseMap.put("LOAN_NO", LoanNumber);
+                responseMap.put("TRANS_AMT", transAmt);
+                responseMap.put("RECEIPT_ID", receiptId);
+            } else {
+                responseMap.put("STATUS", "FAIL");
+                responseMap.put("REASON", "UNABLE TO PROCESS REQUEST(transid)");
+                //return responseMap;
+            }
+        } catch (Exception ex) {
+           logger.info("Exception:"+ex.getMessage());
+            logger.info("UNABLE TO PROCESS REQUEST(transid)");
+            responseMap.put("STATUS", "FAIL");
+            responseMap.put("REASON", "UNABLE TO PROCESS REQUEST(transid)");
+            //System.out.println("exception  is: " + ex);
+        }
+        logger.info("insertIntoTransaction returns:"+responseMap);
+        return responseMap;
+    }
+
+    //For PFloan recovery
+    public HashMap insertIntoTransaction(TransactionDetailsForm transBean, String bcoMobile, float transAmt, String LoanNumber, String channel_type, String Center_Code, String cusName, DBUtil dbutil, String serviceType) {
+        logger.info("inside of insert into Transaction method of BDHELPER");
+        logger.info("channel type is: " + channel_type);
+        logger.info("center code is: " + Center_Code);
+
+        yyyyMMddHHmmssSSS = new SimpleDateFormat("yyyyMMddHHmmssSSS");
+        yyyyMMddHHmmss = new SimpleDateFormat("yyyyMMddHHmmss");
+        yyyyMMdd = new SimpleDateFormat("yyyyMMdd");
+        formatter2 = new SimpleDateFormat("MM/dd/yyyy");
+        String respString = "Failed";
+        ResultSet rs = null;
+        Connection con = getConnection();
+        Statement stmt = null;
+        HashMap responseMap = new HashMap();
+
+
+        try {
+
+            logger.info("inside try block of insert into Transaction method of BDHELPER111");
+            // dbutil = new DBUtil("url", "DRIVER");
+            logger.info("inside try block of insert into Transaction method of BDHELPER222");
+            stmt = con.createStatement();
+            ///Stored Prodcedure for inserting transaction details into the transactionDetails table
+            String unique = yyyyMMddHHmmssSSS.format(new java.sql.Timestamp(today.getTime()));
+            String todayDate = yyyyMMdd.format(new java.sql.Timestamp(today.getTime()));
+            logger.info("todaydate is: " + todayDate);
+            logger.info("Loan Number is: " + LoanNumber);
+            String transactionDatetime = yyyyMMddHHmmss.format(new java.sql.Timestamp(today.getTime()));
+            transBean.setTransDateTime(transactionDatetime);
+            //Checking for if any transaction made for that loan number on that particular day
+
+
+            String transCount_Query = "select COUNT(*) as transactions from Transaction_details where CusMobileNo='" + LoanNumber + "' and Trans_DateTime like '" + todayDate + "%' and Trans_Status='success'";
+
+            logger.info("transCount_Query " + transCount_Query);
+            logger.info("trans limit  " + CUS_PERDAY_TRANS);
+            int dbTransCount = 0;
+            rs = stmt.executeQuery(transCount_Query);
+            if (rs.next()) {
+                dbTransCount = rs.getInt("transactions");
+            }
+
+            if (dbTransCount >= Integer.parseInt(CUS_PERDAY_TRANS)) {
+                responseMap.put("STATUS", "FAIL");
+                responseMap.put("REASON", "Cannot allow more than " + CUS_PERDAY_TRANS + " transaction(s) in a day");
+                return responseMap;
+            }
+
+            // end of edited by arun
+
+            /*
+             * String query = "select cusMobileNo,UCID from Transaction_details
+             * where BCO_Id in (select BCO_ID from BCO_Profile where
+             * BCO_MobileNo='" + bcoMobile + "') Order by UCID DESC";
+             * System.out.println("query from transaction details:" + query); rs
+             * = stmt.executeQuery(query); String LoanNo = null; String UCID =
+             * null; if (rs.next()) { LoanNo = rs.getString("cusMobileNo");
+             * System.out.println("Loan Number form DB is: " + LoanNo); UCID =
+             * rs.getString("UCID").substring(0, 8); System.out.println("UCID
+             * for DATE si: " + UCID); if (LoanNumber.equalsIgnoreCase(LoanNo)
+             * && todayDate.equalsIgnoreCase(UCID)) {
+             * System.out.println("*****inside if*******");
+             * responseMap.put("STATUS", "FAIL"); responseMap.put("REASON",
+             * "CUSTOMER PER DAY TRANSACTION EXCEEDED"); return responseMap; }
+             *
+             * }
+             */
+            //Generating  Stan value
+            transBean.setServiceType(serviceType);
+            inputParam.add(transBean.getServiceType());  // example  :  Insurence 
+            logger.info("service type is: " + transBean.getServiceType());
+//            System.out.println("inside try block of insert into Transaction method of BDHELPER3333");
+//            outputParam = dbutil.executeProcReturnsOutParams("Get_NewSeqVal", inputParam, 1);
+//            System.out.println("inside try block of insert into Transaction method of BDHELPER4444");
+//
+//
+//            if (outputParam.size() > 0) {
+//                stanId = outputParam.get(0).toString();
+//                System.out.println("Stand id in if: " + stanId);
+//            } else {
+//                responseMap.put("STATUS", "FAIL");
+//                responseMap.put("REASON", "UNABLE TO GENERATE STANID");
+//                return responseMap;
+//            }
+
+            //@StanNo    ,@BcoID,   @Ucid,  @TransAMT,  @TransDateTime,@CapDateTime	,
+            //@TransType	,@TransStatus,@CusMob,@BcoBank,
+            //@Channel	,@AuthType,@Remarks,@TransId	
+            float TransAmount = transAmt;
+            logger.info("channel type is: " + channel_type);
+            logger.info("stand id" + stanId);
+            logger.info("unique" + unique);
+            String query1 = "select BCO_ID,BCO_Name from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'";
+            logger.info("BCO id Query:" + query1);
+            rs = stmt.executeQuery(query1);
+            String bcoid = null;
+            String bco_Name = null;
+            logger.info("result set is: " + rs);
+            while (rs.next()) {
+                bcoid = rs.getString("BCO_ID");
+                bco_Name = rs.getString("bco_Name");
+            }
+            //bco_id, Bco_Name, Transid, 
+            //transdatetime,loan no, customer name, trans amt, reason and status
+
+            logger.info("BCO ID is: " + bcoid);
+
+            int id = Integer.parseInt(bcoid);
+            transBean.setBcoID(id);
+            transBean.setBcoName(bco_Name);
+            //   transBean.setTransAMT(transAmt);
+
+            String seq = "BLRP_Seq";
+            int random_num = 0;
+            CallableStatement cstmt = con.prepareCall("{ call Get_NewSeqVal1(?,?)}");
+            cstmt.setString(1, seq);
+            cstmt.registerOutParameter(2, java.sql.Types.INTEGER);
+            cstmt.execute();
+            random_num = cstmt.getInt(2);
+            String pattern = "000000";
+            DecimalFormat myFormatter = new DecimalFormat(pattern);
+            String receiptId = "BLRP" + myFormatter.format(random_num);
+
+            // generating receipt id
+
+//            
+//        CallableStatement cstmt = con.prepareCall("{ call Get_NewSeqVal(?,?)}");
+//        cstmt.setString(1, seq);
+//        cstmt.registerOutParameter(2, java.sql.Types.INTEGER);
+//        cstmt.execute();
+//        random_num = cstmt.getInt(2);
+
+            // end of generating receipt id
+
+
+            inputParam.clear(); // removing previous data
+            outputParam.clear();// removing previous data
+
+            inputParam.add("0");
+            inputParam.add(bcoid);
+            inputParam.add(unique);
+            //money as integer it become to change to money datatype 
+            inputParam.add(TransAmount);
+            inputParam.add(transactionDatetime);
+            inputParam.add(transBean.getTransDateTime());// Not a duplicate entry  it is for Captured date Time
+            inputParam.add(transBean.getServiceType());
+            inputParam.add("success");// in surcemobile no we are stroing stan Id 
+            inputParam.add(LoanNumber);
+            inputParam.add("SUBK");
+            inputParam.add(channel_type);
+            inputParam.add("VB");
+            inputParam.add(cusName + "~" + Center_Code);
+            inputParam.add(receiptId);
+
+            logger.info("input parameters in InsuranceTransactions class: " + inputParam.toString());
+            //System.out.println("before insert into transaction details");
+
+            outputParam = dbutil.executeProcReturnsOutParams("TRANSACTION_DTLS_INSERT_PROC1", inputParam, 1);
+            logger.info("size of output Parameter in InsuranceTransactions class: " + outputParam.size());
+            if (outputParam.size() > 0) {
+                transactionId = outputParam.get(0).toString();
+                transBean.setTranID(transactionId);
+                System.out.println("transactionId ----" + transactionId);
+                responseMap.put("STATUS", "SUCCESS");
+                responseMap.put("REASON", "SUCCESS");
+                responseMap.put("TRANS_ID", transactionId);
+                responseMap.put("TRANS_DATETIME", transBean.getTransDateTime());
+                responseMap.put("BCO_ID", transBean.getBcoID());
+                responseMap.put("BCO_NAME", transBean.getBcoName());
+                responseMap.put("LOAN_NO", LoanNumber);
+                responseMap.put("TRANS_AMT", transAmt);
+                responseMap.put("RECEIPT_ID", receiptId);
+            } else {
+                responseMap.put("STATUS", "FAIL");
+                responseMap.put("REASON", "UNABLE TO PROCESS REQUEST(transid)");
+                //return responseMap;
+            }
+        } catch (Exception ex) {
+            responseMap.put("STATUS", "FAIL");
+            responseMap.put("REASON", "UNABLE TO PROCESS REQUEST(transid)");
+            logger.info("UNABLE TO PROCESS REQUEST(transid)");
+            logger.info("Exception:"+ex.getMessage());
+        }
+        return responseMap;
+    }
+
+    public String getMappingUrl(String bcoMobile) {
+        String mappingURL = null;
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select URL from AssociateBank_MappingURL where Bank_ID="
+                    + "(select bank_id from Subk_Config where bank="
+                    + "(select  Bank_Associated from BCO_Profile where BCO_MobileNo='" + bcoMobile + "'))";
+            showOut(query);
+            logger.info("getMappingUrl:"+query);
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                mappingURL = rs.getString("URL");
+            }
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+        logger.info("getMappingUrl:"+mappingURL);
+        return mappingURL;
+
+    }
+
+    public String getTransactioIdFromUcid(String ucid) {
+        String transID = null;
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select Trans_ID from Transaction_details where UCID='" + ucid + "'";
+            showOut(query);
+            logger.info("getTransactioIdFromUcid query:"+query);
+            rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                transID = rs.getString("Trans_ID");
+            }
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                rs.close();
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        logger.info("getTransactioIdFromUcid :"+transID);
+        return transID;
+
+    }
+
+    synchronized public Hashtable hitMappingServerHelper(String urlmap, String Parameter) {
+        String line = "";
+        Hashtable ht = new Hashtable();
+
+        try {
+            String ResultResponse = "";
+            String xmlData = Parameter;
+//mappingURL
+            xmlData = xmlData.replaceAll("^\\s+", "");
+            URL url = new URL(urlmap);
+
+            URLConnection conn = url.openConnection();
+            conn.setDoOutput(true);
+            conn.setDoInput(true);
+            //conn.setRequestMethod("POST");
+            conn.setUseCaches(false);
+            OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream());
+            wr.write(xmlData);
+            wr.flush();
+            wr.close();
+
+
+            conn.connect();
+
+            InputStream is = conn.getInputStream();
+
+            showOut("***************************************************************");
+            showOut("" + is.available());
+
+            showOut("***************************************************************");
+            if (is.available() > 0) {
+                ht = parseByDom(is);
+            } else {
+                ht.put("ResCode", "200");
+            }
+
+
+
+            // return ResultResponse;
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+        }
+        logger.info("hitMappingServerHelper :"+ht);
+        return ht;
+
+    }
+
+    public Hashtable parseByDom(InputStream ins) {
+        Hashtable ht = new Hashtable();
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+
+
+
+
+        try {
+
+
+            //Using factory get an instance of document builder
+            DocumentBuilder db = dbf.newDocumentBuilder();
+
+            //parse using builder to get DOM representation of the XML file
+
+
+            Document doc = db.parse(ins);
+
+            Element element = doc.getDocumentElement();
+            NodeList responseNodes = element.getChildNodes();
+
+            for (int i = 0; i < responseNodes.getLength(); i++) {
+                Node node = responseNodes.item(i);
+                // showOut(node.getNodeName());
+
+
+                if (node.getNodeType() == 1) {
+                    String nodename = node.getNodeName();
+                    String content = node.getTextContent();
+
+                    showOut(nodename);
+                    showOut(content);
+                    ht.put(nodename, content);
+
+
+                }
+            }
+
+
+        } catch (Exception ioe) {
+            logger.info("Exception:"+ioe.getMessage());
+            ioe.printStackTrace();
+            ht.put("STATUS", "300");
+            ht.put("REASON", "Parsing Error : Improper Response From Server");
+            System.out.println(ht);
+            logger.info(ht);
+            return ht;
+        }
+        ht.put("STATUS", "00");
+       // System.out.println(ht);
+        logger.info("parseByDom:"+ht);
+        return ht;
+    }
+
+    public boolean callISORequest_WebServiceProcedure(String stan, String destinationMobileNo, String srcMobileNo, String bcoMobile, String serviceProvider, String unique) {
+
+        Connection con = getConnection();
+        CallableStatement callable = null;
+        boolean success = false;
+        try {
+            callable = con.prepareCall(" { call ISORequest_Dep_Webservice(?,?,?,?,?,?) }");
+            callable.setString(1, stan);
+            callable.setString(2, destinationMobileNo);
+            callable.setString(3, srcMobileNo);
+            callable.setString(4, bcoMobile);
+            callable.setString(5, serviceProvider);
+            callable.setString(6, unique);
+            int res = callable.executeUpdate();
+            if (res > 0) {
+                success = true;
+            }
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        logger.info("callISORequest_WebServiceProcedure:"+success);
+        return success;
+
+    }
+
+    synchronized public long getStanId(String bcoMobile) {
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+        long longNewStan = 0;
+        try {
+            String bankName = getBcoBank(bcoMobile);
+            con.setAutoCommit(false);
+            stmt = con.createStatement();
+            String updateStan = "update SystraceNo set STAN=STAN+1  where Bank_ID=( select bank_id from AssociateBank_MappingURL where AssociateBank='" + bankName + "')";
+            String getNewStan = "select stan from SystraceNo where Bank_ID=( select bank_id from AssociateBank_MappingURL where AssociateBank='" + bankName + "')";
+            logger.info("getStanId updadteStan query:"+updateStan);
+            logger.info("getStanId getNewStan query:"+getNewStan);
+            
+            int res = stmt.executeUpdate(updateStan);
+
+            if (res > 0) {
+                rs = stmt.executeQuery(getNewStan);
+                if (rs.next()) {
+                    longNewStan = rs.getLong("stan");
+                    con.commit();
+                }
+            }
+
+
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            e.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (stmt != null) {
+                    stmt.close();
+                }
+                if (con != null) {
+                    con.close();
+                }
+            } catch (Exception e) {
+                 logger.info("Exception:"+e.getMessage());
+            }
+
+        }
+        logger.info("getStanId returns:"+longNewStan);
+        return longNewStan;
+    }
+
+    public boolean callISOResponse_Disburse_WebserviceProcedure(long transId, String srcCustMobile, String destMobile, String standId, String Field60, String ProcCode, String ResCode, String transAmount, String Balance, String MTI, String AIIC, String Field54, String serviceProvider, String TransTime, String bcoFloat, String bcoCurrentFloat, String bcoMobile, String transactionDatetime, String serviceName, String DCD_REF_ID) {
+
+        Connection con = getConnection();
+        CallableStatement callable = null;
+        boolean success = false;
+        try {
+            callable = con.prepareCall(" { call ISOResponse_Disburse_Webservice(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
+            callable.setLong(1, transId);
+            callable.setString(2, srcCustMobile);
+            callable.setString(3, destMobile);
+            callable.setString(4, standId);
+            callable.setString(5, Field60);
+            callable.setString(6, ProcCode);
+            callable.setString(7, ResCode);
+            callable.setString(8, transAmount);
+            callable.setString(9, Balance);
+            callable.setString(10, MTI);
+            callable.setString(11, AIIC);
+            callable.setString(12, Field54);
+            callable.setString(13, serviceProvider);
+            callable.setString(14, TransTime);
+            callable.setString(15, bcoFloat);
+            callable.setString(16, bcoCurrentFloat);
+            callable.setString(17, bcoMobile);
+            callable.setString(18, transactionDatetime);
+            callable.setString(19, serviceName);
+            callable.setString(20, DCD_REF_ID);
+
+            int res = callable.executeUpdate();
+            if (res > 0) {
+                success = true;
+            }
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        
+        logger.info("callISOResponse_Disburse_WebserviceProcedure returns:"+success);
+        return success;
+
+    }
+
+    public int updateQuery(String query) {
+        // showOut("000000000000000" + query);
+        logger.info("updateQuery query:"+query);
+        Connection con = getConnection();
+        Statement stmt = null;
+        int res = 0;
+        try {
+            showOut(query);
+            stmt = con.createStatement();
+            // showOut(query);
+            res = stmt.executeUpdate(query);
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.printStackTrace();
+        } finally {
+            try {
+                stmt.close();
+                con.close();
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+            }
+        }
+        logger.info("updateQuery returns:"+res);
+        
+        return res;
+
+    }
+
+//   public String getCustomerName(String cusMobile) {
+//        
+//        Connection con = getConnection();
+//        Statement stmt = null;
+//        ResultSet rs=null;
+//        String name=null;
+//
+//        try {
+// 
+//            stmt = con.createStatement();
+//            //   Checking Bco Balance
+//            String query="select Cus_Name from Cus_Profile where Cus_MobileNo='"+cusMobile+"'";
+//            showOut(query);
+//           rs=stmt.executeQuery(query) ;
+//            
+//            if(rs.next()){
+//                name=rs.getString("Cus_Name");
+//            }
+//                      //  End of  Checking Bco Balance
+//
+//
+//        } catch (Exception ex) {
+//            ex.toString();
+//        } finally {
+//            try {
+//            
+//                stmt.close();
+//                con.close();
+//
+//            } catch (Exception ex) {
+//                ex.printStackTrace();
+//
+//            }
+//        }
+//
+//        return name;
+//
+//    }
+    public String subStringLast(String inputString, int lengthString) {
+        int sl = inputString.length();
+        if (sl <= lengthString) {
+            return inputString;
+        }
+
+        int startindex = sl - lengthString;
+
+        return "********" + inputString.substring(startindex);
+    }
+
+    public String getBankIdByName(String bankName) {
+
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+        String bankid = "";
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select Bank_ID from Subk_Config where bank='" + bankName + "'";
+            showOut(query);
+            logger.info("getBankIdByName query:"+query);
+            rs = stmt.executeQuery(query);
+            if (rs.next()) {
+                bankid = rs.getString("Bank_ID");
+            }
+
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+        logger.info("getBankIdByName returns:"+bankid);
+        return bankid;
+
+
+    }
+
+    public int updateTransactionStatus(long TransId, String Status, String reason) {
+        Connection con = getConnection(); //  creating new Connection
+
+        Statement stmt = null;
+        int res = 0;
+
+
+        try {
+
+            stmt = con.createStatement();
+            String query = "update Transaction_details set Trans_Status='" + Status + "',FailureReason='" + reason + "' where Trans_ID=" + TransId;
+            logger.info("updateTransactionStatus query:"+query);
+            res = stmt.executeUpdate(query);
+
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.printStackTrace();
+        } finally {
+            try {
+
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+            }
+        }
+
+         logger.info("updateTransactionStatus returns:"+res);
+        return res;
+    }
+
+    public String getServiceReferenceId(String serviceName) {
+
+        Connection con = getConnection();
+        Statement stmt = null;
+        ResultSet rs = null;
+        String refId = "";
+
+        try {
+
+            stmt = con.createStatement();
+            //   Checking Bco Balance
+            String query = "select Service_Ref from ListOfServices where Service_Name='" + serviceName + "'";
+            logger.info("getServiceReferenceId query:"+query);
+            showOut(query);
+            rs = stmt.executeQuery(query);
+            if (rs.next()) {
+                refId = rs.getString("Service_Ref");
+            }
+
+
+            //  End of  Checking Bco Balance
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.toString();
+        } finally {
+            try {
+
+                stmt.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+
+          logger.info("getServiceReferenceId returns:"+refId);
+        return refId;
+
+
+    }
+
+    public static void main(String args[]) {
+
+        DBHelper db = new DBHelper();
+
+        System.out.println(db.checkWalletFloat("8885588706", "EBT", 21600));
+
+    }
+
+    //******************************** function from tp ************************
+    synchronized public String hitMappingServer(String urlmap, String Parameter) {
+        String line = "";
+
+        logger.info("hitMappingServer url:"+urlmap+" parameter:"+Parameter);
+        try {
+
+            String ResultResponse = "";
+
+            String xmlData = Parameter;
+//mappingURL
+            xmlData = xmlData.replaceAll("^\\s+", "");
+            URL url = new URL(urlmap);
+
+            URLConnection conn = url.openConnection();
+            conn.setDoOutput(true);
+            conn.setDoInput(true);
+            //conn.setRequestMethod("POST");
+            conn.setUseCaches(false);
+            OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream());
+            wr.write(xmlData);
+            wr.flush();
+            wr.close();
+
+
+            conn.connect();
+
+            InputStream is = conn.getInputStream();
+            InputStreamReader isr = new InputStreamReader(is);
+            BufferedReader br = new BufferedReader(isr);
+
+
+
+            line = br.readLine();
+            do {
+
+
+                ResultResponse = ResultResponse + line;
+                line = br.readLine();
+            } while (line != null);//do
+
+
+            if (ResultResponse.length() == 0) {
+                return "MappingServerError";
+            } else if (ResultResponse.equalsIgnoreCase("")) {
+                return "MappingServerError";
+            } else if (ResultResponse.equalsIgnoreCase(null)) {
+                return "MappingServerError";
+            } /*
+             * else if(ResultResponse.contains("000000")) { return
+             * "MappingServerError"; }
+             */ else {
+         logger.info("hitMappingServer returns1:"+ResultResponse);
+                showOut(ResultResponse);
+                return ResultResponse;
+            }
+
+            // return ResultResponse;
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            return "MappingServerError";
+
+
+        }
+
+
+    }
+
+    public long updateBcoFloatReceived(String bcoMobile, String transAmt, String cmsMobile) {
+
+        logger.info("updateBcoFloatReceived bcomobile:"+bcoMobile+" transamt:"+transAmt+" cmsmobile:"+cmsMobile);
+        Connection con = getConnection(); //  creating new Connection
+        long transId = 0;
+        CallableStatement callable = null;
+        String floatAmount = null;
+        ResultSet rs = null;
+
+        try {
+            showOut("before callable");
+            showOut("bacomobiole " + bcoMobile);
+            showOut("transamt " + transAmt);
+            showOut("cmsMobile" + cmsMobile);
+            callable = con.prepareCall("{ call Update_BCO_Float_Received(?,?,?,?) }");
+            showOut("After Prepare Call");
+
+            callable.setString(1, bcoMobile);
+            callable.setString(2, transAmt);
+            callable.setString(3, cmsMobile);
+            callable.registerOutParameter(4, java.sql.Types.SMALLINT);
+            showOut("before execute");
+
+            callable.execute();
+
+
+            transId = callable.getLong(4);
+
+            showOut("transid " + transId);
+
+
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.printStackTrace();
+
+        } finally {
+            try {
+                // rs.close();
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        logger.info("updateBcoFloatReceived returns:"+transId);
+        return transId;
+    }
+
+    public long updateBcoFloatReturned(String bcoMobile, String transAmt, String cmsMobile) {
+        
+        logger.info("updateBcoFloatReturned bcoMobile:"+bcoMobile+" transamt:"+transAmt+" :cmsMobile:"+cmsMobile);
+
+        Connection con = getConnection(); //  creating new Connection
+        long transId = 0;
+        CallableStatement callable = null;
+        String floatAmount = null;
+        ResultSet rs = null;
+
+        try {
+            showOut("before callable");
+            showOut("bacomobiole " + bcoMobile);
+            showOut("transamt " + transAmt);
+            showOut("cmsMobile" + cmsMobile);
+
+            callable = con.prepareCall("{ call Update_BCO_Float_Returned(?,?,?,?) }");
+            showOut("After Prepare Call");
+            callable.setString(1, bcoMobile);
+            callable.setString(2, transAmt);
+            callable.setString(3, cmsMobile);
+            callable.registerOutParameter(4, java.sql.Types.SMALLINT);
+            showOut("before execute");
+
+            callable.execute();
+            showOut("after execute");
+
+            //  showOut("RS = " + rs);
+            showOut("before receive ");
+            transId = callable.getLong(4);
+
+            showOut("transid=" + transId);
+
+
+
+
+
+        } catch (Exception ex) {
+            logger.info("Exception:"+ex.getMessage());
+            ex.printStackTrace();
+
+        } finally {
+            try {
+                // rs.close();
+                callable.close();
+                con.close();
+
+            } catch (Exception ex) {
+                logger.info("Exception:"+ex.getMessage());
+                ex.printStackTrace();
+
+            }
+        }
+        logger.info("updateBcoFloatReturned returns:"+transId);
+        return transId;
+    }
+
+    public void showOut(String msg) {
+
+        if (Enable_console.equals("1")) {
+            System.out.println(msg);
+        }
+    }
+
+    public boolean updateCommissions(String bcoMobile, String amt, String bcoId, String transId) {
+        
+        logger.info("updateCommissions bcomobile:"+bcoMobile+" amt:"+amt+" transId:"+transId);
+        Connection con = null;
+        CallableStatement cstmt = null;
+        Statement st = null;
+        ResultSet rs = null;
+        String rateCardId = "";
+        double skoServCharge = 0d;
+        double subkServCharge = 0d;
+        int flag1 = 0;
+        int flag2 = 0;
+        String date1 = "replace(replace(replace(CONVERT([varchar],getdate(),(120)),'-',''),':',''),' ','')";
+        boolean b = false;
+        try {
+            con = getConnection();
+            st = con.createStatement();
+            cstmt = con.prepareCall("{ call pro_GetRateCardId(?) }");
+            cstmt.setString(1, bcoMobile);
+            rs = cstmt.executeQuery();
+
+            while (rs.next()) {
+                if (rs.getString("Service_Ref").equalsIgnoreCase("046")) {
+                    rateCardId = rs.getString("BSM_RD_ID");
+                }
+            }
+
+
+            cstmt = con.prepareCall("{ call Pro_ServiceCharge(?,?,?,?) }");
+
+            cstmt.setString(1, "BLRP_SKO");
+            cstmt.setString(2, amt);
+            cstmt.setString(3, rateCardId);
+            cstmt.registerOutParameter(4, java.sql.Types.DOUBLE);
+            cstmt.execute();
+            skoServCharge = cstmt.getDouble(4);
+
+            String query = "insert into BLRP_COMM(BC_BCO_ID,BC_Trans_ID,BC_Trans_DateTime,BC_Trans_Amt,BC_Trans_Comm,BC_Type)"
+                    + "	values('" + bcoId + "','" + transId + "'," + date1 + ",'" + amt + "','" + skoServCharge + "','BLRP_SKO')";
+            flag1 = st.executeUpdate(query);
+
+            cstmt = con.prepareCall("{ call Pro_ServiceCharge(?,?,?,?) }");
+
+            cstmt.setString(1, "BLRP_SUBK");
+            cstmt.setString(2, amt);
+            cstmt.setString(3, rateCardId);
+            cstmt.registerOutParameter(4, java.sql.Types.DOUBLE);
+
+            cstmt.execute();
+            subkServCharge = cstmt.getDouble(4);
+
+            query = "insert into BLRP_COMM(BC_BCO_ID,BC_Trans_ID,BC_Trans_DateTime,BC_Trans_Amt,BC_Trans_Comm,BC_Type)"
+                    + "	values('" + bcoId + "','" + transId + "'," + date1 + ",'" + amt + "','" + subkServCharge + "','BLRP_SUBK')";
+            flag2 = st.executeUpdate(query);
+
+            if (flag1 > 0 && flag2 > 0) {
+                b = true;
+            } else {
+                b = false;
+            }
+
+
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            System.out.println(e);
+            b = false;
+        }
+        logger.info("updateCommissions return b " + b);
+        return b;
+    }
+
+    public boolean bcowalletupdate(String bcoMobile, String bcopin, float transAmt, String transId)
+            throws Exception {
+        Connection con = getConnection(); //  creating new Connection
+        logger.info("&&&&&&&&&&&&&&&&&&&&&& Inside bco wallet");
+        String transaction_id = transactionId;
+        System.out.println("transaction id is: " + transaction_id);
+        Statement stmt = null;
+        String responseString = null;
+        ResultSet rs = null;
+        Double CurrentFloat_Amount = 0D;
+        Double Last_FloatAmount = 0D;
+
+        Double CurrentFloat = 0D;
+        Double Last_Float = 0D;
+        try {
+            String validation = bcoLogin(bcoMobile, bcopin);
+            if (validation.equalsIgnoreCase("SUCCESS")) {
+
+                stmt = con.createStatement();
+                String bcoFloatQuery_get = "SELECT CurrentFloat_Amount,Last_FloatAmount FROM Bco_Float WHERE BCO_ID  in (" + "select BCO_ID  from BCO_Profile where BCO_MobileNo='" + bcoMobile + "') ";
+                logger.info("bcoFloat query is:" + bcoFloatQuery_get);
+                rs = stmt.executeQuery(bcoFloatQuery_get);
+                logger.info("Data from Result Set is: " + rs);
+
+                //   ArrayList bfq = (ArrayList)stmt.executeQuery(bcoFloatQuery_get);
+
+
+                if (rs.next()) {
+                    //  HashMap hm1 = (HashMap) rs.getArray(0);
+                    // logger.info("bco mobile is after executing query is  " + hm1.get("BCO_MobileNo").toString());
+                    CurrentFloat_Amount = Double.valueOf(rs.getString("CurrentFloat_Amount").toString());
+                    if (CurrentFloat_Amount == null) {
+                        CurrentFloat_Amount = 0D;
+                    }
+
+                    Last_FloatAmount = Double.valueOf(rs.getString("Last_FloatAmount").toString());
+                    if (Last_FloatAmount == null) {
+                        Last_FloatAmount = 0D;
+                    }
+
+                    if (CurrentFloat_Amount < Double.valueOf(transAmt)) {
+                        return false;
+
+                    }
+                    Double TransCurrentAMT = CurrentFloat_Amount;
+                    logger.info(TransCurrentAMT + " Transaction AMount");
+
+                    Double TransPreviousAMT = TransCurrentAMT;
+                    TransCurrentAMT = TransCurrentAMT - transAmt;
+
+                    logger.info(TransCurrentAMT + " Transaction AMount after");
+
+                    con.setAutoCommit(false);
+
+                    String floatAuditQuery = "insert into Float_Audit(Trans_ID,CurrentFloat_Amount,PreviousFloat_Amount,FA_Remarks) values ('" + transId + "','" + TransCurrentAMT + "','" + TransPreviousAMT + "','BSFL Loan Repayment')";
+                    String bco_Float = "Update BCO_Float set CurrentFloat_Amount='" + TransCurrentAMT + "',Last_FloatAmount='" + TransPreviousAMT + "',Last_TransID='" + transaction_id + "',Updated_Datetime=replace(replace(replace(CONVERT([varchar],getdate(),(120)),'-',''),':',''),' ','') where BCO_Id in (" + "select BCO_ID  from BCO_Profile where BCO_MobileNo='" + bcoMobile + "')";
+
+                    logger.info("Bco Update Query is:" + bco_Float);
+                    logger.info("flaot audit :"+floatAuditQuery);
+
+                    int flag1 = stmt.executeUpdate(bco_Float);
+                    int flag2 = stmt.executeUpdate(floatAuditQuery);
+
+                    if (flag1 > 0 && flag2 > 0) {
+                        con.commit();
+                    } else {
+                        con.rollback();
+                    }
+                    return true;
+
+                } else {
+
+                    return false;
+
+                }
+
+            } else {
+                logger.info("BCO doesnot exit");
+            }
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            e.printStackTrace();
+         
+        }
+        return true;
+    }
+
+    public String getLastTransactions(String bcoMob) {
+        try {
+            String query = "select top 5 bt.BT_Receipt_Id,bp.BCO_Name,bp.BCO_MobileNo,td.Trans_DateTime,td.Trans_Amount,"
+                    + " td.Trans_Status, td.Trans_ID,td.BCO_ID,td.CusMobileNo as loanNumber,td.Remarks"
+                    + "  from Transaction_details td,BCO_Profile bp ,Bp_Transaction bt where td.BCO_ID=bp.BCO_ID"
+                    + "  and td.Trans_Type='046' and td.Trans_Status='success' "
+                    + " and bp.BCO_MobileNo='" + bcoMob + "' "
+                    + " and td.BCO_ID=bt.BT_Outlet_Id and td.Trans_ID=bt.BT_transaction_Id order by td.Trans_DateTime desc";
+
+            System.out.println("getLastTransactions is:  " + query);
+            Connection con = getConnection();
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(query);
+            StringBuilder result = new StringBuilder();
+
+            while (rs.next()) {
+                result = result.append(rs.getString("Trans_ID")).append("|").append(String.format("%.2f", rs.getFloat("Trans_Amount"))).append("|").append(rs.getString("loanNumber")).append("|").append(rs.getString("Trans_DateTime")).append("#");
+            }
+            logger.info("getLastTransactions returns1:"+result.toString());
+            return result.toString();
+
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            System.out.println("$$$$$ " + e);
+            return null;
+        }
+    }
+
+    //This method is added for PFloan recovery. Author:by Ramakrishna
+    public String getLastTransactions(String bcoMob, String serviceType) {
+        try {
+            // String servicType="049";
+            String query = "select top 5 bt.BT_Receipt_Id,bp.BCO_Name,bp.BCO_MobileNo,td.Trans_DateTime,td.Trans_Amount,"
+                    + " td.Trans_Status, td.Trans_ID,td.BCO_ID,td.CusMobileNo as loanNumber,td.Remarks"
+                    + "  from Transaction_details td,BCO_Profile bp ,Bp_Transaction bt where td.BCO_ID=bp.BCO_ID"
+                    + "  and td.Trans_Type='" + serviceType + "'   and td.Trans_Status='success' "
+                    + " and bp.BCO_MobileNo='" + bcoMob + "' "
+                    + " and td.BCO_ID=bt.BT_Outlet_Id and td.Trans_ID=bt.BT_transaction_Id order by td.Trans_DateTime desc";
+
+            showOut("query is  " + query);
+            logger.info("getLastTransactions query:"+query);
+            Connection con = getConnection();
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(query);
+            StringBuilder result = new StringBuilder();
+            logger.info(" Last tx details for serviceType:" + serviceType);
+            while (rs.next()) {
+                result = result.append(rs.getString("Trans_ID")).append("|").append(String.format("%.2f", rs.getFloat("Trans_Amount"))).append("|").append(rs.getString("loanNumber")).append("|").append(rs.getString("Trans_DateTime")).append("#");
+            }
+            showOut("Response:" + result.toString());
+            return result.toString();
+
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            showOut("$$$$$ " + e);
+            return null;
+        }
+
+    }
+
+    public HashMap getTransDetails(String transId, String bcoMob) {
+
+        HashMap hm = new HashMap();
+        try {
+            String query = "select bt.BT_Receipt_Id,bp.BCO_Name,bp.BCO_MobileNo,td.Trans_DateTime,td.Trans_Amount,"
+                    + " td.Trans_Status, td.Trans_ID,td.BCO_ID,td.CusMobileNo as loanNumber,td.Remarks"
+                    + "  from Transaction_details td,BCO_Profile bp,Bp_Transaction bt where td.BCO_ID=bp.BCO_ID"
+                    + "  and td.Trans_Type='046' and td.Trans_Status='success' "
+                    + " and bp.BCO_MobileNo='" + bcoMob + "' "
+                    + " and td.BCO_ID=bt.BT_Outlet_Id and td.Trans_ID=bt.BT_transaction_Id and td.Trans_ID='" + transId + "'";
+
+            logger.info("getTransDetails query :" + query);
+            Connection con = getConnection();
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(query);
+
+            if (rs.next()) {
+                String cusName = "";
+                String unitCode = "";
+                String remarks = rs.getString("Remarks");
+                if (remarks.contains("~")) {
+                    cusName = remarks.substring(0, remarks.indexOf('~'));
+                    unitCode = remarks.substring(remarks.indexOf('~') + 1, remarks.length());
+
+                } else {
+                    cusName = "Improper Name";
+                    unitCode = "Improper UnitCode";
+                }
+                hm.put("bcoName", rs.getString("BCO_Name"));
+                hm.put("bcoMob", rs.getString("BCO_MobileNo"));
+                hm.put("transDate", rs.getString("Trans_DateTime"));
+                //hm.put("transAmt", rs.getString("Trans_Amount"));
+                hm.put("transAmt", String.format("%.2f", rs.getFloat("Trans_Amount")));
+                hm.put("transStatus", rs.getString("Trans_Status"));
+                hm.put("transId", rs.getString("Trans_ID"));
+                hm.put("bcoId", rs.getString("BCO_ID"));
+                hm.put("loanNo", rs.getString("loanNumber"));
+                hm.put("cusName", cusName);
+                hm.put("unitCode", unitCode);
+                hm.put("receiptId", rs.getString("BT_Receipt_Id"));
+            }
+            logger.info("getTransDetails returns :"+hm);
+            return hm;
+
+        } catch (Exception e) {
+            
+            logger.info("Exception:"+e.getMessage());
+            System.out.println(e);
+            return null;
+        }
+    }
+
+    //This method is added for PFloan recovery. Author :Ramakrishna
+    public HashMap getTransDetails(String transId, String bcoMob, String serviceType) {
+
+        HashMap hm = new HashMap();
+        try {
+            String query = "select bt.BT_Receipt_Id,bp.BCO_Name,bp.BCO_MobileNo,td.Trans_DateTime,td.Trans_Amount,"
+                    + " td.Trans_Status, td.Trans_ID,td.BCO_ID,td.CusMobileNo as loanNumber,td.Remarks"
+                    + "  from Transaction_details td,BCO_Profile bp,Bp_Transaction bt where td.BCO_ID=bp.BCO_ID"
+                    + "  and td.Trans_Type='" + serviceType + "' and td.Trans_Status='success' "
+                    + " and bp.BCO_MobileNo='" + bcoMob + "' "
+                    + " and td.BCO_ID=bt.BT_Outlet_Id and td.Trans_ID=bt.BT_transaction_Id and td.Trans_ID='" + transId + "'";
+
+            showOut("getTransDetails query is  " + query);
+           logger.info("getTransDetails query is  " + query);
+            Connection con = getConnection();
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(query);
+     
+            if (rs.next()) {
+                String cusName = "";
+                String unitCode = "";
+                String remarks = rs.getString("Remarks");
+                if (remarks.contains("~")) {
+                    cusName = remarks.substring(0, remarks.indexOf('~'));
+                    unitCode = remarks.substring(remarks.indexOf('~') + 1, remarks.length());
+
+                } else {
+                    cusName = "Improper Name";
+                    unitCode = "Improper UnitCode";
+                }
+                hm.put("bcoName", rs.getString("BCO_Name"));
+                hm.put("bcoMob", rs.getString("BCO_MobileNo"));
+                hm.put("transDate", rs.getString("Trans_DateTime"));
+                //hm.put("transAmt", rs.getString("Trans_Amount"));
+                hm.put("transAmt", String.format("%.2f", rs.getFloat("Trans_Amount")));
+                hm.put("transStatus", rs.getString("Trans_Status"));
+                hm.put("transId", rs.getString("Trans_ID"));
+                hm.put("bcoId", rs.getString("BCO_ID"));
+                hm.put("loanNo", rs.getString("loanNumber"));
+                hm.put("cusName", cusName);
+                hm.put("unitCode", unitCode);
+                hm.put("receiptId", rs.getString("BT_Receipt_Id"));
+            }
+            logger.info("getTransDetails returns:"+hm);
+            return hm;
+
+        } catch (Exception e) {
+            logger.info("Exception:"+e.getMessage());
+            System.out.println(e);
+            return null;
+        }
+    }
+}

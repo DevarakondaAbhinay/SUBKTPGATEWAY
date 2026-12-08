@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.ubiekyc.model.BCOProfile" table="BCO_Profile">
+        <id name="bcoid" column="BCO_ID" type="long" unsaved-value="null"/>
+        <property name="bcoName" column="BCO_Name" type="string"/>
+        <property name="mobileno" column="BCO_MobileNo" type="string"/>
+        <property name="terminalid" column="TerminalID" type="string"/>
+        <property name="bankAssociated" column="Bank_Associated" type="string"/>
+        <property name="status" column="status" type="string"/>
+    </class>
+</hibernate-mapping>

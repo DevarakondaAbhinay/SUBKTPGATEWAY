@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.CreditBureauData" table="creditbureau_data">
+<!--		<id name="cbId" type="long" unsaved-value="null">
+			<column name="cbId" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>-->
+                <id name="cbId" type="java.lang.Long">
+                    <column name="cbId" />
+                    <generator class="identity" />
+                </id>
+                <property name="kycUpload1" column="kycUpload1" />
+                <property name="kycUpload2" column="kycUpload2" />
+                <property name="cibilConcernFormUpload" column="CibilConcernFormUpload" />
+                <property name="aadharFrontUpload" column="AadharFrontUpload" />
+                <property name="aadharBackUpload" column="AadharBackUpload" />
+                <property name="applicantName" column="ApplicantName" />
+                <property name="shopName" column="ShopName" />
+                <property name="address" column="Address" />
+                <property name="mobileNo" column="MobileNo" />
+                <property name="loanAmount" column="LoanAmount" />
+                <property name="aadharNumber" column="AadharNumber" />
+                <property name="applicationId" column="Applicationid" />
+                <property name="customerType" column="type_customer" />
+                <property name="subkId" column="SubkId" />
+                <property name="cibilScore" column="cibilScore" />
+                <property name="cibilReportUpload" column="cibilReportUpload" />
+                <property name="cbStatus" column="cbStatus" />
+                <property name="fieldStaffId" column="fieldStaffId" />
+                <property name="holcVerificationStatus" column="holcVerificationStatus" />
+                <property name="holcUpdatedDatetime" column="holcUpdatedDatetime" />
+                <property name="holcRemarks" column="holcRemarks" />
+                <property name="opVerificationStatus" column="opVerificationStatus" />
+                <property name="opUpdatedDatetime" column="opUpdatedDatetime" />
+                <property name="opRemarks" column="opRemarks" />
+                <property name="fieldStaffUpdatedDatetime" column="fieldStaffUpdatedDatetime" />
+                <property name="cbVerificationStatus" column="cbVerificationStatus" />
+                <property name="cbUpdatedDatetime" column="cbUpdatedDatetime" />
+                <property name="cbRemarks" column="cbRemarks" />
+                <property name="cmVerificationStatus" column="cmVerificationStatus" />
+                <property name="cmUpdatedDatetime" column="cmUpdatedDatetime" />
+                <property name="cmRemarks" column="cmRemarks" />
+                <property name="branchId" column="branchId" />
+                
+	</class>
+	
+</hibernate-mapping>

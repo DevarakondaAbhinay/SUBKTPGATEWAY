@@ -1,0 +1,75 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.sollet.luckydraw;
+
+/**
+ *
+ * @author 1042
+ */
+public class LotteryWinner {
+
+    public static com.uniphore.log.Log log = new com.uniphore.log.Log();
+    org.apache.log4j.Logger logger = log.getLogger(LotteryWinner.class);
+    boolean isWinner = false;
+
+    public int getPrizeMoney(String customerId, String bcsaId) {
+        int result;
+        LotteryWinnerDao lwDAO = new LotteryWinnerDao();
+        int count = lwDAO.noOfTx(bcsaId, customerId);
+        logger.info("Count: " + count);
+        if (count > 0) {
+            logger.info(customerId + " is not eligible for Lottery");
+            result = 0;
+            return result;
+        }
+        LotteryWinnerJB winnerRecordjb = lwDAO.getWinnerRecord(bcsaId);
+        if (winnerRecordjb == null) {
+            String winners = lwDAO.generateNextWinners();
+            winnerRecordjb = new LotteryWinnerJB();
+            winnerRecordjb.setBcomobile(bcsaId);
+            winnerRecordjb.setWinners(winners);
+            winnerRecordjb.setCustomersCount(Integer.toString(0));
+            lwDAO.insertWinnerRecord(winnerRecordjb);
+            System.out.println("Winner record is inserted.");
+            logger.info("Winner record is inserted.");
+        }
+        int cnt = Integer.parseInt(winnerRecordjb.getCustomersCount());
+        cnt = cnt + 1;
+        System.out.println("Customer count is :" + cnt);
+        logger.info("Customer count is :" + cnt);
+        winnerRecordjb.setCustomersCount(Integer.toString(cnt));
+        isWinner = lwDAO.amIWinner(winnerRecordjb);
+        lwDAO.updateWinners(winnerRecordjb);
+        if (!isWinner) {
+            logger.info(customerId + " is not a winner");
+            result = 0;
+
+        } else {
+            logger.info(customerId + " is  a winner");
+            String amt = lwDAO.getFTAmount(bcsaId);
+            logger.info("Fund transfer Amt:" + amt);
+            result = Integer.parseInt(amt);            
+        }
+        logger.info("Result:" + result);
+        return result;
+        
+    }
+    
+    public boolean rollbackWinnerCounter(String customerId, String bcsaId){
+        boolean result;
+        LotteryWinnerDao lwDAO = new LotteryWinnerDao();
+        result = lwDAO.decrementCustCount(bcsaId);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        LotteryWinner lw = new LotteryWinner();
+        //int pm = lw.getPrizeMoney("1111000172", "8885588705");
+        //int pm = lw.getPrizeMoney("4408000003", "8885588705");
+        //boolean pm = lw.rollbackWinnerCounter("4408000003", "8885588705");
+        boolean pm = lw.rollbackWinnerCounter("4408000003", "8008203927");
+        System.out.println("pm: " + pm);
+    }
+}

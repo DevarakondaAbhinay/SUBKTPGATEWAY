@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.HelpDeskCallData" table="HelpDeskCallData">
+<!--		<id name="applicationId" type="long" unsaved-value="null">
+			<column name="ApplicationId" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>-->
+                <id name="applicationId" type="long" column="ApplicationId" >
+                    <generator class="assigned"/>
+                </id>
+                <property name="applicantNameRadio" column="applicantNameRadio" />
+                <property name="applicantNameRemark" column="applicantNameRemark" />
+                <property name="applicantVillNameRadio" column="applicantVillNameRadio" />
+                <property name="applicantVillNameRemark" column="applicantVillNameRemark" />
+                <property name="applicantShopNameRadio" column="applicantShopNameRadio" />
+                <property name="applicantShopNameRemark" column="applicantShopNameRemark" />
+                <property name="applicantActivityRadio" column="applicantActivityRadio" />
+                <property name="applicantActivityRemark" column="applicantActivityRemark" />
+
+                <property name="loanProductKnownFrom" column="loanProductKnownFrom" />
+                <property name="loanProductKnownFromRemark" column="loanProductKnownFromRemark" />
+
+                <property name="loanAppliedAmountRadio" column="loanAppliedAmountRadio" />
+                <property name="loanAppliedAmountRemark" column="loanAppliedAmountRemark" />
+                <property name="loanPurposeRadio" column="loanPurposeRadio" />
+                <property name="loanPurposeRemark" column="loanPurposeRemark" />
+                <property name="loanROIRadio" column="loanROIRadio" />
+                <property name="loanROIRemark" column="loanROIRemark" />
+                <property name="loanLPFRadio" column="loanLPFRadio" />
+                <property name="loanLPFRemark" column="loanLPFRemark" />
+                <property name="loanEMIRadio" column="loanEMIRadio" />
+                <property name="loanEMIRemark" column="loanEMIRemark" />
+                <property name="loanPaymentModeRadio" column="loanPaymentModeRadio" />
+                <property name="loanPaymentModeRemark" column="loanPaymentModeRemark" />
+
+                <property name="visitedFrmSubK" column="visitedFrmSubK" />
+                <property name="visitedFrmSubKRemark" column="visitedFrmSubKRemark" />
+                <property name="visitorFrmSubKName" column="visitorFrmSubKName" />
+                <property name="visitorFrmSubKNameRemark" column="visitorFrmSubKNameRemark" />
+                <property name="noOfVisitCount" column="noOfVisitCount" />
+                <property name="noOfVisitCountRemark" column="noOfVisitCountRemark" />
+
+                <property name="visitedFrmSubKBehaviour" column="visitedFrmSubKBehaviour" />
+                <property name="visitedFrmSubKBehaviourRemark" column="visitedFrmSubKBehaviourRemark" />
+                <property name="haveMoneyGivenToAnyone" column="haveMoneyGivenToAnyone" />
+                <property name="haveMoneyGivenToAnyoneRemark" column="haveMoneyGivenToAnyoneRemark" />
+                <property name="moneyGivenToName" column="moneyGivenToName" />
+                <property name="moneyGivenToNameRemark" column="moneyGivenToNameRemark" />
+                <property name="moneyGivenAmount" column="moneyGivenAmount" />
+                <property name="moneyGivenAmountRemark" column="moneyGivenAmountRemark" />
+                <property name="moneyGivenReason" column="moneyGivenReason" />
+                <property name="moneyGivenReasonRemark" column="moneyGivenReasonRemark" />
+                
+	</class>
+	
+</hibernate-mapping>

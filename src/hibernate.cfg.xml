@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration
+PUBLIC "-//Hibernate/Hibernate Configuration DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- property name="hibernate.dialect">org.hibernate.dialect.DB2Dialect</property>
+            <property name="transaction.manager_lookup_class">org.hibernate.transaction.WebSphereTransactionManagerLookup</property>
+            <property name="hibernate.transaction.factory_class">org.hibernate.transaction.JTATransactionFactory</property>
+        <property name="jta.UserTransaction">java:comp/UserTransaction</property-->
+	    
+        <property name="hibernate.dialect">org.hibernate.dialect.SQLServerDialect</property>
+        <!-- <property name="hibernate.connection.pool_size">10</property>-->
+        <property name="hibernate.connection.pool_size">100</property>
+        <property name="hibernate.show_sql">true</property>
+        <!--<property name="hibernate.format_sql">true</property>-->
+        <!--property name="transaction.manager_lookup_class">org.hibernate.transaction.WebSphereTransactionManagerLookup</property-->
+        <!--		property name="hibernate.connection.driver_class">oracle.jdbc.driver.OracleDriver</property>
+        <property name="hibernate.connection.url">jdbc:oracle:thin:@10.128.3.201:1521:c1ssoddb</property>
+        <property name="hibernate.connection.username">c1s</property>
+        <property name="hibernate.connection.password">chennai123</property -->
+		 
+        <!-- following mapping files have a dependendy on  -->
+        <!-- 'jbpm-identity-{version}.jar', mapping files  -->
+        <!-- of the pluggable jbpm identity component.     -->
+        <!-- comment out the following 3 lines if you don't-->
+        <!-- want to use the default jBPM identity mgmgt   -->
+        <!-- component                                     -->
+	
+        <!-- <mapping resource="Registration.xml"/>-->
+        <mapping resource="Customer_hbm.xml"/>		
+        <mapping resource="BCORegistration_hbm.xml"/>
+        <mapping resource="Login.xml"/>
+        <mapping resource="NVRBioMetric_hbm.xml"/>
+        <mapping resource="SubkConfig.xml"/>
+        <mapping resource="SubkMapServer.xml"/>
+        <mapping resource="TransactionDetails.xml"/>
+        <mapping resource="UCIDTransDetails.xml"/>
+        <mapping resource="STAN.xml"/>
+        <mapping resource="Outdial_hbm.xml"/>
+        <mapping resource="ISORequest_hbm.xml"/>
+        <mapping resource="BCO_Float_hbm.xml"/>
+        <mapping resource="Master_TxionLimit.xml"/>
+        <mapping resource="Customer_LimitAmt.xml"/>
+        <mapping resource="ResponseCode.xml"/>
+        <mapping resource="StaffEmpAccess.xml"/>
+        <mapping resource="CusFPReg.xml"/>
+        <mapping resource="ErrorUCIDTransDetails.xml"/>
+        <mapping resource="OXIDTHProvider.xml"/>
+        <mapping resource="AccountTypeDetails_hbm.xml"/>
+        <mapping resource="SubkResponseCodes_hbm.xml"/>
+        <mapping resource="FieldStaffLogin_hbm.xml" />
+        <mapping resource="FieldStaffFloat_hbm.xml" />
+        <!--<mapping resource="STAN.hbm.xml" />-->
+        <mapping resource="BCOProfile.hbm.xml"/>
+        
+        <mapping resource="InitialDepositDetails_hbm.xml"/>
+        <!--<mapping resource="RemittanceTxnDetails_hbm.xml"/>-->
+    
+        <mapping resource="Subscription.xml"/>
+        <!--<mapping resource="BCOProfile.xml"/>
+        <mapping resource="TransactionDetails1.xml"/>
+        <mapping resource="ISO_Response.xml"/>-->
+        <mapping resource="BCOAlertMessage.xml"/>
+        <mapping resource="BCOAlertType.xml"/>
+        <mapping resource="BCOAlertResponseHistory.xml"/>
+        <mapping resource="SB_Account_hbm.xml"/>
+        <mapping resource="FX_Appraisal_hbm.xml"/>
+        <mapping resource="UBILoanProduct.hbm.xml"/>
+        <mapping resource="HOLCLogin_hbm.xml"/>
+        <mapping resource="FX_AppraisalPlus_hbm.xml"/>
+        <mapping resource="LoanOrigination.hbm.xml"/>
+        <mapping resource="LoanPreacquisition.hbm.xml"/>
+        <mapping resource="HolcApprovels.hbm.xml"/>
+        <mapping resource="UnitODStatus.hbm.xml"/>
+        <mapping resource="HelpDeskRemarks.hbm.xml"/>
+        <mapping resource="HelpDeskHistory.hbm.xml"/>
+        <mapping resource="OperationsHistory.hbm.xml"/>
+        <mapping resource="CreditBureauData.hbm.xml"/>
+        <mapping resource="HelpDeskCallData.hbm.xml"/>
+        <mapping resource="NPALoanCollection_hbm.xml"/>
+        <mapping resource="SB_OnlineAccc_NewDedup.hbm.xml"/>
+        <mapping resource="UBI_Ekyc_Request.hbm.xml"/>
+        <mapping resource="UBI_Ekyc_Response.hbm.xml"/>
+        <mapping resource="CustomerConsentConfirmation.xml"/>
+        <mapping resource="RBLLoanCollectionData.xml"/>
+        <mapping resource="RBLLoanCollectionPaymentDetails.xml"/>
+        <mapping resource="AgentLoanCollectionDatafetch.xml"/>
+        <mapping resource="AgentLoanCollectionPaymentIDGenerator.xml"/>
+        <mapping resource="AgentLoanCollectionPaymentDetails.xml"/>
+        <mapping resource="Agent_Password_Details_hbm.xml"/>
+        <mapping resource="Agent_Password_Change_History_hbm.xml"/>
+        <mapping resource="Agent_Vaccination_History_hbm.xml"/>
+    </session-factory>
+</hibernate-configuration>

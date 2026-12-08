@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="com.uniphore.forms.StaffLoginForm" table="Emp_Access">
+		<id name="refID" type="long" unsaved-value="null">
+			<column name="Ref_id" not-null="true"/>
+		</id>
+		<property name="staffMobile" column="mobile" type="string"/> 
+		<property name="staffPin" column="PIN" type="string"/> 
+		<property name="staffID" column="empid" type="string"/> 
+		<property name="staffName" column="name" type="string"/> 
+		<property name="staffAccess" column="access" type="string"/> 
+		<property name="staffBank" column="Entity_name" type="string"/> 
+   </class>
+
+
+</hibernate-mapping>

@@ -1,0 +1,175 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.uniphore.util;
+
+import com.uniphore.base64Coder.Base64Coder;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLConnection;
+import java.sql.*;
+import java.util.*;
+import sun.misc.BASE64Decoder;
+
+/**
+ *
+ * @author C003
+ */
+public class getCustAccNo {
+
+    public Connection getConnetion() throws SQLException, ClassNotFoundException {
+        ResourceBundle rb = ResourceBundle.getBundle("com.uniphore.Resources//uniphoreResource");
+       Connection con=null;
+        // Class.forName(rb.getString("DRIVER"));
+       // Connection con = DriverManager.getConnection(rb.getString("url"));
+
+        String driver = rb.getString("DRIVER");
+        String url = rb.getString("DB-URL");
+        String username = rb.getString("USERNAME");
+        String pwd = rb.getString("PASSWORD");
+
+        Class.forName(driver);
+        con = DriverManager.getConnection(url, username, pwd);
+        return con;
+    }
+
+    public void closeConnection(Connection con) throws SQLException {
+        if (con != null) {
+            con.close();
+        }
+    }
+
+    public String getDetails(String sb) throws SQLException {
+        Connection con = null;
+        getCustAccNo cusObj = new getCustAccNo();
+        try {
+            System.out.println("Inside Get Acc Details :XXXXXX");
+            XMLParser parser = new XMLParser();
+            InputStream ins = new ByteArrayInputStream(sb.getBytes());
+            HashMap ht = parser.parseByDom(ins);
+            String cusMob = ht.get("ACCOUNTNUMBER").toString();
+            cusMob = Base64Coder.decodeString(cusMob);
+            System.out.println("inside Get Acc Details :XXXXXX" + cusMob + "Length:" + cusMob.length());
+            // con = cusObj.getConnetion();
+            if (cusMob.length() == 10) {
+                con = cusObj.getConnetion();
+                Statement st = con.createStatement();
+                System.out.println("Before Initiating Data Req");
+                String query = "select URL from AssociateBank_MappingURL,Cus_Profile where AssociateBank=Bank_Associated and Cus_MobileNo='" + cusMob + "'";
+                System.out.println("url query " + query);
+                ResultSet rst = st.executeQuery(query);
+                System.out.println(query);
+                String mappingURL = "";
+                if (rst.next()) {
+                    mappingURL = rst.getString("URL");
+//                    mappingURL="http://182.18.149.67:8080/SubK_DEMO/subk.jsp?flag=1&mobilenumber=9999999902&acctype=1&bid=001&username=administrator&password=uniphore&authkey=Kvifnzo";
+                } else {
+                    return "Mapping url not found";
+                }
+
+                String SParameters = "flag=1&mobilenumber=" + cusMob + "&acctype=1&bid=001&username=administrator&password=uniphore&authkey=Kvifnzo";
+                String SMappingXMLSelf = new getCustAccNo().hitMappingServer(mappingURL, SParameters);
+                if (SMappingXMLSelf.equalsIgnoreCase("MappingServerError")) {
+                    return "MappingServerError";
+                }
+
+                System.out.println("the smapping xml self is " + SMappingXMLSelf);
+                InputStream is = new ByteArrayInputStream(SMappingXMLSelf.getBytes());
+                XMLParser xmlparser = new XMLParser();
+                HashMap hash = xmlparser.parseByDom(is);
+                String cusAccountNo = "";
+                if (hash.get("AccountNumber") != null || !hash.get("AccountNumber").toString().isEmpty()) {
+                    cusAccountNo = hash.get("AccountNumber").toString();
+                } else {
+                    return "No customer found";
+                }
+                ht.put("ACCOUNTNUMBER", Base64Coder.encodeString(cusAccountNo));
+                System.out.println("Before HT... Return" + ht);
+                return xmlresp(ht);
+                //sb.replaceAll("<ACCOUNTNUMBER>" + cusMob + "</ACCOUNTNUMBER>", "<ACCOUNTNUMBER>" + cusAccountNo + "</ACCOUNTNUMBER>");
+            }
+            return sb;
+        } catch (Exception e) {
+            System.out.println("Exp at getCustAccNo "+e);
+            return null;
+        } finally {
+            cusObj.closeConnection(con);
+        }
+
+    }
+
+    public String hitMappingServer(String urlmap, String Parameter) {
+        String line = "";
+        System.out.println("input;" + urlmap + Parameter);
+        try {
+
+            String ResultResponse = "";
+            String xmlData = Parameter;
+//mappingURL
+            xmlData = xmlData.replaceAll("^\\s+", "");
+            URL url = new URL(urlmap);
+            URLConnection conn = url.openConnection();
+            conn.setDoOutput(true);
+            conn.setDoInput(true);
+            //conn.setRequestMethod("POST");
+            conn.setUseCaches(false);
+            OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream());
+            wr.write(xmlData);
+            wr.flush();
+            wr.close();
+            conn.connect();
+
+            InputStream is = conn.getInputStream();
+            InputStreamReader isr = new InputStreamReader(is);
+            BufferedReader br = new BufferedReader(isr);
+
+
+
+            line = br.readLine();
+            do {
+                ResultResponse = ResultResponse + line;
+                line = br.readLine();
+            } while (line != null);//do
+
+            if (ResultResponse.length() == 0) {
+                return "MappingServerError";
+            } else if (ResultResponse.equalsIgnoreCase("")) {
+                return "MappingServerError";
+            } else if (ResultResponse.equalsIgnoreCase(null)) {
+                return "MappingServerError";
+            } /*
+             * else if(ResultResponse.contains("000000")) { return
+             * "MappingServerError"; }
+             */ else {
+                return ResultResponse;
+            }
+
+            // return ResultResponse;
+        } catch (Exception ex) {
+            System.out.println("Exception ### "+ex);
+            return "MappingServerError";
+
+
+        }
+
+
+    }
+
+    public String xmlresp(HashMap xml_ht) {
+        StringBuffer sb = new StringBuffer();
+        sb.append("<FI_BIOMETRIC_REQ>\n");
+
+        Set set = xml_ht.keySet();
+        Iterator iterator = set.iterator();
+        while (iterator.hasNext()) {
+            String key = iterator.next().toString();
+            sb.append("<" + key + ">" + xml_ht.get(key) + "</" + key + ">\n");
+        }
+        sb.append("</FI_BIOMETRIC_REQ>");
+
+//        showOut("THE XML REPONSE :\n" + sb.toString());
+        return sb.toString();
+    }
+}

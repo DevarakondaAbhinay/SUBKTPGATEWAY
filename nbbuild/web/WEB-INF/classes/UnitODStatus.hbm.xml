@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.UnitODStatus" table="Unit_OD_Status">
+		<id name="solID" type="string" unsaved-value="null">
+			<column name="solID" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>
+		<property name="OD" column="OD" /> 
+                <property name="createDateTime" column="create_date_time" /> 
+                <property name="updateDateTime" column="update_date_time" /> 
+                
+	</class>
+	
+</hibernate-mapping>

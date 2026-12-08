@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.RemittanceTransactionForm" table="Remittance_Transactions">
+		<id name="transID" unsaved-value="null" >
+			<column name="Trans_ID" not-null="true" />
+			
+		</id>
+		<property name="stan" column="stan" />
+                <property name="bcoID" column="BCO_ID" type="string"/>
+                <property name="datetime" column="Trans_DateTime" type="string"/>
+                <property name="transAmt" column="Trans_Amount" />
+                <property name="transStatus" column="Trans_Status" type="string"/>
+                <property name="benMobile" column="Ben_MobileNo"/>
+                <property name="benName" column="Ben_Name"/>
+                <property name="benAddLine1" column="Ben_AddLine1"/>
+                <property name="benAddLine2" column="Ben_AddLine2"/>
+                <property name="benCity" column="Ben_City"/>
+                
+                
+                <property name="benState" column="Ben_State"/>
+                <property name="benPincode" column="Ben_Pincode"/>
+                <property name="benAcNumber" column="Ben_AcNo"/>
+                <property name="benAcType" column="Ben_AcType"/>
+                <property name="benBank" column="Ben_Bank"/>
+                <property name="benIFSCcode" column="Ben_IFSCcode"/>
+                <property name="benEMail" column="Ben_EmailID"/>
+                <property name="paymentMode" column="Payment_Mode"/>
+                <property name="cusMobile" column="Cust_Referred"/>
+                <property name="readStatus" column="Read_Status"/>
+
+                
+
+		
+	</class>
+	
+</hibernate-mapping>

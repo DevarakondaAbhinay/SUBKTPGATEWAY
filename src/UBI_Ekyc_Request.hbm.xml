@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.ubiekyc.model.Ekyc_Request" table="UBI_Ekyc_Request">
+                <id name="request_Id" type="java.lang.Long" column="Request_Id" >
+                    <generator class="native"/>
+                </id>
+                <property name="VendorCode" column="VendorCode" type="string"/>
+                <property name="TerminalID" column="TerminalID" type="string"/>
+                <property name="Aadhaar_VID" column="Aadhaar_VID" type="string"/>
+                
+                <property name="STAN" column="STAN" type="string"/>
+                <property name="RRN" column="RRN" type="string"/>
+                <property name="TransactionDateTime" column="TransactionDateTime" type="string"/>
+                <property name="TransactionDate" column="TransactionDate" type="string"/>
+                <property name="TransactionTime" column="TransactionTime" type="string"/>
+                <property name="fCount" column="fCount" type="string"/>
+                <property name="fType" column="fType" type="string"/>
+                <property name="iCount" column="iCount" type="string"/>
+                <property name="iType" column="iType" type="string"/>
+                <property name="pCount" column="pCount" type="string"/>	
+                
+                <property name="pType" column="pType" type="string"/>
+                <property name="nmPoints" column="nmPoints" type="string"/>
+                <property name="qScore" column="qScore" type="string"/>
+                  
+                <property name="dpId" column="dpId" type="string"/>
+                <property name="rdsId" column="rdsId" type="string"/>
+                <property name="rdsVer" column="rdsVer" type="string"/>
+                <property name="dc" column="dc" type="string"/>
+                <property name="mi" column="mi" type="string"/>
+                <property name="mc" column="mc" type="string"/>
+                <property name="Skey" column="Skey" type="string"/>
+                <property name="ci" column="ci" type="string"/>
+                <property name="Hmac" column="Hmac" type="string"/>
+                <property name="Data" column="Data" type="string"/>
+                <property name="type" column="type" type="string"/>
+                
+	</class>
+</hibernate-mapping>

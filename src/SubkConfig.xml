@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.SubkConfForm" table="Subk_Config">
+		<id name="subkBank" type="string" unsaved-value="null">
+			<column name="bank" not-null="true"/>
+		</id>
+		<property name="subkBankID" column="Bank_ID" type="string"/> 
+		<property name="subkAcc" column="bank_account_number"  type="string"/> 
+		<property name="subkMobile" column="Mobile" type="string"/> 
+		<property name="subkCusID" column="Cust_ID" type="string"/>
+		<property name="isoService" column="ISOService" type="string"/>
+		
+	</class>
+</hibernate-mapping>

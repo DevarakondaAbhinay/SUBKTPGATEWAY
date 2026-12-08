@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!--<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">-->
+<hibernate-mapping>
+	<class name="com.subk.form.AgentVaccinationHistory" table="Agent_Vaccination_History">
+		<id name="id" type="long" unsaved-value="null">
+			<column name="Id" not-null="true"/>
+                        <generator class="identity" />
+		</id>
+		<property name="agentId" column="Agent_Id" type="long"/> 
+		<property name="vaccinationStatus" column="Vaccination_Status" type="string"/>
+		<property name="vaccinationDatetime" column="Vaccination_Datetime" type="java.util.Date" /> 
+                
+	</class>
+</hibernate-mapping>

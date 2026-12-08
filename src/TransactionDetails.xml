@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.TransactionDetailsForm" table="Transaction_details">
+		<id name="transID" unsaved-value="null" >
+			<column name="Trans_ID" not-null="true" />
+			<generator class="identity" />
+		</id>
+		<property name="channel" column=" channel" type="string"/> 
+		<property name="bcoID" column="BCO_ID" /> 
+		<property name="stan" column="SysTraceAuditNo" />
+		<property name="transType" column="Trans_Type" type="string"/>
+		<property name="transAMT" column="Trans_Amount" />
+		<property name="bcoBank" column="Service_Provider_name" type="string"/>
+		<property name="transStatus" column="Trans_Status" type="string"/>
+		<property name="transDateTime" column="Trans_DateTime" type="string"/>
+		<property name="capDateTime" column="Capture_Date" type="string"/>
+		<property name="authType" column="Auth_Type" type="string"/>
+		<property name="ucid" column="UCID" />
+		<property name="cusMob" column="CusMobileNo" type="string"/>
+                <property name="remarks" column="Remarks" type="string"/>
+                <property name="empID" column="Emp_ID" type="string"/>
+		
+	</class>
+	
+</hibernate-mapping>

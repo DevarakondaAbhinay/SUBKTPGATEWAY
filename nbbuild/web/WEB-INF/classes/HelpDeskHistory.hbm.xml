@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated Dec 5, 2016 12:36:38 AM by Hibernate Tools 3.4.0.CR1 -->
+<hibernate-mapping>
+    <class name="com.subk.form.HelpDeskHistory" table="helpdesk_history">
+        <id name="userId">
+            <column name="userId" />
+            <generator class="assigned" />
+        </id>
+        <property name="applicationId" type="java.lang.Long">
+            <column name="applicationId" />
+        </property>
+        <property name="dateTime" type="java.lang.String">
+            <column name="dateTime" />
+        </property>
+        <property name="phoneNo" type="java.lang.String">
+            <column name="cusMobileNo" />
+        </property>
+        <property name="remarksId">
+            <column name="remarksId" />
+        </property>
+    </class>
+</hibernate-mapping>

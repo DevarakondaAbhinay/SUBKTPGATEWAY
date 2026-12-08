@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.AgentLoanCollectionDatafetch" table="Agent_loancollection_datafetch">
+		<id name="id" unsaved-value="null" >
+			<column name="ID" not-null="true" />
+			<generator class="identity" />
+		</id>
+                
+                <property name="bank" column="Bank" type="string"/>
+                <property name="fetchAccnoOrCustid" column="Fetch_Accno_Custid" type="string"/>
+                <property name="datetime" column="Datetime" type="string"/>
+                <property name="fetchResponse" column="Fetch_Response" type="string"/>
+			
+	</class>
+	
+</hibernate-mapping>

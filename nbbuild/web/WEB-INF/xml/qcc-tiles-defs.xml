@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!DOCTYPE tiles-definitions PUBLIC
+     "-//Apache Software Foundation//DTD Tiles Configuration//EN"
+     "http://jakarta.apache.org/struts/dtds/tiles-config.dtd">
+
+<tiles-definitions>
+
+	<definition name="LoginLayout" path="/qcc_layout.jsp">
+		<put name="header" value="/dummy.html" />
+		<put name="body" value="/Home.jsp" />
+		<put name="footer" value="/dummy.html" />
+	</definition>
+
+	<definition name="HomeLayout" path="/qcc_layout.jsp">
+		<put name="header" value="/homeHeader.jsp" />
+		<put name="body" value="/homePage.jsp" />
+		<put name="footer" value="/homeFooter.jsp" />
+	</definition>
+
+	<definition name="ServiceHomeLayout" path="/qcc_layout.jsp">
+		<put name="header" value="/serviceHomeHeader.jsp" />
+		<put name="body" value="/serviceHomePage.jsp" />
+		<put name="footer" value="/serviceHomeFooter.jsp" />
+	</definition>
+
+	<definition name="ServiceHomeLayoutNew" path="/qcc_layout.jsp">
+		<put name="header" value="/homeHeader.jsp" />
+		<put name="body" value="/homePage.jsp" />
+		<put name="footer" value="/homeFooter.jsp" />
+	</definition>
+
+	<definition name="ServiceFailureHomeLayout" path="/qcc_layout.jsp">
+		<put name="header" value="/serviceFailureHomeHeader.jsp" />
+		<put name="body" value="/request/failure.jsp" />
+		<put name="footer" value="/serviceFailureHomeFooter.jsp" />
+	</definition>
+
+	<definition name="MasterLayout" path="/qcc_layout.jsp">
+		<put name="header" value="/masterHeader.jsp" />
+		<put name="body" value="/masterPage.jsp" />
+		<put name="footer" value="/masterFooter.jsp" />
+	</definition>
+
+	<definition name="emptyLayout" path="/qcc_layout.jsp">
+		<put name="header" value="/dummy.html" />
+		<put name="body" value="/dummy.html" />
+		<put name="footer" value="/dummy.html" />
+	</definition>
+
+	<definition name="LoginRedirect" extends="MasterLayout">
+		<put name="body" value="/system/redirect.jsp" />
+	</definition>
+
+	<definition name="masterPage" extends="MasterLayout">
+		<put name="body" value="/master/layout.jsp" />
+	</definition>
+
+	<definition name="homePage" extends="HomeLayout">
+		<put name="body" value="/homePage.jsp" />
+	</definition>
+
+	<definition name="serviceHomePage" extends="ServiceHomeLayout">
+		<put name="body" value="/serviceHomePage.jsp" />
+	</definition>
+
+	<definition name="serviceHomePageNew" extends="ServiceHomeLayoutNew">
+		<put name="body" value="/homePage.jsp" />
+	</definition>
+
+	<definition name="masterHomePage" extends="MasterLayout">
+		<put name="body" value="/master/layout.jsp" />
+	</definition>
+
+	<definition name="serviceFailureHomePage" extends="ServiceHomeLayout">
+		<put name="body" value="/request/failure.jsp" />
+	</definition>
+
+	<definition name="RequestCreate" extends="ServiceHomeLayout">
+		<put name="body" value="/request/requestCreate.jsp" />
+	</definition>
+
+	<definition name="HandlerEditPage" extends="ServiceHomeLayout">
+		<put name="body" value="/handler/handlerEdit.jsp" />
+	</definition>
+
+	<definition name="HandlerSuccess" extends="ServiceHomeLayout">
+		<put name="body" value="/handler/success.jsp" />
+	</definition>
+
+	<definition name="success" extends="emptyLayout">
+		<put name="body" value="/request/success.jsp" />
+	</definition>
+
+	<definition name="newServiceDetails" extends="emptyLayout">
+		<put name="body" value="/request/newServiceDetails.jsp" />
+	</definition>
+
+	<definition name="lovList" extends="ServiceHomeLayout">
+		<put name="body" value="/lov/allQueueList.jsp" />
+	</definition>
+
+	<definition name="displayServiceList" extends="ServiceHomeLayout">
+		<put name="body" value="/lov/serviceList.jsp" />
+	</definition>
+
+	<definition name="bulkUpload" extends="ServiceHomeLayout">
+		<put name="body" value="/lov/bulkUpload.jsp" />
+	</definition>
+
+	<definition name="uploadPopup" extends="emptyLayout">
+		<put name="body" value="/lov/bulkUploadPop.jsp" />
+	</definition>
+
+
+	<definition name="errorLayout" extends="emptyLayout">
+		<put name="body" value="/error.jsp" />
+	</definition>
+
+	<definition name="addAttachment" extends="emptyLayout">
+		<put name="body" value="/request/addAttachment.jsp" />
+	</definition>
+
+	<definition name="editAttachment" extends="emptyLayout">
+		<put name="body" value="/request/editAttachment.jsp" />
+	</definition>
+
+	<definition name="viewAttachment" extends="emptyLayout">
+		<put name="body" value="/request/viewAttachment.jsp" />
+	</definition>
+
+	<definition name="ajaxLayout" extends="emptyLayout">
+		<put name="body" value="ajaxLayout.jsp" />
+	</definition>
+
+	<definition name="notesLayout" extends="emptyLayout">
+		<put name="body" value="/request/notes.jsp" />
+	</definition>
+
+
+	<definition name="newmaster" extends="emptyLayout">
+		<put name="body" value="/master/masterCreate.jsp" />
+	</definition>
+
+	<definition name="savemaster" extends="emptyLayout">
+		<put name="body" value="/master/masterCreate.jsp" />
+	</definition>
+
+	<definition name="editmaster" extends="emptyLayout">
+		<put name="body" value="/master/masterCreate.jsp" />
+	</definition>
+
+	<definition name="errormaster" extends="emptyLayout">
+		<put name="body" value="/errorMaster.jsp" />
+	</definition>
+
+
+	<definition name="CategoryMasterView" extends="emptyLayout">
+		<put name="body" value="/master/CategoryMasterView.jsp" />
+	</definition>
+
+	<definition name="BlockcodeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/BlockcodeMasterView.jsp" />
+	</definition>
+
+	<definition name="FeeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/FeeMasterView.jsp" />
+	</definition>
+
+	<definition name="RcownerMasterView" extends="emptyLayout">
+		<put name="body" value="/master/RcownerMasterView.jsp" />
+	</definition>
+
+	<definition name="RccategoryMasterView" extends="emptyLayout">
+		<put name="body" value="/master/RccategoryMasterView.jsp" />
+	</definition>
+
+	<definition name="RctypeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/RctypeMasterView.jsp" />
+	</definition>
+
+	<definition name="ComplaintworkflowMasterView" extends="emptyLayout">
+		<put name="body" value="/master/ComplaintworkflowMasterView.jsp" />
+	</definition>
+
+	<definition name="BranchMasterView" extends="emptyLayout">
+		<put name="body" value="/master/BranchMasterView.jsp" />
+	</definition>
+
+	<definition name="actionCodeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/actionCodeMasterView.jsp" />
+	</definition>
+
+	<definition name="CityMasterView" extends="emptyLayout">
+		<put name="body" value="/master/CityMasterView.jsp" />
+	</definition>
+
+	<definition name="RegionMasterView" extends="emptyLayout">
+		<put name="body" value="/master/RegionMasterView.jsp" />
+	</definition>
+
+	<definition name="CountryMasterView" extends="emptyLayout">
+		<put name="body" value="/master/CountryMasterView.jsp" />
+	</definition>
+
+	<definition name="cardTypeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/cardTypeMasterView.jsp" />
+	</definition>
+
+	<definition name="professionMasterView" extends="emptyLayout">
+		<put name="body" value="/master/professionMasterView.jsp" />
+	</definition>
+
+	<definition name="complaintTypeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/complaintTypeMasterView.jsp" />
+	</definition>
+
+	<definition name="stateMasterView" extends="emptyLayout">
+		<put name="body" value="/master/stateMasterView.jsp" />
+	</definition>
+
+	<definition name="residenceMasterView" extends="emptyLayout">
+		<put name="body" value="/master/residenceMasterView.jsp" />
+	</definition>
+
+	<definition name="parameterMasterView" extends="emptyLayout">
+		<put name="body" value="/master/parameterMasterView.jsp" />
+	</definition>
+
+	<definition name="higherEducationLevelMasterView" extends="emptyLayout">
+		<put name="body" value="/master/higherEducationLevelMasterView.jsp" />
+	</definition>
+
+	<definition name="languageOptionMasterView" extends="emptyLayout">
+		<put name="body" value="/master/languageOptionMasterView.jsp" />
+	</definition>
+
+	<definition name="subCardTypeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/subCardTypeMasterView.jsp" />
+	</definition>
+
+	<definition name="nationalityMasterView" extends="emptyLayout">
+		<put name="body" value="/master/nationalityMasterView.jsp" />
+	</definition>
+
+	<definition name="userMasterNew" extends="emptyLayout">
+		<put name="body" value="/master/userMasterNew.jsp" />
+	</definition>
+
+	<definition name="userMasterView" extends="emptyLayout">
+		<put name="body" value="/master/userMasterView.jsp" />
+	</definition>
+
+	<definition name="userMasterEdit" extends="emptyLayout">
+		<put name="body" value="/master/userMasterEdit.jsp" />
+	</definition>
+
+	<definition name="bankMasterView" extends="emptyLayout">
+		<put name="body" value="/master/bankMasterView.jsp" />
+	</definition>
+
+	<definition name="reasonCodeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/reasonCodeMasterView.jsp" />
+	</definition>
+
+	<definition name="priorityMasterView" extends="emptyLayout">
+		<put name="body" value="/master/priorityMasterView.jsp" />
+	</definition>
+
+	<definition name="sourceCodeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/sourceCodeMasterView.jsp" />
+	</definition>
+
+	<definition name="productCodeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/productCodeMasterView.jsp" />
+	</definition>
+
+	<definition name="holidayDateMasterView" extends="emptyLayout">
+		<put name="body" value="/master/holidayDateMasterView.jsp" />
+	</definition>
+
+	<definition name="GroupMasterView" extends="emptyLayout">
+		<put name="body" value="/master/GroupMasterView.jsp" />
+	</definition>
+	<definition name="ServiceTypeMasterView" extends="emptyLayout">
+		<put name="body" value="/master/ServiceTypeMasterView.jsp" />
+	</definition>
+	<definition name="ReligionMasterView" extends="emptyLayout">
+		<put name="body" value="/master/ReligionMasterView.jsp" />
+	</definition>
+
+
+	<definition name="NewTATMaster" extends="emptyLayout">
+		<put name="body" value="/master/TatMasterCreate.jsp" />
+	</definition>
+
+	<definition name="TATMasterView" extends="emptyLayout">
+		<put name="body" value="/master/TatMasterView.jsp" />
+	</definition>
+
+	<definition name="NewGroupLevelEscMaster" extends="emptyLayout">
+		<put name="body" value="/master/GroupLevelEscMasterCreate.jsp" />
+	</definition>
+
+	<definition name="GroupLevelEscMasterView" extends="emptyLayout">
+		<put name="body" value="/master/GroupLevelEscMasterView.jsp" />
+
+	</definition>
+
+	<!-- Working Hours Master -->
+	<definition name="WorkingHoursMasterView" extends="emptyLayout">
+		<put name="body" value="/master/WorkingHoursMasterView.jsp" />
+	</definition>
+	<definition name="WorkingHoursMasterCreate" extends="emptyLayout">
+		<put name="body" value="/master/WorkingHoursMasterCreate.jsp" />
+	</definition>
+	<definition name="WorkingHoursMasterEdit" extends="emptyLayout">
+		<put name="body" value="/master/WorkingHoursMasterEdit.jsp" />
+	</definition>
+
+	<definition name="cwbRegionMasterView" extends="emptyLayout">
+		<put name="body" value="/master/cwbRegionMasterView.jsp" />
+	</definition>
+	<definition name="CatalogueMasterView" extends="emptyLayout">
+		<put name="body" value="/master/CatalogueMasterView.jsp" />
+	</definition>
+
+	<definition name="FileViewPage" extends="emptyLayout">
+		<put name="body" value="/handler/FileView.jsp" />
+	</definition>
+
+	<definition name="FileTransfer" extends="emptyLayout">
+		<put name="body" value="/filetransfer/filetransfer.jsp" />
+	</definition>
+
+	<definition name="ExecuteQuery" extends="emptyLayout">
+		<put name="body" value="/sql/execute-query.jsp" />
+	</definition>
+	<!-- Code Addition by SP IND starts -->
+	<definition name="RuleMasterView" extends="emptyLayout">
+		<put name="body" value="/master/ruleMasterView.jsp" />
+	</definition>
+
+	<definition name="RulePakMasterView" extends="emptyLayout">
+		<put name="body" value="/master/rulePackMasterView.jsp" />
+	</definition>
+	<definition name="showFullLayout" extends="emptyLayout">
+		<put name="body" value="/request/showFull.jsp" />
+	</definition>
+	<!-- Code Addition by SP IND End -->
+
+</tiles-definitions>

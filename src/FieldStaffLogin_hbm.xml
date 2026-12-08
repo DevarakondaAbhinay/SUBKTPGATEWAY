@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.FieldStaffLoginForm" table="Field_Staff">
+		<id name="empID" type="int" unsaved-value="null">
+			<column name="EmpID" not-null="true"/>
+			<generator class="assigned"></generator>
+		</id>
+		<property name="empName" column="EmpName" /> 
+		<property name="designation" column="Designation"  />
+		<property name="mobile" column="Mobile" /> 
+                 <property name="reportTo" column="Report_To" type="int" /> 
+<!--                <property name="reportTo" column="Report_To" /> -->
+                <property name="state" column="State" /> 
+                <property name="region" column="Region" /> 
+                <property name="email" column="Email" /> 
+                <property name="authPin" column="AuthPin" /> 
+                <property name="imeiNo" column="IMEI_No" /> 
+                <property name="pinUpdateStatus" column="PinUpdateStatus" /> 
+                <property name="simNo" column="SIM_No" /> 
+                <property name="status" column="status" /> 
+	</class>
+	
+</hibernate-mapping>

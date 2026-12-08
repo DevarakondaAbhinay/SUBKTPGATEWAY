@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.AgentLoanCollectionPaymentDetails" table="Agent_loancollection_Payment_details">
+		<id name="id" unsaved-value="null" >
+			<column name="ID" not-null="true" />
+			<generator class="identity" />
+		</id>
+                
+                <property name="paymentID" column="Payment_ID" />
+                <property name="fetchRefId" column="Fetch_refId" />
+                <property name="bankCode" column="Bank_Code" type="string"/>
+                <property name="transStatus" column="Trans_Status" type="string"/>
+                <property name="depositorName" column="Depositor_Name" type="string"/>
+                <property name="depositorMobile" column="Depositor_Mobile" />
+                <property name="patnerCode" column="Patner_Code" type="string"/>
+                <property name="subPartnerCode" column="Sub_Partner_Code" type="string"/>
+                <property name="sourceIP" column="Source_IP" type="string"/>
+                <property name="datetime" column="Datetime" type="string"/>
+                <property name="customerID" column="Customer_ID" type="string"/>
+                <property name="loanAccountNo" column="Loan_Account_No" type="string"/>
+                <property name="centerName" column="Center_Name" type="string"/>
+                <property name="groupName" column="Group_Name" type="string"/>
+                <property name="transAmount" column="Trans_Amount" />
+                <property name="customerMobile" column="Customer_Mobile" />
+                <property name="customerName" column="Customer_Name" type="string"/>
+                <property name="loanPaymentType" column="Loan_Payment_Type" type="string"/>
+                <property name="dataPostingStatus" column="Data_Posting_Status" type="string"/>
+                <property name="bcoID" column="BCO_ID" />
+			
+	</class>
+	
+</hibernate-mapping>

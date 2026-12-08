@@ -1,0 +1,773 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.uniphore.util;
+
+import java.sql.CallableStatement;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.Connection;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.apache.log4j.Logger;
+
+/**
+ * Class Name : DBUtil.java
+ * used to done all database related things like create data source, connection, statement, 
+ * callable statement, result set and all execute operations like create table, insert, update
+ * delete, alter and executing the stored procedures
+ *
+ * @author Bhaskar
+ * 
+ * @version    1.0   
+ * @date     
+ *
+ * MOD HISTORY
+ * DATE           USER             COMMENTS
+ *
+ */
+public class DBUtil {
+    
+    
+    /**
+     * creating an instance for Connection to establish a connection
+     */
+    private Connection _connection;
+    /**
+     * creating an instance for Statement
+     */
+    private Statement _statement=null;
+    /**
+     * creating an instance for ResultSet
+     */
+    private ResultSet _resultset;
+    /**
+     * creating an instance for CallableStatement
+     */
+    private CallableStatement _callstmt=null;
+    
+    /**
+     * creating an instance for DBConnectionPool
+     */
+    private DBConnectionPool connectionPool=null;
+    
+    
+    /**
+     * Class Constructor : DBUtil
+     * DBUtil constructor which can be used to look up the data source and 
+     * create the connection object for doing the database operations
+     * 
+     * @param url
+     * @param driver
+     * @throws Exception 
+     */
+    public DBUtil(String url, String driver) throws Exception {
+        try {
+            System.out.println("inside DBUTIL constructor");
+            // getting the DBConnectionPool Object
+            connectionPool = DBConnectionPool.getInstance(url, driver);
+            System.out.println("after connection pool");
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil Constructor "+sqlException);
+        }
+
+    }
+    
+    /**
+     * Method : finalize
+     * Is used to done all clean up operations like closing the connection,
+     * statement, callable statement and result set
+     * @throws Exception
+     * @throws Throwable 
+     */
+    @Override
+    @SuppressWarnings("FinalizeDeclaration")
+    protected void finalize() throws Exception, Throwable {
+        /**
+         * Calling the releaseResources method for clean up operations  
+         * like returning the connection to connection pool, 
+         * and closing statement, callable statement and result set
+         */
+        releaseResources();
+        /**
+         * calling the Object finalize method
+         */
+        super.finalize();
+    }
+
+    /**
+     * Method : releaseResources
+     * Is used to done all clean up operations like closing the connection,
+     * statement, callable statement and result set
+     * @throws Exception 
+     */
+    public void releaseResources() throws Exception {
+        try {
+            // if ResultSet exits, close the ResultSet
+            if (_resultset != null) {
+                _resultset.close();
+            }
+            // if Statement exits, close the Statement 
+            if (_statement != null) {
+                _statement.close();
+            }
+            // if CallableStatement exits, close the CallableStatement
+            if (_callstmt != null) {
+                _callstmt.close();
+            }
+            // if Connection exits, return the connectio to BDConnectionPool
+            if (_connection != null) {
+                connectionPool.returnConnection(_connection);
+            }
+
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil releaseResources "+sqlException);
+        }
+    }
+
+    /**
+     * Method : execcuteUpdate
+     * is used to do the database operation like insert, update, delete, alter
+     * @param sqlquery
+     * @return integer
+     * @throws Exception 
+     */
+    public int executeUpdate(String sqlquery) throws Exception {
+        /**
+         * Declaring a variable output of type integer to hold state of executeUpdate
+         */
+        int output = 0;
+        try {
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            /**
+             * creates a statement object if it is not already created
+             */
+            _statement = _connection.createStatement();
+            /**
+             * Executing the database query using executeUpdate Method which return integer value.
+             */
+            output = _statement.executeUpdate(sqlquery);
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeUpdate "+sqlException);
+        } catch (Exception exception) {
+            System.out.println("Exception in DBUtil execeteUpdate "+exception);
+        } finally {
+            try {
+                // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeUpdate finally block "+sqlException);
+            }
+        }
+        /**
+         * returns the integer value
+         */
+        return output;
+    }
+
+    /**
+     * Method : execute
+     * is used to do the database operations like create table
+     * @param sqlquery
+     * @return boolean
+     * @throws Exception 
+     */
+    public boolean execute(String sqlquery) throws Exception {
+        /**
+         * Creates a variable output of type boolean to hold true if query runs successfully
+         */
+        boolean output = false;
+        try {
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            /**
+             * creates a statement object if it is not already created
+             */
+            _statement = _connection.createStatement();
+            /**
+             * Executing the database query using execute method which returns boolean value.
+             */
+            output = _statement.execute(sqlquery);
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil execute "+sqlException);
+        } catch (Exception exception) {
+            System.out.println("Exception in DBUtil execute "+exception);
+        } finally {
+            try {
+                // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil execute finally "+sqlException);
+            }
+        }
+        /**
+         * returns the boolean value
+         */
+        return output;
+    }
+
+    /**
+     * Method : executeQuery
+     * is used to do the database operations like select
+     * @param sqlquery
+     * @return Collection(ArrayList)
+     * @throws Exception
+     * @throws SQLException 
+     */
+    public ArrayList executeQuery(String sqlquery) throws Exception, SQLException {
+        /**
+         * creating the ArrayList object to hold the data of a ResultSet
+         */
+        ArrayList outputlist = new ArrayList();
+        /**
+         * creating the Hash table reference to hold the individual row of a ResultSet
+         */
+        HashMap hashmap = null;
+        try {
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            /**
+             * creates a statement object if it is not already created
+             */
+            _statement = _connection.createStatement();
+            /**
+             * Executing the database query using executeQuery Method which 
+             * returns the ResultSet.
+             */
+             _resultset = _statement.executeQuery(sqlquery);
+            /**
+             * getting the ResultSetMetaData from a ResultSet 
+             */
+            ResultSetMetaData _rsmd = _resultset.getMetaData();
+            /**
+             * getting the column count from  ResultSetMetaData
+             */
+            int columnCount = _rsmd.getColumnCount();
+            /**
+             * putting the data to Hash table from ResultSet
+             */
+            while (_resultset.next()) {
+                // Creates a HashMap object
+                hashmap = new HashMap();
+                for (int headcount = 1; headcount <= columnCount; headcount++) {
+                    hashmap.put(_rsmd.getColumnName(headcount), _resultset.getString(headcount));
+                }
+                /**
+                 * adding the Hash table to ArrayList
+                 */
+                outputlist.add(hashmap);
+            }
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeQuery "+sqlException);
+        } catch (Exception exception) {
+            System.out.println("Exception in DBUtil executeQuery "+exception);
+        } finally {
+            try {
+                // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeQuery "+sqlException);
+            }
+        }
+        /**
+         * returns the ArralyList 
+         */
+        return outputlist;
+    }
+    
+    /**
+     * Method : executeProcReturnReturnSet
+     * is used to execute a procedure which is returns the result set
+     * @param procedureName
+     * @param query
+     * @return Collection (ArrayList)
+     * @throws Exception
+     * @throws SQLException 
+     */
+    public ArrayList executeProcReturnReturnSet(String procedureName, 
+                                                Logger logger) throws Exception, 
+                                                                      SQLException {
+        /**
+         * creating the ArrayList object to hold the data of a ResultSet
+         */
+        ArrayList outputlist = new ArrayList();
+        /**
+         * creating the Hash table reference to hold the individual row of a ResultSet
+         */
+        HashMap hashmap = null;
+        try {
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            /**
+             * build the call statement with the correct number of parameters and procedure name
+             */
+            _callstmt = _connection.prepareCall("{call " + procedureName + "()}");
+            /**
+             * Executing the callable statement using executeQuery Method which returns the ResultSet.
+             */
+            _resultset = _callstmt.executeQuery();
+            /**
+             * getting the ResultSetMetaData from a ResultSet 
+             */
+            ResultSetMetaData _rsmd = _resultset.getMetaData();
+            /**
+             * getting the column count from  ResultSetMetaData
+             */
+            int columnCount = _rsmd.getColumnCount();
+            /**
+             * putting the data to Hash table from ResultSet
+             */
+            while (_resultset.next()) {
+                hashmap = new HashMap();
+                for (int headcount = 1; headcount <= columnCount; headcount++) {
+                    hashmap.put(_rsmd.getColumnName(headcount), _resultset.getString(headcount));
+                }
+                /**
+                 * adding the Hash table to ArrayList
+                 */
+                outputlist.add(hashmap);
+            }
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeProcReturnReturnSet "+sqlException);
+        } catch (Exception exception) {
+            System.out.println("Exception in DBUtil executeProcReturnReturnSet "+exception);
+        } finally {
+            try {
+                // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeProcReturnReturnSet "+sqlException);
+            }
+        }
+        /**
+         * returns the ArralyList 
+         */
+        return outputlist;
+    }
+
+    /**
+     * Method : executeProcReturnReturnSet
+     * is used to execute a procedure which is returns the result set
+     * @param procedureName
+     * @param query
+     * @return Collection (ArrayList)
+     * @throws Exception
+     * @throws SQLException 
+     */
+    public ArrayList executeProcReturnReturnSet(String procedureName, 
+                                                String query, 
+                                                Logger logger) throws Exception, 
+                                                                      SQLException {
+        /**
+         * creating the ArrayList object to hold the data of a ResultSet
+         */
+        ArrayList outputlist = new ArrayList();
+        /**
+         * creating the Hash table reference to hold the individual row of a ResultSet
+         */
+        HashMap hashmap = null;
+        try {
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            /**
+             * build the call statement with the correct number of parameters and procedure name
+             */
+            _callstmt = _connection.prepareCall("{call " + procedureName + "(?)}");
+            // Setting the out parameters
+            _callstmt.setString(1, query);
+            /**
+             * Executing the callable statement using executeQuery Method which returns the ResultSet.
+             */
+            _resultset = _callstmt.executeQuery();
+            /**
+             * getting the ResultSetMetaData from a ResultSet 
+             */
+            ResultSetMetaData _rsmd = _resultset.getMetaData();
+            /**
+             * getting the column count from  ResultSetMetaData
+             */
+            int columnCount = _rsmd.getColumnCount();
+            /**
+             * putting the data to Hash table from ResultSet
+             */
+            while (_resultset.next()) {
+                hashmap = new HashMap();
+                for (int headcount = 1; headcount <= columnCount; headcount++) {
+                    hashmap.put(_rsmd.getColumnName(headcount), _resultset.getString(headcount));
+                }
+                /**
+                 * adding the Hash table to ArrayList
+                 */
+                outputlist.add(hashmap);
+            }
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeProcReturnReturnSet "+sqlException);
+        } catch (Exception exception) {
+            System.out.println("Exception in DBUtil executeProcReturnReturnSet "+exception);
+        } finally {
+            try {
+                // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeProcReturnReturnSet "+sqlException);
+            }
+        }
+        /**
+         * returns the ArralyList 
+         */
+        return outputlist;
+    }
+    
+    /**
+     * Method : executeProcReturnReturnSet
+     * is used to execute a procedure which is returns the result set
+     * @param procedureName
+     * @param query
+     * @return Collection (ArrayList)
+     * @throws Exception
+     * @throws SQLException 
+     */
+    public ArrayList executeProcReturnReturnSet(String procedureName, 
+                                                ArrayList inparms, 
+                                                Logger logger) throws Exception, 
+                                                                      SQLException {
+        /**
+         * creating the ArrayList object to hold the data of a ResultSet
+         */
+        ArrayList outputlist = new ArrayList();
+        /**
+         * creating the Hash table reference to hold the individual row of a ResultSet
+         */
+        HashMap hashmap = null;
+        // Creating the StringBuffer object
+        StringBuilder spCall = new StringBuilder();
+        try {
+            /**
+             * getting the no of parameters 
+             */
+            int noofArguments = inparms.size();
+            /**
+             * build the call statement with the correct number of parameters and procedure name
+             */
+            spCall.append("{ call ").append(procedureName).append("(");
+            for (int i = 1; i <= noofArguments; i++) {
+                spCall.append("?");
+                // add a comma if there are more params
+                if (i < (noofArguments)) {
+                    spCall.append(", ");
+                }
+            }
+            spCall.append(") }");
+            
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            // getting the callable statement
+            _callstmt = _connection.prepareCall(spCall.toString());
+
+            // add the in params to the callable statement
+            if (inparms.size() > 0) {
+                for (int i = 0; i < inparms.size(); i++) {
+                    setInParam(_callstmt, i + 1, inparms.get(i));
+                }
+            }
+            /**
+             * Executing the callable statement using executeQuery Method which returns the ResultSet.
+             */
+            _resultset = _callstmt.executeQuery();
+            /**
+             * getting the ResultSetMetaData from a ResultSet 
+             */
+            ResultSetMetaData _rsmd = _resultset.getMetaData();
+            /**
+             * getting the column count from  ResultSetMetaData
+             */
+            int columnCount = _rsmd.getColumnCount();
+            /**
+             * putting the data to Hash table from ResultSet
+             */
+            while (_resultset.next()) {
+                hashmap = new HashMap();
+                for (int headcount = 1; headcount <= columnCount; headcount++) {
+                    hashmap.put(_rsmd.getColumnName(headcount), _resultset.getString(headcount));
+                }
+                /**
+                 * adding the Hash table to ArrayList
+                 */
+                outputlist.add(hashmap);
+            }
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeProcReturnReturnSet "+sqlException);
+        } catch (Exception exception) {
+            System.out.println("Exception in DBUtil executeProcReturnReturnSet "+exception);
+        } finally {
+            try {
+                // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeProcReturnReturnSet "+sqlException);
+            }
+        }
+        /**
+         * returns the ArralyList 
+         */
+        return outputlist;
+    }
+    
+    /**
+     * Method : executeProcReturnsOutParams
+     * is used the execute a procedure which may returns the out parameters 
+     * @param procedureName
+     * @param inparms
+     * @param outparms
+     * @return Collection (ArrayList)
+     * @throws Exception 
+     */
+    public ArrayList executeProcReturnsOutParams(String procedureName, 
+                                                 ArrayList inparms, 
+                                                 int outparmsCount) throws Exception {
+        System.out.println("procedure name is: "+procedureName);
+        
+        StringBuilder spCall = new StringBuilder();
+        ArrayList out = new ArrayList();
+        try {
+            /**
+             * getting the no of parameters 
+             */
+            System.out.println("input Parm size is: "+inparms.size());
+            int noofArguments = inparms.size() + outparmsCount;
+            System.out.println("no of args are: "+noofArguments);
+            /**
+             * build the call statement with the correct number of parameters and procedure name
+             */
+            spCall.append("{ call ").append(procedureName).append("(");
+            for (int i = 1; i <= noofArguments; i++) {
+                spCall.append("?");
+                // add a comma if there are more params
+                if (i < (noofArguments)) {
+                    spCall.append(", ");
+                }
+            }
+            spCall.append(") }");
+            
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            System.out.println("connection is");
+            // getting the callable statement
+            _callstmt = _connection.prepareCall(spCall.toString());
+
+            // add the in params to the callable statement
+            if (inparms.size() > 0) {
+                for (int i = 0; i < inparms.size(); i++) {
+                    System.out.println("Paramaeter" +i+ " iss" +inparms.get(i));
+                    setInParam(_callstmt, i + 1, inparms.get(i));
+                }
+            }
+            // add the out params to the callable statement
+            if (outparmsCount > 0) {
+                for (int i = inparms.size()+1,j=0; i <= noofArguments; i++,j++) {
+                    _callstmt.registerOutParameter(i, java.sql.Types.VARCHAR);
+                    
+                }
+            }
+            // execute the callable statement
+            _callstmt.execute();
+
+            // getting the out params from the callable statement
+            if (outparmsCount > 0) {
+                for (int i = inparms.size()+1; i <= noofArguments; i++) {
+                    out.add(_callstmt.getString(i));
+                    System.out.println("******************chenna***"+_callstmt.getString(i));
+                     System.out.println("******************chenna***"+i);
+                }
+            }
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeProcReturnsOutParams "+sqlException);
+        } finally {
+            try {
+               // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeProcReturnsOutParams "+sqlException);
+            }
+        }
+        // return the data if available
+        return out;
+    }
+    
+    /**
+     * Method : executeProcedureWithInParams
+     * is used the execute a procedure with input Parameter
+     * @param procedureName
+     * @param inparms
+     * @throws Exception 
+     */
+    public void executeProcedureWithInParams(String procedureName, 
+                                                 ArrayList inparms) throws Exception {
+        StringBuilder spCall = new StringBuilder();
+        try {
+            /**
+             * getting the no of parameters 
+             */
+            int noofArguments = inparms.size();
+            /**
+             * build the call statement with the correct number of parameters and procedure name
+             */
+            spCall.append("{ call ").append(procedureName).append("(");
+            for (int i = 1; i <= noofArguments; i++) {
+                spCall.append("?");
+                // add a comma if there are more params
+                if (i < (noofArguments)) {
+                    spCall.append(", ");
+                }
+            }
+            spCall.append(") }");
+            
+            // getting the connectio object from BDConnectionPool
+            _connection = connectionPool.getConnection();
+            // getting the callable statement
+            _callstmt = _connection.prepareCall(spCall.toString());
+
+            // add the in params to the callable statement
+            if (inparms.size() > 0) {
+                for (int i = 0; i < inparms.size(); i++) {
+                    setInParam(_callstmt, i + 1, inparms.get(i));
+                }
+            }
+            // execute the callable statement
+            _callstmt.execute();
+
+        } catch (SQLException sqlException) {
+            System.out.println("SQLException in DBUtil executeProcedureWithInParams "+sqlException);
+        } finally {
+            try {
+               // Releasing the resources after use
+                releaseResources();
+            } catch (SQLException sqlException) {
+                System.out.println("SQLException in DBUtil executeProcedureWithInParams "+sqlException);
+            }
+        }
+    }
+
+    /**
+     * Method : SetInParm
+     * is used to set the in parameters to callable statement
+     * this method is used in executeProcReturnsOutParams
+     * @param cs
+     * @param pos
+     * @param o
+     * @throws SQLException 
+     */
+    private void setInParam(CallableStatement cs, int pos, Object o) throws SQLException {
+        /**
+         * Setting the in parameters based the type
+         */
+        if (o == null) {
+            cs.setNull(pos, java.sql.Types.NULL);
+        } else if (o instanceof String) {
+            cs.setString(pos, (String) o);
+        } else if (o instanceof Short) {
+            cs.setShort(pos, ((Short) o).shortValue());
+        } else if (o instanceof Integer) {
+            cs.setInt(pos, ((Integer) o).intValue());
+        } else if (o instanceof Double) {
+            cs.setDouble(pos, ((Double) o).doubleValue());
+        } else if (o instanceof Float) {
+            cs.setFloat(pos, ((Float) o).floatValue());
+        } else if (o instanceof Long) {
+            cs.setLong(pos, ((Long) o).longValue());
+        } else if (o instanceof java.sql.Date) {
+            cs.setDate(pos, (java.sql.Date) o);
+        } else if (o instanceof java.util.Date) {
+            cs.setDate(pos, new java.sql.Date(((java.util.Date) o).getTime()));
+        } else if (o instanceof byte[]) {
+            cs.setBytes(pos, (byte[]) o);
+        } else {
+            cs.setObject(pos, o);
+        }
+    }
+
+    /**
+     * Method : setOutParm
+     * is used to register the out parameters to callable statement
+     * this method is used in executeProcReturnsOutParams
+     * @param cs
+     * @param pos
+     * @param o
+     * @throws SQLException 
+     */
+    private void setOutParam(CallableStatement cs, int pos, Object o) throws SQLException {
+        /**
+         * Registering the out parameters based the type
+         */
+        if (o == null) {
+            cs.registerOutParameter(pos, java.sql.Types.NULL);
+        } else if (o instanceof String) {
+            cs.registerOutParameter(pos, java.sql.Types.VARCHAR);
+        } else if (o instanceof Short) {
+            cs.registerOutParameter(pos, java.sql.Types.INTEGER);
+        } else if (o instanceof Integer) {
+            cs.registerOutParameter(pos, java.sql.Types.SMALLINT);
+        } else if (o instanceof Double) {
+            cs.registerOutParameter(pos, java.sql.Types.DECIMAL);
+        } else if (o instanceof Float) {
+            cs.registerOutParameter(pos, java.sql.Types.FLOAT);
+        } else if (o instanceof Long) {
+            cs.registerOutParameter(pos, java.sql.Types.BIGINT);
+        } else if (o instanceof java.sql.Date) {
+            cs.registerOutParameter(pos, java.sql.Types.DATE);
+        } else if (o instanceof java.util.Date) {
+            cs.registerOutParameter(pos, java.sql.Types.DATE);
+        } else if (o instanceof byte[]) {
+            cs.registerOutParameter(pos, java.sql.Types.BIT);
+        } else {
+            cs.registerOutParameter(pos, java.sql.Types.JAVA_OBJECT);
+        }
+    }
+
+    /**
+     * Method : getOutParam
+     * is used to get the out parameters from callable statement
+     * this method is used in executeProcReturnsOutParams
+     * @param cs
+     * @param pos
+     * @param o
+     * @throws SQLException 
+     */
+    private String getOutParam(CallableStatement cs, int pos, Object o) throws SQLException {
+        /**
+         * getting the out parameters and converting to String
+         */
+        String out = "";
+        if (o == null) {
+            out = cs.getString(pos);
+        } else if (o instanceof String) {
+            out = cs.getString(pos);
+        } else if (o instanceof Short) {
+            out = String.valueOf(cs.getShort(pos));
+        } else if (o instanceof Integer) {
+            out = String.valueOf(cs.getInt(pos));
+        } else if (o instanceof Double) {
+            out = String.valueOf(cs.getDouble(pos));
+        } else if (o instanceof Float) {
+            out = String.valueOf(cs.getFloat(pos));
+        } else if (o instanceof Long) {
+            out = String.valueOf(cs.getLong(pos));
+        } else if (o instanceof java.sql.Date) {
+            out = String.valueOf(cs.getDate(pos));
+        } else if (o instanceof java.util.Date) {
+            out = String.valueOf(cs.getDate(pos));
+        } else if (o instanceof byte[]) {
+            out = String.valueOf(cs.getByte(pos));
+        } else {
+            out = String.valueOf(cs.getObject(pos));
+        }
+        /**
+         * returns the string
+         */
+        return out;
+    }
+}

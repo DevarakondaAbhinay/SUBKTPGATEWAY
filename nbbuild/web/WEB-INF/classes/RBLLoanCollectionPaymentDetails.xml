@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.form.RBLLoanCollectionPaymentDetails" table="RBL_Loan_Collection_Payment_details">
+                <id name="transId" type="string" column="Transaction_ID" >
+                    <generator class="assigned"/>
+                </id>
+                <property name="amount" column="Amount" type="float"/>
+                <property name="loanAccountNo" column="LoanAccountNo" type="string"/>
+                <property name="custId" column="Customer_ID" type="string"/>
+                <property name="status" column="Status" type="string"/>
+                <property name="datetime" column="Datetime" type="string"/>
+               
+	</class>
+</hibernate-mapping>

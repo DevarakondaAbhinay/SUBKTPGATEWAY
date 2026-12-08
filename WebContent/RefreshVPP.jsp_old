@@ -1,0 +1,68 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<%@page import="javax.naming.*,javax.sql.*,java.sql.*"%>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<% 
+final String outDialUCID = (String)session.getAttribute("ucid");
+System.out.println("outDialUCID :"+outDialUCID);
+%>
+
+<script type="text/JavaScript">
+
+function timedRefresh(timeoutPeriod) {
+	setTimeout("location.reload(true);",timeoutPeriod);
+}
+
+</script>
+
+<body onload="JavaScript:timedRefresh(15000);">
+<%
+//String outDialUCID =request.getParameter("ucid");
+//String outDialUCID ="123456";
+Connection conn =null;
+Statement ps =null;
+ResultSet rs =null;
+try{
+Context initCtx = new InitialContext();
+Context envCtx = (Context) initCtx.lookup("java:comp/env");
+DataSource ds = (DataSource)
+envCtx.lookup("jdbc/SUBKDB");
+System.out.println("DS :  "+ds);
+System.out.println("DS123 : "+ds.toString());
+ conn= ds.getConnection();
+System.out.println("conn"+conn);
+ ps=conn.createStatement();
+ rs =ps.executeQuery("Select * from OutDail where UCID ='"+outDialUCID+"' and IsLocked=1");
+if(rs.next())
+{
+	out.println(rs.getString(1));
+response.sendRedirect("http://localhost:8081/SUBKTPGATEWAY/startBal.do?ucid="+outDialUCID+"");
+}
+else
+{
+	
+	out.println("please wait.... outdial In process");
+	}
+
+}//try
+catch(Exception e)
+{
+	out.println(e);
+}
+finally
+{
+	if(conn!=null)
+	rs.close();
+	ps.close();
+	conn.close();
+}
+
+%>
+
+</body>
+</html>

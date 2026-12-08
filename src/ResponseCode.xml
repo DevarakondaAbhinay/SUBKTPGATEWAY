@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.ResponseCodeForm" table="ResponseCodes">
+		<id name="id" unsaved-value="null" >
+			<column name="ID" not-null="true" />
+			<generator class="identity" />
+		</id>
+		<property name="respCode" column="RespCode" type="string"/> 
+		<property name="response" column="Response" />
+		<property name="bank_Associated" column="Bank_Associated" /> 
+			
+	</class>
+	
+</hibernate-mapping>

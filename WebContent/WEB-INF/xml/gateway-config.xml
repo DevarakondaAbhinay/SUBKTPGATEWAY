@@ -1,0 +1,984 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN"
+                               "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+    <!-- Data Sources -->
+    <data-sources>
+    </data-sources>
+    <!-- Form Beans -->
+    <form-beans>
+        <!--   Alert Messages Bean     -->
+        <form-bean name="stanfrom" type="com.uniphore.forms.Alert_Messages_Bean"/>
+        <!--   Alert Messages Bean     -->
+        <form-bean name="stanfrom" type="com.uniphore.forms.STANForm"/>
+        <form-bean name="transfrom" type="com.uniphore.forms.TransactionForm"/>
+        <form-bean name="startBal" type="com.uniphore.forms.UCIDForm"/>
+        <form-bean name="startMini" type="com.uniphore.forms.UCIDForm"/>
+        <form-bean name="bcologinfrom" type="com.uniphore.forms.BCOLoginForm"/>
+        <form-bean name="dthfrom" type="com.uniphore.forms.OXIDTHProviderForm"/>
+        <form-bean name="staffloginfrom" type="com.uniphore.forms.StaffLoginForm"/>
+        <form-bean name="cusFpRegfrom" type="com.uniphore.forms.CustomerFPRegForm"/>
+        <form-bean name="cusFpRegWithPinform" type="com.uniphore.forms.CustomerFPRegWithPINForm"/>
+        <form-bean name="minitransfrom" type="com.uniphore.forms.MiniTransactionForm"/>
+        <form-bean name="baltransfrom" type="com.uniphore.forms.BalTransactionForm"/>
+        <form-bean name="stBalForm" type="com.uniphore.forms.StartBalTransactionForm"/>
+        <form-bean name="stMiniForm" type="com.uniphore.forms.StartMiniTransactionForm"/>
+        <form-bean name="cust_actionform" type="com.uniphore.forms.Customer_DetailsActionForm"/>
+        <form-bean name="subscription_actionform" type="com.uniphore.forms.Subscription_Form"/>
+        <form-bean name="outdial" type="com.uniphore.forms.Outdial_form"/>
+        <form-bean name="BCORegistration_Actionform" type="com.uniphore.forms.BCORegistration_Actionform"></form-bean>
+        <form-bean name="DepositForm" type="com.uniphore.forms.DepositForm"></form-bean>
+        <form-bean name="BCOFloatForm" type="com.uniphore.forms.BCOFloatForm"></form-bean>
+        <form-bean name="WithDrawalForm" type="com.uniphore.forms.WithDrawalForm"></form-bean>
+        <form-bean name="FundTransferForm" type="com.uniphore.forms.FundTransferForm"></form-bean>
+        <form-bean name="fsRegistration" type="com.uniphore.forms.FSRegistrationForm"></form-bean>
+        <form-bean name="InitialDeposit" type="com.subk.form.InitialDepositForm" ></form-bean>
+        <form-bean name="FIG_Form" type="com.subk.form.FIG_TransactionForm"></form-bean> 
+        <form-bean name="AEPS_Form" type="com.subk.form.AEPS_TransactionForm"></form-bean> 
+        <form-bean name="SHG_Form" type="com.subk.form.SHG_TransactionForm"></form-bean> 
+        <form-bean name="FI_Form" type="com.subk.form.FI_TransactionForm"></form-bean> 
+        
+        <form-bean name="RUPAY_Form" type="com.subk.form.RUPAY_TransactionForm"></form-bean> 
+        
+        <form-bean name="AadhaarSeeding_Form" type="com.subk.form.Aadhaar_SeedingForm"></form-bean> 
+        <form-bean name="SeedsOrderForm" type="com.subk.form.PioneerSeedsOrderForm"></form-bean> 
+        <!--<form-bean name="Trans_Summary_Form" type="com.subk.form.TransactionSummaryForm"></form-bean>-->
+        <form-bean name="TPD_Form" type="com.subk.form.TPD_TransactionForm"></form-bean> 
+        
+        
+        
+        
+        <form-bean name="OXIForm" type="org.apache.struts.action.DynaActionForm">
+            <form-property name="serviceType" type="java.lang.String"></form-property>
+            <form-property name="bcoMobile" type="java.lang.String"></form-property>
+            <form-property name="bcoPin" type="java.lang.String"></form-property>
+            <form-property name="srcCUSMob" type="java.lang.String"></form-property>
+            <form-property name="srcCUSPIN" type="java.lang.String"></form-property>
+            <form-property name="dstCUSMob" type="java.lang.String"></form-property>
+            <form-property name="authType" type="java.lang.String"></form-property>
+            <form-property name="isDummy" type="java.lang.String"></form-property>
+            <form-property name="transAMT" type="java.lang.String"></form-property>
+            <form-property name="channel" type="java.lang.String"></form-property>
+        </form-bean>
+		
+        <form-bean name="OXIDTHForm" type="org.apache.struts.action.DynaActionForm">
+            <form-property name="serviceType" type="java.lang.String"></form-property>
+            <form-property name="bcoMobile" type="java.lang.String"></form-property>
+            <form-property name="bcoPin" type="java.lang.String"></form-property>
+            <form-property name="srcCUSMob" type="java.lang.String"></form-property>
+            <form-property name="srcCUSPIN" type="java.lang.String"></form-property>
+            <form-property name="dstCUSMob" type="java.lang.String"></form-property>
+            <form-property name="authType" type="java.lang.String"></form-property>
+            <form-property name="isDummy" type="java.lang.String"></form-property>
+            <form-property name="transAMT" type="java.lang.String"></form-property>
+            <form-property name="channel" type="java.lang.String"></form-property>
+            <form-property name="subscrID" type="java.lang.String"></form-property>
+            <form-property name="servicePro" type="java.lang.String"></form-property>
+        </form-bean>
+                
+        <form-bean name="FStransaction" type="com.subk.form.FS_TransactionForm" />  
+        <form-bean name="HOLCtransaction" type="com.subk.form.HOLC_TransactionForm" />       
+                
+              
+                
+
+        <!-- FI SWITCH -->
+        <form-bean type="com.uniphore.forms.FI_FORM_BEAN" name="FI_FORM_BEAN"/>
+              
+              
+        <!-- BSFL LOAN REPAYMENT SERVICE -->
+        <!--              <form-bean type="com.uniphore.forms.LOANREPAY_FORM" name="LOANREPAY_BEAN"/>-->
+
+
+        <!-- Sollet DTO Form	-->
+        <form-bean name="SolletDTO_Mapping_Form" type="com.sollet.forms.SolletDTO_Mapping_Form"></form-bean>
+        <!-- Sollet DTO Form	-->
+
+    </form-beans>
+    <!-- Global Exceptions -->
+    <global-exceptions>
+    </global-exceptions>
+    <!-- Global Forwards -->
+    <global-forwards>
+    </global-forwards>
+    <!-- Action Mappings -->
+	
+	
+    <action-mappings>
+
+        <action path="/transGeneral" type="com.uniphore.action.TransactionAction" scope="request" name="transfrom"  parameter="post" >
+            <forward name="Success" path="/BCOLogin/bcoLogin.do" redirect="true"></forward>
+            <forward name="Invalid_Channel" path="/TransactionGeneral/invalid_Channel.jsp" redirect="true"></forward>
+            <forward name="Invalid_ServiceType" path="/TransactionGeneral/invalid_ServiceType.jsp" redirect="true"></forward>
+            <forward name="login" path="/bcoLogin.do"></forward>
+            <forward name="Bal" path="/baltransfrom.do"></forward>
+            <forward name="Mini" path="/minitransfrom.do"></forward>
+            <forward name="Fail" path="/TransactionGeneral/Fail.jsp"  ></forward>
+            <forward name="Error" path="/TransactionGeneral/Error.jsp" ></forward>
+            <forward name="Error32" path="/TransactionGeneral/Error32.jsp" ></forward>
+            <forward name="Invalid" path="/TransactionGeneral/Invalid.jsp" ></forward>
+            
+            <forward name="oxi" path="/OxigenETop.do"></forward>
+            <forward name="oxidth" path="/OxigenDTH.do"></forward>
+            <forward name="Deposit" path="/Deposit.do"></forward> 
+            <forward name="WithDrawal" path="/WithDrawal.do"></forward>
+            <forward name="FundTransfer" path="/FundTransfer.do"></forward>
+            <forward name="customer_details" path="/customer_details.do"></forward>
+            <forward name="stafflogin" path="/staffLogin.do"></forward>
+            <forward name="cusFPRegtran" path="/cusFpReg.do"></forward>
+            <forward name="cusFPRegWithPINtran" path="/cusFpRegWithPin.do"></forward>
+            
+
+	
+            <forward name="testServiceNew" path="/Test/Response.jsp" ></forward>
+            <forward name="DTHServiceProviderResp" path="/DTHServiceProvider/Response.jsp" ></forward>
+            <forward name="ChangeStaffPinResp" path="/SPPinChange/Response.jsp" ></forward>
+            <forward name="PassbookDeliveryResp" path="/PassbookDelivery/Response.jsp" ></forward>
+            <forward name="FSAuthRequiredResp" path="/FSAuthRequired/Response.jsp" ></forward>
+            <forward name="BCORegistrationResp" path="/BCORegistration/Response.jsp" ></forward>
+            <forward name="BCOChangePinResp" path="/BCORegistration/Response.jsp" ></forward>
+        </action>
+        <action path="/test" type="com.uniphore.action.Test">
+            <forward name="A" path="/BCOLogin/Success.jsp"  ></forward>
+
+        </action>
+	
+        
+        <action path="/fsRegistration" type="com.uniphore.action.FSRegistrationAction" name="fsRegistration" >
+            <forward name="response" path="/FSRegistration/Response.jsp" />
+            
+        </action>
+         
+        
+        
+        <action path="/bcoLogin" type="com.uniphore.action.BCOLoginAction" scope="request" name="bcologinfrom" parameter="post">
+            <forward name="Success" path="/BCOLogin/Success.jsp"  ></forward>
+            <forward name="Fail" path="/BCOLogin/Fail.jsp"  ></forward>
+        </action>
+        <action path="/staffLogin" type="com.uniphore.action.StaffLoginAction" scope="request" name="staffloginfrom" parameter="post">
+            <forward name="Success" path="/StaffLogin/Success.jsp"  ></forward>
+            <forward name="Fail" path="/StaffLogin/Fail.jsp"  ></forward>
+        </action>
+        <action path="/cusFpReg" type="com.uniphore.action.CUSFPRegAction" scope="request" name="cusFpRegfrom" parameter="post">
+            <forward name="Success" path="/CUSFPReg/Success.jsp"  ></forward>
+            <forward name="Fail" path="/CUSFPReg/Fail.jsp"  ></forward>
+        </action>
+        <action path="/cusFpRegWithPin" type="com.uniphore.action.CUSFPRegWithPinAction" scope="request" name="cusFpRegWithPinform" parameter="post">
+            <forward name="Success" path="/CUSFPRegWithPin/Success.jsp"  ></forward>
+            <forward name="Fail" path="/CUSFPRegWithPin/Fail.jsp"  ></forward>
+        </action>
+        <action path="/baltransfrom" type="com.uniphore.action.BalTransactionAction" scope="session" name="baltransfrom"  parameter="post" >
+            <forward name="Success" path="/Balance/BalSuccess.jsp" ></forward>
+            <forward name="Fail" path="/Balance/BalFail.jsp" ></forward>
+            <forward name="Invalid" path="/Balance/InvalidBalFail.jsp" ></forward>
+            <forward name="FP" path="/startBal.do" ></forward>
+            <forward name="VB" path="/startBal.do" ></forward>
+            <forward name="VBFailed" path="/AuthFailed.jsp" ></forward>
+            <forward name="refreshVpp" path="/Balance/RefreshVPP.jsp"></forward>
+            
+            
+            <!-- Following tags are used to forward request if FP is not registered,service is down,input request does not contain fp,fp is not matched . Ramakrishna-->
+            <forward name="invalid_customer_notRegisteredFP" path="/Balance/InvalidBalFail.jsp" />
+            <forward name="Service_Down" path="/Balance/InvalidBalFail.jsp" />
+            <forward name="missed_CustomerFP" path="/Balance/InvalidBalFail.jsp" />
+            <forward name="fp_mismatch" path="/Balance/InvalidBalFail.jsp" />
+            
+            
+        </action>
+	
+	
+        <action path="/startBal" type="com.uniphore.action.StartBalTransactionAction" scope="request" name="startBal"  parameter="post" >
+            <forward name="Success" path="/Balance/BalSuccess.jsp" ></forward>
+            <forward name="Fail" path="/Balance/BalFail.jsp" ></forward>
+        </action>
+	
+        <action path="/minitransfrom" type="com.uniphore.action.MiniTransactionAction" scope="session" name="minitransfrom"  parameter="post" >
+            <forward name="Success" path="/Mini/MiniSuccess.jsp" ></forward>
+            <forward name="Fail" path="/Mini/MiniFail.jsp" ></forward>
+            <forward name="Invalid" path="/Mini/InvalidMiniFail.jsp" ></forward>
+            <forward name="FP" path="/startMini.do" ></forward>
+            <forward name="VB" path="/startMini.do" ></forward>
+            <forward name="MiniVBFailed" path="/MINIAuthFailed.jsp" ></forward>
+            <forward name="refreshMiniVpp" path="/Mini/MiniRefreshVPP.jsp" redirect="true"></forward>
+        
+            <!-- Following tags are used to forward request if FP is not registered,service is down,input request does not contain fp,fp is not matched ..Ramakrishna-->
+            <forward name="invalid_customer_notRegisteredFP" path="/Mini/InvalidMiniFail.jsp" />
+            <forward name="Service_Down" path="/Mini/InvalidMiniFail.jsp" />
+            <forward name="missed_CustomerFP" path="/Mini/InvalidMiniFail.jsp" />
+            <forward name="fp_mismatch" path="/Mini/InvalidMiniFail.jsp" />
+            
+        </action>
+        
+        
+        
+        <action path="/startMini" type="com.uniphore.action.StartMiniTransactionAction" scope="request" name="startMini"  parameter="post" >
+            <forward name="Success" path="/Mini/MiniSuccess.jsp" ></forward>
+            <forward name="Fail" path="/Mini/MiniFail.jsp" ></forward>
+        </action>
+	
+        <action path="/customer_details" type="com.uniphore.action.Customer_DetailsAction" input="/Customer_details.jsp" name="cust_actionform" parameter="post">
+            <forward name="valid" path="/Valid_Customer.jsp"></forward>
+            <forward name="invalid" path="/InValid_Customer.jsp?number=1"></forward>
+            <forward name="invalid_number" path="/InValid_Customer.jsp?number=3"></forward>
+            <forward name="invalid_authtype" path="/InValid_Customer.jsp?number=6"></forward>
+            <forward name="invalid_pin" path="/InValid_Customer.jsp?number=4"></forward>
+            <forward name="invalid_notexist" path="/InValid_Customer.jsp?number=7"></forward>
+            <forward name="invalid_customerinactive" path="/InValid_Customer.jsp?number=15"></forward>
+            <forward name="invalid_bcoinactive" path="/InValid_Customer.jsp?number=14"></forward>
+            <forward name="invalid_customer_to_bco" path="/InValid_Customer.jsp?number=16"></forward>
+            <forward name="invalid_bank" path="/InValid_Customer.jsp?number=13"></forward>
+            <forward name="invalid_subscription" path="/InValid_Customer.jsp?number=13"></forward>
+        </action>
+	
+        <action path="/BCORegistration" input="/BCORegistration.jsp" name="BCORegistration_Actionform" type="com.uniphore.action.BCORegistration_Action">
+            <forward name="valid" path="/BCORegistration/valid_Registration.jsp"></forward>
+            <forward name="invalid_Staff_Mobile" path="/BCORegistration/invalid_Registration.jsp?number=1"></forward>
+            <forward name="invalid_Auth_Fail" path="/BCORegistration/invalid_Registration.jsp?number=2"></forward>
+            <forward name="invalid_BCO_Mobile" path="/BCORegistration/invalid_Registration.jsp?number=7"></forward>
+            <forward name="invalid_Auth_Fail" path="/BCORegistration/invalid_Registration.jsp?number=2"></forward>
+            <forward name="invalid_Staff_Mobile" path="/BCORegistration/invalid_Registration.jsp?number=1"></forward>
+            <forward name="invalid_Auth_Fail" path="/BCORegistration/invalid_Registration.jsp?number=2"></forward>
+        </action>
+        <!--
+         <action path="/Deposit" input="/Deposit.jsp" name="DepositForm" type="com.uniphore.action.DepositAction">
+        -->     
+        <action path="/Deposit" name="DepositForm" type="com.uniphore.action.DepositAction">
+            <forward name="valid" path="/Deposit/Valid.jsp"></forward>
+            <forward name="MappingServerError" path="/Deposit/inValid.jsp?status=MappingServerError"></forward>
+            <forward name="MappingServerError0" path="/Deposit/inValid.jsp?status=MappingServerError0"></forward>
+            <forward name="invalid_customer_Bank" path="/Deposit/inValid.jsp?status=invalid_customer_Bank"></forward>
+            
+            <!--            <forward name="invalid_TxionTransAmtDay" path="/Deposit/inValid.jsp?status=invalid_TxionTransAmtDay"></forward>
+            <forward name="invalid_TxionTransAmtMonth" path="/Deposit/inValid.jsp?status=invalid_TxionTransAmtMonth"></forward>-->
+            <forward name="TRANSACTION_FAILED" path="/Deposit/inValid.jsp?status=TRANSACTION_FAILED"></forward>
+            
+            <forward name="invalid_bcoMobileno" path="/Deposit/inValid.jsp?status=inBcoMobileNo"></forward>
+            <forward name="invalid_sourceCusMobile" path="/Deposit/inValid.jsp?status=inSourceCusMob"></forward>
+            <forward name="invalid_sourceCusPIN" path="/Deposit/inValid.jsp?status=inSourceCusPin"></forward>
+            <forward name="invalid_bcoPin" path="/Deposit/inValid.jsp?status=inBcoPin"></forward>
+            <forward name="invalid_bcoMobile" path="/Deposit/inValid.jsp?status=inBcoMobile"></forward>
+	
+            <forward name="invalid_customer_inactive" path="/Deposit/inValid.jsp?status=invalid_cusInactive"></forward>
+            <forward name="invalid_BCO_inactive" path="/Deposit/inValid.jsp?status=invalid_BCO_inactive"></forward>
+            <forward name="invalid_Txfailed" path="/Deposit/inValid.jsp?status=invalid_Txfailed"></forward>
+	
+            <forward name="invalid_customer" path="/Deposit/inValid.jsp?status=inCustomer"></forward>
+            <forward name="invalid_bankname_Subkconfig" path="/Deposit/inValid.jsp?status=inBank"></forward>
+            <forward name="invalid_auth" path="/Deposit/inValid.jsp?status=inAuth"></forward>
+            <forward name="invalid_FloatAmount" path="/Deposit/inValid.jsp?status=inFloatAmount"></forward>
+            <forward name="invalid_TransAmt10" path="/Deposit/inValid.jsp?status=inTransAmount10"></forward>
+            <forward name="invalid_TransAmt1000" path="/Deposit/inValid.jsp?status=inTransAmount1000"></forward>
+            <forward name="invalid_Authtype" path="/Deposit/inValid.jsp?status=invalid_Authtype"></forward>
+            <forward name="inProcess_Check" path="/Deposit/inValid.jsp?status=inProcess_Check"></forward>
+            <forward name="Service_DISABLE_BANK" path="/Deposit/inValid.jsp?status=Service_DISABLE_BANK"></forward>
+            <forward name="invalid_Channel" path="/Deposit/inValid.jsp?status=invalid_Channel"></forward>
+	
+            <!-- Ramakrishna-->
+            <forward name="Service_Down" path="/Deposit/inValid.jsp?status=servicedown" />
+        
+        </action>
+        <action path="/WithDrawal" name="WithDrawalForm" type="com.uniphore.action.WithDrawal_BeginAction"  >
+            <forward name="goRefresh" path="/WithDrawal/Refresh.jsp" redirect="true"></forward>
+            <forward name="redirect_FP" path="/WithDrawalL.do"></forward>
+            <forward name="redirect_VB" path="/WithDrawalL.do"></forward>
+            <forward name="invalid_bcoMobileno" path="/WithDrawal/inValid.jsp?status=inBcoMobileNo"></forward>
+            <forward name="invalid_customer_Bank" path="/WithDrawal/inValid.jsp?status=invalid_customer_Bank"></forward>
+            <forward name="invalid_sourceCusMobile" path="/WithDrawal/inValid.jsp?status=inSourceCusMob"></forward>
+            <forward name="invalid_sourceCusPIN" path="/WithDrawal/inValid.jsp?status=inSourceCusPin"></forward>
+            <forward name="invalid_bcoPin" path="/WithDrawal/inValid.jsp?status=inBcoPin"></forward>
+            <forward name="invalid_bcoMobile" path="/WithDrawal/inValid.jsp?status=inBcoMobile"></forward>
+            <forward name="invalid_customer_inactive" path="/WithDrawal/inValid.jsp?status=invalid_cusInactive"></forward>
+            <forward name="VBFailed" path="/WithDrawal/inValid.jsp?status=VBFailed" ></forward>
+
+            <!--<forward name="invalid_TxionTransAmt" path="/WithDrawal/inValid.jsp?status=invalid_TxionTransAmt"></forward>-->
+            <!--            <forward name="invalid_TxionTransAmtDay" path="/WithDrawal/inValid.jsp?status=invalid_TxionTransAmtDay"></forward>
+            <forward name="invalid_TxionTransAmtMonth" path="/WithDrawal/inValid.jsp?status=invalid_TxionTransAmtMonth"></forward>-->
+            <forward name="TRANSACTION_FAILED" path="/WithDrawal/inValid.jsp?status=TRANSACTION_FAILED"></forward>
+
+
+            <forward name="invalid_BCO_inactive" path="/WithDrawal/inValid.jsp?status=invalid_BCO_inactive"></forward>
+            <forward name="invalid_Txfailed" path="/WithDrawal/inValid.jsp?status=invalid_Txfailed"></forward>
+	
+            <forward name="invalid_customer" path="/WithDrawal/inValid.jsp?status=inCustomer"></forward>
+            <forward name="invalid_bankname_Subkconfig" path="/WithDrawal/inValid.jsp?status=inBank"></forward>
+            <forward name="invalid_auth" path="/WithDrawal/inValid.jsp?status=inAuth"></forward>
+            <forward name="invalid_FloatAmount" path="/WithDrawal/inValid.jsp?status=inFloatAmount"></forward>
+            <forward name="invalid_TransAmt10" path="/WithDrawal/inValid.jsp?status=inTransAmount10"></forward>
+            <forward name="invalid_TransAmt1000" path="/WithDrawal/inValid.jsp?status=inTransAmount1000"></forward>
+            <forward name="invalid_Authtype" path="/WithDrawal/inValid.jsp?status=invalid_Authtype"></forward>
+            <forward name="invalid_Channel" path="/WithDrawal/inValid.jsp?status=invalid_Channel"></forward>
+
+            <forward name="invalid_SrcDestSame" path="/WithDrawal/inValid.jsp?status=invalid_SrcDestSame"></forward>
+
+            <forward name="Invalid_dummy" path="/WithDrawal/inValid.jsp?status=Invalid_dummy"></forward>
+            <forward name="MappingServerError" path="/WithDrawal/inValid.jsp?status=MappingServerError"></forward>
+            <forward name="MappingServerError0" path="/WithDrawal/inValid.jsp?status=MappingServerError0"></forward>
+            <forward name="inProcess_Check11" path="/WithDrawal/inValid.jsp?status=inProcess_Check11"></forward>
+            <forward name="Service_DISABLE_BANK" path="/WithDrawal/inValid.jsp?status=Service_DISABLE_BANK"></forward>
+            
+            <!-- Following tags are used to forward request if FP is not registered,service is down,input request does not contain fp,fp is not matched. Ramakrishna -->
+            <forward name="invalid_customer_notRegisteredFP" path="/WithDrawal/inValid.jsp?status=notRegisteredFP" />
+            <forward name="Service_Down" path="/WithDrawal/inValid.jsp?status=servicedown" />
+            <forward name="missed_CustomerFP" path="/WithDrawal/inValid.jsp?status=missedFP" />
+            <forward name="fp_mismatch" path="/WithDrawal/inValid.jsp?status=fpMismatch" />
+            <forward name="valid" path="/WithDrawal/Valid.jsp" ></forward>
+            
+        </action>
+	
+	
+	
+        <action path="/WithDrawalL" type="com.uniphore.action.WithDrawalAction" scope="request" name="WithDrawalForm"  parameter="post" >
+            <forward name="valid" path="/WithDrawal/Valid.jsp" ></forward>
+	
+            <forward name="invalid_bcoMobileno" path="/WithDrawal/inValid.jsp?status=inBcoMobileNo"></forward>
+            <forward name="invalid_sourceCusMobile" path="/WithDrawal/inValid.jsp?status=inSourceCusMob"></forward>
+            <forward name="invalid_sourceCusPIN" path="/WithDrawal/inValid.jsp?status=inSourceCusPin"></forward>
+            <forward name="invalid_bcoPin" path="/WithDrawal/inValid.jsp?status=inBcoPin"></forward>
+            <forward name="invalid_bcoMobile" path="/WithDrawal/inValid.jsp?status=inBcoMobile"></forward>
+            <forward name="invalid_customer_inactive" path="/WithDrawal/inValid.jsp?status=invalid_cusInactive"></forward>
+            <forward name="VBFailed" path="/WithDrawal/inValid.jsp?status=VBFailed" ></forward>
+            <forward name="invalid_customer" path="/WithDrawal/inValid.jsp?status=inCustomer"></forward>
+            <forward name="invalid_bankname_Subkconfig" path="/WithDrawal/inValid.jsp?status=inBank"></forward>
+            <forward name="invalid_auth" path="/WithDrawal/inValid.jsp?status=inAuth"></forward>
+            <forward name="invalid_FloatAmount" path="/WithDrawal/inValid.jsp?status=inFloatAmount"></forward>
+            <forward name="invalid_TransAmt10" path="/WithDrawal/inValid.jsp?status=inTransAmount10"></forward>
+            <forward name="invalid_TransAmt1000" path="/WithDrawal/inValid.jsp?status=inTransAmount1000"></forward>
+            <forward name="invalid_Authtype" path="/WithDrawal/inValid.jsp?status=invalid_Authtype"></forward>
+            <forward name="invalid_Channel" path="/WithDrawal/inValid.jsp?status=invalid_Channel"></forward>
+            <forward name="invalid_TxionTransAmt" path="/WithDrawal/inValid.jsp?status=invalid_TxionTransAmt"></forward>
+            <forward name="invalid_BCO_inactive" path="/WithDrawal/inValid.jsp?status=invalid_BCO_inactive"></forward>
+            <forward name="invalid_Txfailed" path="/WithDrawal/inValid.jsp?status=invalid_Txfailed"></forward>
+	
+            <forward name="Invalid_dummy" path="/WithDrawal/inValid.jsp?status=Invalid_dummy"></forward>
+            <forward name="MappingServerError" path="/WithDrawal/inValid.jsp?status=MappingServerError"></forward>
+            <forward name="MappingServerError0" path="/WithDrawal/inValid.jsp?status=MappingServerError0"></forward>
+	
+
+        </action>
+        <action path="/FundTransfer" input="/FundTransfer.jsp" name="FundTransferForm" type="com.uniphore.action.FundTransfer_BeginAction" scope="session" parameter="post" >
+            <forward name="goRefresh" path="/FundTransfer/Refresh.jsp" redirect="true"></forward>
+            <forward name="redirect_FP" path="/FundTransferL.do"></forward>
+            <forward name="redirect_VB" path="/FundTransferL.do"></forward>
+            <forward name="invalid_SrcDestSame" path="/FundTransfer/inValid.jsp?status=invalid_SrcDestSame"></forward>
+            <forward name="invalid_customer_Bank" path="/FundTransfer/inValid.jsp?status=invalid_customer_Bank"></forward>
+            <forward name="VBFailed" path="/FundTransfer/inValid.jsp?status=VBFailed" ></forward>
+          
+            <!--<forward name="invalid_TxionTransAmt" path="/FundTransfer/inValid.jsp?status=invalid_TxionTransAmt"></forward>-->
+            <!--            <forward name="invalid_TxionTransAmtDay" path="/FundTransfer/inValid.jsp?status=invalid_TxionTransAmtDay"></forward>
+            <forward name="invalid_TxionTransAmtMonth" path="/FundTransfer/inValid.jsp?status=invalid_TxionTransAmtMonth"></forward>-->
+            <forward name="TRANSACTION_FAILED" path="/FundTransfer/inValid.jsp?status=TRANSACTION_FAILED"></forward>
+
+            
+            
+            <forward name="invalid_BCO_inactive" path="/FundTransfer/inValid.jsp?status=invalid_BCO_inactive"></forward>
+            <forward name="invalid_Txfailed" path="/FundTransfer/inValid.jsp?status=invalid_Txfailed"></forward>
+            <forward name="BCO_DISABLE" path="/FundTransfer/inValid.jsp?status=BCO_DISABLE"></forward>
+            <forward name="invalid_bcoMobileno" path="/FundTransfer/inValid.jsp?status=inBcoMobileNo"></forward>
+            <forward name="invalid_sourceCusMobile" path="/FundTransfer/inValid.jsp?status=inSourceCusMob"></forward>
+            <forward name="invalid_sourceCusPIN" path="/FundTransfer/inValid.jsp?status=inSourceCusPin"></forward>
+            <forward name="invalid_bcoPin" path="/FundTransfer/inValid.jsp?status=inBcoPin"></forward>
+            <forward name="invalid_bcoMobile" path="/FundTransfer/inValid.jsp?status=inBcoMobile"></forward>
+            <forward name="invalid_customer_inactive" path="/FundTransfer/inValid.jsp?status=invalid_cusInactive"></forward>
+	
+            <forward name="invalid_customer" path="/FundTransfer/inValid.jsp?status=inCustomer"></forward>
+            <forward name="invalid_customer_NO" path="/FundTransfer/inValid.jsp?status=inCustomerNO"></forward>
+            <forward name="invalid_bankname_Subkconfig" path="/FundTransfer/inValid.jsp?status=inBank"></forward>
+            <forward name="invalid_auth" path="/FundTransfer/inValid.jsp?status=inAuth"></forward>
+            <forward name="invalid_FloatAmount" path="/FundTransfer/inValid.jsp?status=inFloatAmount"></forward>
+            <forward name="invalid_TransAmt10" path="/FundTransfer/inValid.jsp?status=inTransAmount10"></forward>
+            <forward name="invalid_TransAmt1000" path="/FundTransfer/inValid.jsp?status=inTransAmount1000"></forward>
+            <forward name="invalid_Authtype" path="/FundTransfer/inValid.jsp?status=invalid_Authtype"></forward>
+            <forward name="invalid_Channel" path="/FundTransfer/inValid.jsp?status=invalid_Channel"></forward>
+
+            <forward name="Invalid_dummy" path="/FundTransfer/inValid.jsp?status=Invalid_dummy"></forward>
+            <forward name="MappingServerError" path="/FundTransfer/inValid.jsp?status=MappingServerError"></forward>
+            <forward name="MappingServerError0" path="/FundTransfer/inValid.jsp?status=MappingServerError0"></forward>
+            <forward name="inProcess_Check" path="/FundTransfer/inValid.jsp?status=inProcess_Check"></forward>
+            <forward name="Service_DISABLE_BANK" path="/FundTransfer/inValid.jsp?status=Service_DISABLE_BANK"></forward>
+      
+            <!-- Following tags are used to forward request if FP is not registered,service is down,input request does not contain fp,fp is not matched . Ramakrishna-->
+            <forward name="invalid_customer_notRegisteredFP" path="/FundTransfer/inValid.jsp?status=notRegisteredFP" />
+            <forward name="Service_Down" path="/FundTransfer/inValid.jsp?status=servicedown" />
+            <forward name="missed_CustomerFP" path="/FundTransfer/inValid.jsp?status=missedFP" />
+            <forward name="fp_mismatch" path="/FundTransfer/inValid.jsp?status=fpMismatch" />
+            <forward name="valid" path="/FundTransfer/Valid.jsp" ></forward>
+        </action>
+	
+	
+	
+        <action path="/FundTransferL" type="com.uniphore.action.FundTransferAction" scope="request" name="FundTransferForm"  parameter="post" >
+            <forward name="valid" path="/FundTransfer/Valid.jsp" ></forward>
+	
+            <forward name="invalid_bcoMobileno" path="/FundTransfer/inValid.jsp?status=inBcoMobileNo"></forward>
+            <forward name="invalid_sourceCusMobile" path="/FundTransfer/inValid.jsp?status=inSourceCusMob"></forward>
+            <forward name="invalid_sourceCusPIN" path="/FundTransfer/inValid.jsp?status=inSourceCusPin"></forward>
+            <forward name="invalid_bcoPin" path="/FundTransfer/inValid.jsp?status=inBcoPin"></forward>
+            <forward name="invalid_bcoMobile" path="/FundTransfer/inValid.jsp?status=inBcoMobile"></forward>
+            <forward name="invalid_customer_inactive" path="/FundTransfer/inValid.jsp?status=invalid_cusInactive"></forward>
+            <forward name="invalid_SrcDestSame" path="/FundTransfer/inValid.jsp?status=invalid_SrcDestSame"></forward>
+            <forward name="VBFailed" path="/FundTransfer/inValid.jsp?status=VBFailed" ></forward>
+            <forward name="invalid_TxionTransAmt" path="/FundTransfer/inValid.jsp?status=invalid_TxionTransAmt"></forward>
+            <forward name="invalid_BCO_inactive" path="/FundTransfer/inValid.jsp?status=invalid_BCO_inactive"></forward>
+            <forward name="invalid_Txfailed" path="/FundTransfer/inValid.jsp?status=invalid_Txfailed"></forward>
+	
+            <forward name="invalid_customer" path="/FundTransfer/inValid.jsp?status=inCustomer"></forward>
+            <forward name="invalid_customer_NO" path="/FundTransfer/inValid.jsp?status=inCustomerNO"></forward>
+            <forward name="invalid_bankname_Subkconfig" path="/FundTransfer/inValid.jsp?status=inBank"></forward>
+            <forward name="invalid_auth" path="/FundTransfer/inValid.jsp?status=inAuth"></forward>
+            <forward name="invalid_FloatAmount" path="/FundTransfer/inValid.jsp?status=inFloatAmount"></forward>
+            <forward name="invalid_TransAmt10" path="/FundTransfer/inValid.jsp?status=inTransAmount10"></forward>
+            <forward name="invalid_TransAmt1000" path="/FundTransfer/inValid.jsp?status=inTransAmount1000"></forward>
+            <forward name="invalid_Authtype" path="/FundTransfer/inValid.jsp?status=invalid_Authtype"></forward>
+            <forward name="invalid_Channel" path="/FundTransfer/inValid.jsp?status=invalid_Channel"></forward>
+            <forward name="Invalid_dummy" path="/FundTransfer/inValid.jsp?status=Invalid_dummy"></forward>
+            <forward name="MappingServerError" path="/FundTransfer/inValid.jsp?status=MappingServerError"></forward>
+            <forward name="MappingServerError0" path="/FundTransfer/inValid.jsp?status=MappingServerError0"></forward>
+
+            <forward name="BCO_DISABLE" path="/FundTransfer/inValid.jsp?status=BCO_DISABLE"></forward>
+           
+            
+            
+        </action>
+	
+	
+        <action path="/OxigenETop" name="OXIForm" type="com.subk.action.OxigenMobileTopupAction">
+            <forward name="success" path="/OXIResponse.jsp"></forward>
+        </action>
+	
+        <action path="/OxigenDTH" name="OXIDTHForm" type="com.subk.action.OxigenDTHTopupAction">
+            <forward name="success" path="/OXIDTHResponse.jsp"></forward>
+        </action>
+        <!-- Appended by Ramana START -->
+        <action type="com.uniphore.action.FI_TRANSACTIONACTION" name="FI_FORM_BEAN" parameter="post" scope="request" path="/FI_TRANSACTION"> 
+            <forward name="Success" path="/BCOLogin/bcoLogin.do" redirect="true"/> 
+        </action>
+        <action path="/FINOFundTransferAPI" type="com.subk.action.FINO_FundTransfer_Action" parameter="method" >
+            <forward name="response" path="" />
+        </action>
+        <action path="/FINOAEPSTransStatus" type="com.subk.action.FINO_AEPS_Transaction_Enquiry" parameter="method" >
+            <forward name="response" path="" />
+        </action>
+        <!-- BSFL LOAN REPAYMENT Action -->
+        <action type="com.uniphore.action.BSFLLoanRepayACTION" name="LOANREPAY_BEAN" parameter="method" scope="request" path="/LOAN_REPAY_SERVICE"> 
+            <forward name="GetBSFLLoandetails" path="/BSFLLOANREPAYMENT/BSFLLoanRepayAmt.jsp" redirect="true"/>
+            <forward name="BSFLLoandetailsSubmit" path="/BSFLLOANREPAYMENT/LOANAMOUNTSUBMIT.jsp" redirect="true"/> 
+            <forward name="LSRLOANREQUEST" path="/BSFLLOANREPAYMENT/LSRAMOUNTREQUEST.jsp" redirect="true"/> 
+            <forward name="LASTTRANSRPTREQ" path="" redirect="true"/> 
+            <forward name="LASTTRANSRPTRESP" path="" redirect="true"/> 
+        </action>
+ 
+        <!-- Appended by Ramana END -->
+ 
+ 
+        <!-- BSFL LOAN REPAYMENT for Non-Delfix Action -->
+        <action type="com.uniphore.action.BSFLLoanRepayACTIONNonDelfix" name="LOANREPAY_BEAN" parameter="method" scope="request" path="/LOAN_REPAY_SERVICE_NEW"> 
+            <forward name="BSFLLoandetailsSubmit" path="/BSFLLOANREPAYMENT/LOANAMOUNTSUBMIT.jsp" redirect="true"/> 
+            <forward name="LSRLOANREQUEST" path="/BSFLLOANREPAYMENT/LSRAMOUNTREQUEST.jsp" redirect="true"/> 
+            <forward name="LASTTRANSRPTREQ" path="" redirect="true"/> 
+            <forward name="LASTTRANSRPTRESP" path="" redirect="true"/> 
+        </action>
+        <!--  Appended by Ramakrishna-->
+ 
+ 
+ 
+ 
+ 
+        <action type="com.subk.action.PioneerFarmerRegAction"  scope="request"  path="/PioneerFarmerRegistration"  >
+            <forward name="response" path="/Pioneer/SeedsOrderResponse.jsp" ></forward>  
+        </action>
+ 
+        <action type="com.subk.action.PioneerSeedsOrderAction" name="SeedsOrderForm" scope="request"  path="/PioneerSeedsOrder"  >
+            <forward name="response" path="/Pioneer/SeedsOrderResponse.jsp" ></forward>  
+        </action>
+ 
+        <action type="com.subk.action.PioneerSeedsDistributionAction" name="SeedsOrderForm" scope="request"  path="/PioneerDistribution"  >
+            <forward name="response" path="/Pioneer/SeedsOrderResponse.jsp" ></forward>  
+        </action>
+ 
+        <action type="com.subk.action.PioneerOrderCancelAction" name="SeedsOrderForm" scope="request"  path="/PioneerCancel"  >
+            <forward name="response" path="/Pioneer/SeedsOrderResponse.jsp" ></forward>  
+        </action>
+ 
+        <action type="com.subk.action.PioneerSeedsCommonAction"  parameter="method"  path="/PioneerUtil"  >
+            <forward name="response" path="/Pioneer/SeedsOrderResponse.jsp" ></forward>  
+        </action>
+        
+        
+        <action type="com.subk.action.BSFLJLGLoanDetailsAction"   path="/JlgQuery"  >
+            <forward name="response" path="" ></forward>  
+        </action>
+        <action type="com.subk.action.BSFLJLGLoanRecoveryAction"   path="/JlgRecovery"  >
+            <forward name="response" path="" ></forward>  
+        </action>
+ 
+ 
+ 
+        <!-- Initial Deposit -->
+ 
+        <action type="com.subk.action.InitialDepositAction" name="InitialDeposit" scope="request" path="/InitialDeposit"  >
+            <forward name="TRANSACTION_FAILED" path="/InitialDeposit/response.jsp" ></forward>
+            <forward name="SUCCESS" path="/InitialDeposit/response.jsp" ></forward>  
+        </action>
+ 
+ 
+        <action type="com.subk.action.InitialDeposit_RefundAction" name="InitialDeposit" scope="request" path="/InitialDepositRefund"  >
+            <forward name="TRANSACTION_FAILED" path="/InitialDeposit/response.jsp" ></forward>
+            <forward name="SUCCESS" path="/InitialDeposit/response.jsp" ></forward>  
+        </action>
+ 
+ 
+        <action type="com.subk.action.IIMPSReg_Action"  parameter="method" scope="request" path="/IIMPS_Reg"> 
+            <forward name="SUCCESS" path=""/> 
+        </action>
+        
+ 
+ 
+        <action type="com.subk.action.IIMPSTxn_Action"  parameter="method" scope="request" path="/IIMPS_Txn"> 
+            <forward name="SUCCESS" path=""/> 
+        </action>
+        
+        
+        <action type="com.subk.action.RemittanceTransactionAction" scope="request" path="/RemittanceTxn"  >
+            <forward name="Response" path="/Remittance/RemittanceTxnResponse.jsp" ></forward>
+        </action>
+        
+ 
+        <action type="com.subk.action.RemittanceRegistrationAction" parameter="method" scope="request" path="/RemittanceReg"  >
+            <forward name="Response" path="/Remittance/RemittanceRegResponse.jsp" ></forward>
+        </action>
+ 
+        <action type="com.subk.action.RemittanceInputDataAction"  parameter="method" path="/RemRegInputData" >
+            <forward name="success" path="" />
+        </action>
+        
+        <action type="com.subk.action.RemittanceTransDetailsAction"  parameter="method" path="/RemTxnDetails" >
+            <forward name="success" path="" />
+        </action>
+        
+        <action type="com.subk.action.RemittanceBenificiaryDetailsAction"  parameter="method" path="/RemBenData" >
+            <forward name="Response" path="/Remittance/RemittanceBenResponse.jsp" ></forward>
+        </action>
+
+        <action type="com.subk.action.RemittanceRefundAction"  scope="request" path="/RemRefundMoney" >
+            <forward name="Response" path="/Remittance/RemittanceTxnResponse.jsp" ></forward>
+        </action>
+        
+        <action type="com.subk.action.RecurringDepositTxnAction" scope="request"   path="/RDTransaction" >
+            <forward name="response" path="/RD_Response.jsp" />
+        </action>
+
+        <action type="com.subk.action.OTPHandlerAction"  parameter="method" path="/OTPHandler" >
+            <forward name="Response" path="" ></forward>
+        </action>
+
+
+
+        <action path="/Arch2Balance" name="stBalForm" type="com.subk.action.Arch2BalanceEnquiryAction"  >
+            <forward name="response" path="/Balance/response.jsp"></forward>
+            
+        </action>
+ 
+        <action path="/Arch2Mini" name="stMiniForm" type="com.subk.action.Arch2MinistatementAction"  >
+            <forward name="response" path="/Mini/response.jsp"></forward>
+            
+        </action>
+ 
+        <action path="/IGSYESBankRecovery"  parameter="method" type="com.subk.action.IGS_YES_Bank_RecoveryTransactionAction" >
+            <forward name="response" path="" />
+        </action>
+   
+   
+        <action path="/IGSYESBankFetching"  parameter="method" type="com.subk.action.IGS_YES_Bank_RecoveryFetchingAction" >
+            <forward name="response" path="" />
+        </action>
+   
+        <action path="/IGSYESBankMobileNoUpdation"  parameter="method" type="com.subk.action.IGS_YES_Bank_MobileNoUpdationAction" >
+            <forward name="response" path="" />
+        </action>
+   
+        <action path="/IGSYESBankTxnEnquiry"  parameter="method" type="com.subk.action.IGS_YES_Bank_TxnEnquiryAction" >
+            <forward name="response" path="" />
+        </action>
+
+ 
+ 
+        <action path="/FS_Login" name="FStransaction" type="com.subk.action.FS_LoginAction" >
+            <forward name="response" path="/FS_TransactionResponse.jsp"/>
+        </action>
+   
+        <action path="/HOLC_Login" name="HOLCtransaction" type="com.subk.action.HOLC_LoginAction" >
+            <forward name="response" path="/HOLC_LoginResponse.jsp"/>
+        </action>
+        
+        <action path="/FS_PinChange" name="FStransaction" type="com.subk.action.FS_PinChangeAction" >
+            <forward name="response" path="/FS_TransactionResponse.jsp"/>
+        </action>
+        
+        <action path="/BCOFloatReplenish" name="FStransaction" type="com.subk.action.FS_Replenishing_BCO_Float_Action" >
+            <forward name="response" path="/FS_TransactionResponse.jsp"/>
+        </action>
+        
+        <action path="/FSLast5Txns" name="FStransaction" type="com.subk.action.FSLast5Txns_Action" >
+            <forward name="response" path="/FS_TransactionResponse.jsp"/>
+        </action>
+ 
+   
+        <action path="/NonWalletBCOReplenish" name="FStransaction" type="com.subk.action.FS_Replenishing_NonWallet_BCO_Float_Action" >
+            <forward name="response" path="/FS_TransactionResponse.jsp"/>
+        </action>
+        
+        
+        <action path="/BankLoanRecovery" name="DepositForm" type="com.subk.action.BankLoanRecoveryAction" >
+            <forward name="response" path="/BankLoanRecovery.jsp" />
+        </action>
+   
+   
+        <action path="/ebtTransaction" name="WithDrawalForm" type="com.subk.action.EBT_Action"  >
+            <forward name="" path="" />
+       
+        </action>
+   
+        <action path="/ebtReports" name="WithDrawalForm" type="com.subk.action.EBT_ReportsAction" parameter="method" >
+            <forward name="success" path="" />
+       
+        </action>
+   
+        <action path="/TransactionSummary" name="Trans_Summary_Form" type="com.subk.action.Transaction_Summary_Action" >
+            <forward name="response" path="/TransSummaryResponse.jsp" />
+        </action>
+   
+        <action path="/TransactionEnquiry" name="Trans_Summary_Form" type="com.subk.action.Transaction_Enquiry_Action" >
+            <forward name="success" path="" />
+        </action>
+        
+        <action path="/alertsConfirmationUpdate" name="" type="com.subk.action.BCOAlertMessage_Confirmation_Action" >
+            <forward name="success" path="" />
+        </action>
+   
+        <action path="/SB_FIG_Transaction" name="FIG_Form" type="com.subk.action.SB_FIG_Action" >
+            <forward name="response" path="/FIGResponse.jsp" />
+        </action> 
+        
+        <action path="/KB_FIG_Transaction" name="FIG_Form" type="com.subk.action.KB_FIG_Action" >
+            <forward name="response" path="/FIGResponse.jsp" />
+        </action> 
+   
+        <action path="/SB_FIG_Ac_Transaction" name="FIG_Form" type="com.subk.action.SB_FIG_Ac_Action" >
+            <forward name="response" path="/FIGResponse.jsp" />
+        </action> 
+
+   
+   
+        <action path="/AEPS_Transaction" name="AEPS_Form" type="com.subk.action.AEPS_Action" >
+            <forward name="response" path="/AEPSResponse.jsp" />
+        </action> 
+        
+        <action path="/SHG_Transaction" name="SHG_Form" type="com.subk.action.SHG_Action" >
+            <forward name="response" path="/SHGResponse.jsp" />
+        </action>
+        <action path="/SHG_API" name="SHG_Form" type="com.subk.action.SHG_API_Action" parameter="method"  >
+            <forward name="response" path="/SHGAPIResponse.jsp"/>
+        </action>
+   
+        <action path="/PDS_AEPS_Transaction" name="AEPS_Form" type="com.subk.action.PDS_AEPS_Action" >
+            <forward name="response" path="/AEPSResponse.jsp" />
+        </action> 
+   
+   
+   
+        <action path="/AEPS_KYC_Transaction" name="AEPS_Form" type="com.subk.action.AEPS_KYC_Action" >
+            <forward name="response" path="/AEPSResponse.jsp" />
+        </action> 
+   
+   
+        <action path="/AEPS_eKYC_Transaction" name="AEPS_Form" type="com.subk.action.AEPS_eKYC_Action" >
+            <forward name="response" path="/AEPSResponse.jsp" />
+        </action> 
+   
+   
+        <action path="/AEPS_BFD_Transaction" name="AEPS_Form" type="com.subk.action.AEPS_BFD_Action" >
+            <forward name="response" path="/AEPSResponse.jsp" />
+        </action> 
+        
+        <action path="/Aadhaar_Seeding" name="AadhaarSeeding_Form" type="com.subk.action.Aadhaar_Seeding_Action" >
+            <forward name="response" path="/AadhaarSeedingResponse.jsp" />
+        </action> 
+        
+        <action path="/Aadhaar_Seeding_Status_Enquiry" name="AadhaarSeeding_Form" type="com.subk.action.Aadhaar_Seeding_Status_Enquiry_Action" >
+            <forward name="response" path="/AadhaarSeedingStatusEnquiryResponse.jsp" />
+        </action> 
+   
+        <action path="/Axis_FIG_Transaction" name="FIG_Form" type="com.subk.action.Axis_FIG_Action" >
+            <forward name="response" path="/FIGResponse.jsp" />
+        </action> 
+        
+        
+        <action path="/BcoServices"  type="com.subk.action.BcoServicesAction" >
+            <forward name="response" path="" />
+        </action> 
+        
+        <action path="/VayamProdDispatch"  type="com.subk.action.VayamProductDispatchAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+        
+        <action path="/FiDaCollection"  type="com.subk.action.FiDaCollectionAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+        
+        
+        <action path="/SBRUPAYTrans"  type="com.subk.action.SB_RUPAY_Action" name="RUPAY_Form" >
+            <forward name="response" path="/RUPAYResponse.jsp" />
+        </action> 
+        
+        <action path="/SBRUPAYKeyExchange"  type="com.subk.action.SB_RUPAY_keyExchange_Action"  name="RUPAY_Form" >
+            <forward name="response" path="/RUPAYResponse.jsp" />
+        </action> 
+        
+        <action path="/RUPAYTrans"  type="com.subk.action.RUPAY_Action" name="RUPAY_Form" >
+            <forward name="response" path="/RUPAYResponse.jsp" />
+        </action> 
+        
+        <action path="/RUPAYKeyExchange"  type="com.subk.action.RUPAY_keyExchange_Action"  name="RUPAY_Form" >
+            <forward name="response" path="/RUPAYResponse.jsp" />
+        </action> 
+        
+        
+        <action path="/PaytmRequest"  type="com.subk.action.PaytmAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+        
+        <action path="/PaypointRequest"  type="com.subk.action.PaypointAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+        
+        
+        <action path="/PaypointMTRequest"  type="com.subk.action.PaypointMTAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+        
+        <action path="/oxigenWalletIntegration"  type="com.subk.action.OxigenWalletIntegrationAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+
+                
+        <action path="/ekoRemittance"  type="com.subk.action.EKORemittanceAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+   
+        <!-- Alert Message -->
+        <action type="com.uniphore.action.Alert_Messages_Action" name="Alert_Messages_Bean" parameter="method" scope="request" path="/Alert_Messages"> 
+            <!--            <forward name="GetBSFLLoandetails" path="/BSFLLOANREPAYMENT/BSFLLoanRepayAmt.jsp" redirect="true"/>
+            <forward name="BSFLLoandetailsSubmit" path="/BSFLLOANREPAYMENT/LOANAMOUNTSUBMIT.jsp" redirect="true"/> 
+            <forward name="LSRLOANREQUEST" path="/BSFLLOANREPAYMENT/LSRAMOUNTREQUEST.jsp" redirect="true"/> 
+            <forward name="LASTTRANSRPTREQ" redirect="true"/> 
+            <forward name="LASTTRANSRPTRESP" redirect="true"/> -->
+        </action>
+        <!-- Alert Message -->
+  
+        <!-- Sollet DTO Action Part Configurations -->
+        <action type="com.sollet.actions.SolletDTO_Mapping_Action" name="SolletDTO_Mapping_Form" parameter="method" scope="request" path="/SolletDTO_Mapping"> 
+            <forward name="SUCCESS" path="" redirect="true"/> 
+        </action>
+        
+      
+        <action path="/floatupdate"  type="com.subk.action.FloatUpdateAction">
+            <forward name="success" path=""></forward>
+        </action>
+        
+        <action path="/kotakinsurancedata"  type="com.subk.action.Kotak_InsuranceData_Action">
+            <forward name="success" path=""></forward>
+        </action>
+        
+        
+        <action path="/csclogin"  type="com.subk.action.CSCLoginAction">
+            <forward name="success" path=""></forward>
+        </action>
+        
+  
+  
+        <action path="/loanOrigination" type="com.subk.action.LoanOriginationAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/ubiLoanOriginationAPI" type="com.subk.action.UBILoanOriginationAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/ubiDashboardAPI" type="com.subk.action.UBIDashboardAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+  
+        <action path="/SBAccountOpeningAPI" type="com.subk.action.SBAccountOpeningAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/UBIFXAppraisalAPI" type="com.subk.action.UBILoanFXAppraisalAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/UBICreditScoreAPI" type="com.subk.action.UBILoanCreditScoreAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/UBIPropertiesAPI" type="com.subk.action.UBIPropertiesFileAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/SB_TPD_Transaction" name="TPD_Form" type="com.subk.action.SB_TPD_Action" >
+            <forward name="response" path="/TPDResponse.jsp" />
+        </action>
+        <action path="/UBIChangePasswordAPI" type="com.subk.action.UBIChangePasswordAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <!--        <action path="/ubiBCServices" type="com.subk.action.UBI_BCServices_Action"  parameter="method" >
+            <forward name="success" path=""/>
+        </action>-->
+        
+        <action path="/ubiPortalServices" type="com.subk.action.UBIWebPortalServicesAction" parameter="method">
+            <forward name="success" path="" />
+        </action>
+        
+        <action path="/ubiLoanOriginationAPI" type="com.subk.action.UBILoanOriginationAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+  
+        <action path="/ubiBankManagerServices" type="com.subk.action.UBIBankManagerServicesAction" parameter="method">
+            <forward name="success" path="" />
+        </action>
+        
+        <action path="/UBIEkycTransAPI" type="com.subk.action.UBIEkycTransAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/loanoriginationInputdata" type="com.subk.action.LoanOriginationInputdataAction" >
+        </action> 
+        
+        <action path="/loanoriginationInputdataKYC" type="com.subk.action.LoanOriginationInputdataKYCAction" >
+        </action>
+        
+        <action path="/FI_Transaction" name="FI_Form" type="com.subk.action.FI_Action" >
+            <forward name="response" path="/FIResponse.jsp" />
+        </action> 
+        
+        
+        <action path="/ubirecovery" type="com.subk.action.UBILoanRecoveryAction" parameter="method" >
+           
+        </action>
+        
+        <action path="/cscTracking"  type="com.subk.action.CscTrackingAPIAction" parameter="method">
+            <forward name="success" path=""></forward>
+        </action>
+        
+        <action path="/ubiImagesServicesAPI" type="com.subk.action.UBIImagesServicesAPIAction" >
+            <forward name="response" path=""/>
+        </action>
+        
+        <action path="/ubiPdfServicesAPI" type="com.subk.action.UBIPdfServicesAPIAction" >
+            <forward name="response" path=""/>
+        </action>
+        
+        <action path="/ubiImagesConverterAPI" type="com.subk.action.UBIImagesConverterAPIAction" >
+            <forward name="response" path=""/>
+        </action>
+        
+        <action path="/ubiHelpDeskServicesAPI" type="com.subk.action.UBIHDWebPortalServicesAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/ubiOperationsServicesAPI" type="com.subk.action.UBIOPWebPortalServicesAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/ubiCreditBureauServicesAPI" type="com.subk.action.UBICreditBureauServicesAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/SB_NPA_ACTION" type="com.subk.action.SB_NPA_Action" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/GuarantorServicesAPIAction" type="com.subk.action.GuarantorServicesAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/ubiClusterManagerServicesAPI" type="com.subk.action.UBIClusterManagerServicesAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/tempGenerateFXAppraisalPDFbyid" type="com.subk.action.TempGenerateFXAppraisalPDF" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/downlaodallFxappraisaldocumentsbyId" type="com.subk.action.DownloadAllFxAppraisalDocuments">
+            <forward name="success" path=""/>
+        </action>
+        <action path="/uploadLdmsCreditbureauData" type="com.subk.action.LdmsCreditbureauDataAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        <action path="/customerConsentConfirmationUpdate" name="" type="com.subk.action.CustomerConsent_Confirmation_Action" >
+            <forward name="success" path="" />
+        </action>
+        
+        <action path="/securedCustomerConsentConfirmationUpdate" name="" type="com.subk.action.SecuredCustomerConsent_Confirmation_Action" >
+            <forward name="success" path="" />
+        </action>
+        
+        <action path="/RBL_LoanCollectionData_Action" type="com.subk.action.RBL_LoanCollectionData_Action" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/ANMCollection"  type="com.subk.action.ANMCollectionAction" parameter="method" >
+            <forward name="response" path="" />
+        </action> 
+        
+        <action path="/CustomerGrievance"  type="com.subk.action.CustomerGrievanceAction" parameter="method" >
+            <forward name="response" path="" />
+        </action>
+        <action path="/BcManagementInTP"  type="com.subk.action.Transaction_History_Action" parameter="method" >
+            <forward name="response" path="" />
+        </action>
+        
+        <action path="/Agent_LoanCollectionData_Action" type="com.subk.action.Agent_LoanCollectionData_Action" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/UUID_Reset_Action" type="com.subk.action.UUID_Reset_Action" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/AgentChangePasswordAPI" type="com.subk.action.AgentChangePasswordAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/VersionControlAPI" type="com.subk.action.VersionControlAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/AgentForgotPasswordAPI" type="com.subk.action.AgentForgotPasswordAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+         <action path="/PoolAccounts" type="com.subk.action.PoolAccountsAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/VaccinationConfirmationUpdate" name="" type="com.subk.action.Vaccination_Confirmation_Action" >
+            <forward name="success" path="" />
+        </action>
+        
+        <action path="/AgentFingerPrintRegistrationAPI" type="com.subk.action.AgentFingerPrintRegistrationAPIAction" parameter="method"  >
+            <forward name="success" path=""/>
+        </action>
+        
+        <action path="/CustomerRegistration" type="com.subk.action.CustomerRegistration" parameter="method" >
+            <forward name="" path=""/>
+        </action>
+        
+        <action path="/finoLogin" type="com.subk.action.FinoLoginAction" parameter="method">
+            <forward name="response" path=""/>
+        </action>
+        
+        <action path="/finoRegistrationAction" type="com.subk.action.FinoRegistrationAction" parameter="method">
+            <forward name="response" path=""/>
+        </action>
+        
+    </action-mappings>
+		
+    <message-resources parameter="com.uniphore.Resources.uniphoreResource"/>
+    <!--<plug-in className="org.apache.struts.validator.ValidatorPlugIn">
+    <set-property property="pathnames" value="/WEB-INF/xml/validator-rules.xml,/WEB-INF/xml/validation.xml"/>
+    </plug-in>-->
+</struts-config>

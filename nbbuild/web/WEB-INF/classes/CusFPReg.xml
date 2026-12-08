@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.uniphore.forms.CustomerFPRegForm" table="Cus_Profile">
+        <id name="cusMobileNo" type="string" unsaved-value="null">
+            <column name="Cus_MobileNo" not-null="true"/>
+        </id>
+		
+        <property name="status" column="Status" type="string"/> 
+        <property name="authType" column="Auth_Type" type="string"/> 
+        <property name="cusName" column="Cus_Name" type="string"/> 
+        <property name="bankAssociated" column="Bank_Associated" type="string"/> 
+        <property name="dummy" column="Dummy_mobile" type="string"/> 
+        <property name="cusPin" column="Auth_PIN" type="string"/> 
+        <property name="regFPFlag" column="Is_FP_Captured" type="string"/>  
+        <property name="bcoID" column="BCO_ID" type="integer"/>  
+        
+        <property name="hubID" column="HUB_ID" />
+          
+        <property name="updatedDateTime" column="Updated_DateTime" />
+        <property name="created_DateTime" column="Created_DateTime" />
+         
+    </class>
+	
+
+</hibernate-mapping>

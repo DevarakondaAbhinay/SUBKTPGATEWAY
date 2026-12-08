@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.Outdial_form" table="TP_OutDail">
+		<id name="outDialID"  column="OutDailID" type="long">
+			<generator class="identity"/>
+		</id>
+		
+		<property name="callToMobilenumber" column="CusMobileNumber" type="string"/> 
+		<property name="toMobilenumber" column="ToMobileNumber" type="string"/> 
+		<property name="isLocked" column="IsLocked"/> 
+		<property name="retry" column="Retry" /> 
+		<property name="service" column="Service" />
+		<property name="bcoMobileNumber" column="BCOMobileNumber"/>
+		<property name="authStatus" column="Auth_Status" />
+		<property name="ucid" column="UCID" /> 
+		<property name="optOutLang" column="Lang"/> 
+		<property name="amount" column="Amount" type="integer"/> 
+                <property name="bcoPin" column="BcoPin" type="string" /> 
+	        <property name="getDummy" column="GetDummy" type="string" />
+	
+	</class>
+</hibernate-mapping>

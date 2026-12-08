@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.RegistrationForm" table="registration">
+		<id name="serviceType" type="string" unsaved-value="null">
+			<column name="servicetype" not-null="true"/>
+		</id>
+		<property name="bcoMobile" column="bcomobile"/>
+	<property name="bcoPin" column="bcopin"/>
+	<property name="staffMobile" column="staffmobile"/>
+	<property name="staffPin" column="staffpin"/>
+	</class>
+</hibernate-mapping>

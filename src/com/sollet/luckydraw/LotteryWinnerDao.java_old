@@ -1,0 +1,394 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.sollet.luckydraw;
+
+import java.sql.*;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.*;
+import javax.naming.Context;
+import javax.naming.InitialContext;
+import javax.sql.DataSource;
+
+/**
+ *
+ * @author 1042
+ */
+public class LotteryWinnerDao {
+
+    public static com.uniphore.log.Log log = new com.uniphore.log.Log();
+    org.apache.log4j.Logger logger = log.getLogger(LotteryWinnerDao.class);
+    ResourceBundle rb = ResourceBundle.getBundle("com.uniphore.Resources/uniphoreResource");
+    Connection conn = null;
+    Statement stmt = null;
+    ResultSet rs = null;
+    PreparedStatement pstmt = null;
+    CallableStatement csmt = null;
+    DBUtil dbutil = new DBUtil();
+
+    public void dsn() {
+        try {
+
+            Context initCtx = new InitialContext();
+            Context envCtx = (Context) initCtx.lookup("java:comp/env");
+            DataSource ds = (DataSource) envCtx.lookup("jdbc/SUBKDB");
+            Connection conn = ds.getConnection();
+            Statement ps = conn.createStatement();
+            ResultSet rs = ps.executeQuery("Select top 10 * from Bco_Profile");
+            while (rs.next()) {
+                System.out.println(rs.getString(1));
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    public int noOfTx(String bcomobile, String custmobile) {
+        logger.info("Getting number of transactions of a customer");
+        int count = 0;
+
+        //SimpleDateFormat yyyyMMdd = new SimpleDateFormat("yyyy-MM-dd");
+        // Date today = new Date();
+        // String todayDate = yyyyMMdd.format(new java.sql.Timestamp(today.getTime()));
+        // logger.info("todayDate: " + todayDate);
+        
+        
+          /*
+             * String bcoValidateQuery = "select COUNT(*) as transactions from
+             * Customer_LimitAmt where CusMobileNumber='" + custmobile + "' and
+             * convert(date,TransDate,103)= '" + todayDate + "'";
+             *
+             * logger.info("Query to get Count:" + bcoValidateQuery); rs =
+             * stmt.executeQuery(bcoValidateQuery); if (rs.next()) { count =
+             * rs.getInt("transactions"); }
+             *
+             */
+        
+        logger.info("{ call spTransaction_CustomerTransactionCount(?,?,?,?,?)} with input params " + bcomobile + " " + custmobile + " " + "050");
+
+        try {
+
+            conn = dbutil.getConnection();
+            csmt = conn.prepareCall("{ call spTransaction_CustomerTransactionCount(?,?,?,?,?)}");
+            csmt.setString(1, bcomobile);
+            csmt.setString(2, custmobile);
+            csmt.setString(3, "050");
+            csmt.registerOutParameter(4, java.sql.Types.VARCHAR);
+            csmt.registerOutParameter(5, java.sql.Types.VARCHAR);
+            csmt.executeUpdate();
+            count = csmt.getInt(5);
+//            
+//            if (csmt.getString(4).equalsIgnoreCase("yes")) {
+//                count = csmt.getInt(5);
+//                logger.info("Service is enabled for BCO and the customer count is  " + count);
+//                System.out.println("Service is enabled for BCO and the customer count is  " + count);
+//
+//            } else {
+//                count = csmt.getInt(5);
+//                logger.info("Service is not enabled for BCO so count is set to one, i.e he is not eligible for lottery");
+//                System.out.println("Service is not enabled for BCO so count is set to one, i.e he is not eligible for lottery");
+//            }
+
+            logger.info("Customer count obtained is " + count);
+
+
+          
+        } catch (SQLException e) {
+            logger.error("Exception-noOfTx:" + e.getMessage());
+            logger.error("Count is set to one, i.e he is not eligble for count");
+            e.printStackTrace();
+            count = 1;
+        } finally {
+            DBUtil.closeAll(csmt, null, rs, conn);
+        }
+        logger.info("Getting number of tx of a customer:" + count);
+        return count;
+    }
+
+    public LotteryWinnerJB getWinnerRecord(String bcmobile) {
+
+        logger.info("getWinnerRecord() is executing");
+        LotteryWinnerJB ljb = null;
+
+        SimpleDateFormat yyyyMMdd = new SimpleDateFormat("yyyyMMdd");
+        SimpleDateFormat yyyyMMddHHmmss = new SimpleDateFormat("yyyyMMddHHmmss");
+        Date today = new Date();
+        Calendar presentday = Calendar.getInstance();
+        presentday.add(Calendar.DATE, -1);
+        java.sql.Date yesterday = new java.sql.Date(presentday.getTimeInMillis());
+
+
+
+        Date updateDate = null;
+
+        try {
+            conn = dbutil.getConnection();
+            stmt = conn.createStatement();
+            String bcoValidateQuery = "select BCO_MOBILE,WINNERS,CUST_COUNT,UpdatedDateTime from Lottery_WINNER where BCO_MOBILE='" + bcmobile + "'";
+            logger.info("Get winner record Query:" + bcoValidateQuery);
+            rs = stmt.executeQuery(bcoValidateQuery);
+            if (rs.next()) {
+                ljb = new LotteryWinnerJB();
+                ljb.setBcomobile(rs.getString("BCO_MOBILE"));
+                ljb.setWinners(rs.getString("WINNERS"));
+                ljb.setCustomersCount(rs.getString("CUST_COUNT"));
+                logger.info("Winner Record:" + ljb.getBcomobile() + ":" + ljb.getWinners() + ":" + ljb.getCustomersCount() + ":" + ljb.getUpdatedDate());
+                try {
+                    updateDate = yyyyMMddHHmmss.parse(rs.getString("UpdatedDateTime"));
+                    logger.info("### Updated Date:" + updateDate);
+                } catch (ParseException e) {
+                    logger.info("Exception-Parsing:" + e.getMessage());
+                }
+
+            } else {
+                return null;
+            }
+            java.sql.Date updateday = new java.sql.Date(updateDate.getTime());
+
+
+
+
+            logger.info("updated Date in Lottery_Winner:" + updateday);
+            if (updateday.compareTo(yesterday) <= 0) {
+                deleteRecord(ljb);
+                return null;
+            }
+
+
+// To check whether count  reached max limit or not?			
+            String maxCount = rb.getString("MAXCOUNT");
+            logger.info("Max customer Count:" + maxCount);
+            logger.info("Max customer Count:" + maxCount);
+            int MAXCOUNT = Integer.parseInt(maxCount);
+            int correntCnt = Integer.parseInt(ljb.getCustomersCount());
+            logger.info("Previous customer Count:" + correntCnt);
+            logger.info("Previous customer Count:" + correntCnt);
+
+            if (correntCnt >= MAXCOUNT) {
+                logger.info("Max customers limit rearched");
+                logger.info("Max customers limit rearched");
+                deleteRecord(ljb);
+                ljb = null;
+            }
+
+        } catch (SQLException e) {
+            logger.info("Exception-getWinnerRecord:" + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            DBUtil.closeAll(stmt, null, rs, conn);
+        }
+        return ljb;
+    }
+
+    public void deleteRecord(LotteryWinnerJB ljb) {
+        logger.info("deleteWinnerRecord");
+        logger.info("Deleting Record from Lottery_WINNER table:" + ljb.getBcomobile() + ":" + ljb.getWinners() + ":" + ljb.getCustomersCount());
+        boolean updated = false;
+
+        try {
+            conn = dbutil.getConnection();
+            String deleteRecordQuery = "delete Lottery_WINNER where BCO_MOBILE=?";
+            pstmt = conn.prepareStatement(deleteRecordQuery);
+            pstmt.setString(1, ljb.getBcomobile());
+            pstmt.executeUpdate();
+
+        } catch (SQLException e) {
+            logger.info("Exception-deleteRecord:" + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            DBUtil.closeAll(null, pstmt, null, conn);
+        }
+    }
+
+    public String generateNextWinners() {
+        logger.info("generateNextWinners");
+        Vector winners = new Vector();
+        int minWinner = Integer.parseInt(rb.getString("MINWINNER"));
+        int maxWinner = Integer.parseInt(rb.getString("MAXWINNER"));
+        int maxCustNum = Integer.parseInt(rb.getString("MAXCUSTNUMBER"));
+        int maxWinners = getRandomNumberFrom(minWinner, maxWinner);
+        int maxCustomers = maxCustNum;
+        winners.clear();
+        winners.addElement(getRandomNumberFrom(1, maxCustomers));
+        int nextWinner;
+
+        while (winners.size() < maxWinners) {
+            nextWinner = getRandomNumberFrom(1, maxCustomers);
+            boolean isExists = false;
+            for (int i = 0; i < winners.size(); i++) {
+                if (winners.get(i).equals(nextWinner)) {
+                    isExists = true;
+                }
+            }
+
+            if (!isExists) {
+                winners.addElement(nextWinner);
+            }
+        }
+        String winnerString = "";
+        for (int i = 0; i < winners.size(); i++) {
+            winnerString += winners.get(i) + "|";
+        }
+        logger.info("Winner String :" + winnerString);
+        return winnerString;
+    }
+
+    public static int getRandomNumberFrom(int min, int max) {
+        System.out.println("getRandomNumberFrom() is excuting..");
+        Random foo = new Random();
+        int randomNumber = foo.nextInt((max + 1) - min) + min;
+        return randomNumber;
+
+    }
+//
+
+    public void insertWinnerRecord(LotteryWinnerJB ljb) {
+        logger.info("insertWinnerRecord");
+
+        //boolean updated=false;
+        //SimpleDateFormat yyyyMMddHHmmssSSS = new SimpleDateFormat("yyyyMMddHHmmssSSS");
+        SimpleDateFormat yyyyMMddHHmmss = new SimpleDateFormat("yyyyMMddHHmmss");
+        //SimpleDateFormat  yyyyMMdd = new SimpleDateFormat("yyyyMMdd");
+        Date today = new Date();
+        String todayDate = yyyyMMddHHmmss.format(new java.sql.Timestamp(today.getTime()));
+
+
+        logger.info("inserting record in Lottery_WINNER:" + ljb.getBcomobile() + ":" + ljb.getWinners() + ":" + ljb.getCustomersCount() + ":" + todayDate);
+        try {
+            String winnerupdate = "insert into Lottery_WINNER values(?,?,?,?)";
+            logger.info(ljb.getBcomobile());
+            conn = dbutil.getConnection();
+            pstmt = conn.prepareStatement(winnerupdate);
+            pstmt.setString(1, ljb.getBcomobile());
+            pstmt.setString(2, ljb.getWinners());
+            pstmt.setString(3, ljb.getCustomersCount());
+            pstmt.setString(4, todayDate);
+            int c = pstmt.executeUpdate();
+            logger.info("insertWinnerRecord" + c);
+        } catch (SQLException e) {
+            logger.info("Exception-insertWinnerRecord:" + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            DBUtil.closeAll(null, pstmt, null, conn);
+        }
+    }
+
+    public boolean amIWinner(LotteryWinnerJB ljb) {
+        logger.info("amIWinner ?");
+        boolean winner = false;
+        String winnersStr = ljb.getWinners();
+
+        StringTokenizer tokenizer = new StringTokenizer(winnersStr, "|");
+
+        do {
+            String win = tokenizer.nextToken();
+            logger.info("Winner:" + win);
+            if (win.equalsIgnoreCase(ljb.getCustomersCount())) {
+                winner = true;
+                break;
+            }
+
+        } while (tokenizer.hasMoreElements());
+
+
+
+
+        /*
+         * ljb.setWinners(winnersStr); int
+         * count=Integer.parseInt(ljb.getCustomersCount());
+         * ljb.setCustomersCount(Integer.toString(count)); updateWinners(ljb);
+         */
+        logger.info("amIWinner ?" + winner);
+        return winner;
+    }
+
+    public int updateWinners(LotteryWinnerJB ljb) {
+        logger.info("updateWinner Record");
+
+        //SimpleDateFormat yyyyMMddHHmmssSSS = new SimpleDateFormat("yyyyMMddHHmmssSSS");
+        SimpleDateFormat yyyyMMddHHmmss = new SimpleDateFormat("yyyyMMddHHmmss");
+        //SimpleDateFormat  yyyyMMdd = new SimpleDateFormat("yyyyMMdd");
+        Date today = new Date();
+        String todayDate = yyyyMMddHHmmss.format(new java.sql.Timestamp(today.getTime()));
+
+
+        String bcomobile = ljb.getBcomobile();
+        String winnners = ljb.getWinners();
+        String cuscount = ljb.getCustomersCount();
+        logger.info("updating Lottery_Winner table with following values:" + bcomobile + ":" + winnners + ":" + cuscount + ":" + todayDate);
+
+
+        int updated = 0;
+
+        try {
+            String winnerupdate = "update Lottery_WINNER set WINNERS=?, CUST_COUNT=?,UpdatedDateTime=? WHERE BCO_MOBILE='" + bcomobile + "'";
+            conn = dbutil.getConnection();
+            pstmt = conn.prepareStatement(winnerupdate);
+            pstmt.setString(1, winnners);
+            pstmt.setString(2, cuscount);
+            pstmt.setString(3, todayDate);
+            //pstmt.setString(4, bcomobile);
+
+            updated = pstmt.executeUpdate();
+        } catch (SQLException e) {
+            logger.info("Exception-updateWinners:" + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            DBUtil.closeAll(null, pstmt, null, conn);
+        }
+        logger.info("updateWinner Record" + updated);
+        return updated;
+    }
+
+    public String getFTAmount(String bcomobile) {
+        logger.info("getFTAmount from DB");
+        String amt = "0";
+        try {
+            conn = dbutil.getConnection();
+            stmt = conn.createStatement();
+            String bcoValidateQuery = "select Amount from Lottery_BCs where BCO_MOBILE='" + bcomobile + "'";
+            rs = stmt.executeQuery(bcoValidateQuery);
+            if (rs.next()) {
+                amt = rs.getString("Amount");
+                logger.info("FT amount from DB:" + amt);
+            } else {
+                amt = rb.getString("TRANSACTION_AMT");
+                logger.info("$$$$$ Amount is not specified for this BC in DB. Taking default amount:" + amt);
+            }
+        } catch (SQLException e) {
+            amt = rb.getString("TRANSACTION_AMT");
+            e.printStackTrace();
+        }
+        logger.info("getFTAmount from DB:" + amt);
+        return amt;
+    }
+
+    public boolean decrementCustCount(String bcomobile) {
+        logger.info("decrementCustCount");
+        int updated = 0;
+
+        try {
+            String winnerupdate = "update LOTTERY_WINNER set CUST_COUNT=CUST_COUNT-1 WHERE BCO_MOBILE='" + bcomobile + "'";
+            conn = dbutil.getConnection();
+            pstmt = conn.prepareStatement(winnerupdate);
+            updated = pstmt.executeUpdate();
+        } catch (SQLException e) {
+            logger.info("Exception-decrementCustCount:" + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            DBUtil.closeAll(null, pstmt, null, conn);
+        }
+
+        if (updated == 0) {
+            return false;
+        } else {
+            return true;
+        }
+
+        //return true;
+    }
+}

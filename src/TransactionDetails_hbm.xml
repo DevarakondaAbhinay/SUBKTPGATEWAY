@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+<class name="com.uniphore.forms.TransactionDetailsForm1" table="Transaction_details">
+		<id name="transID" column="Trans_ID" type="integer">
+			
+			<generator class="identity"></generator>
+			
+		</id>
+		
+		<property name="cusMob" column="CusMobileNo" type="string"/>
+		
+	</class>
+
+</hibernate-mapping>

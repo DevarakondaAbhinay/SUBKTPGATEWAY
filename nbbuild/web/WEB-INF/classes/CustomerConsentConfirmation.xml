@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.CustomerConsentConfirmation" table="Cust_Consent_Confirmation">
+		<id name="id" unsaved-value="null" >
+			<column name="ID" not-null="true" />
+			<generator class="identity" />
+		</id>
+                
+                <property name="bcoId" column="Bco_id" type="string"/>
+                <property name="srcAadhaarNo" column="CustAadhaar" type="string"/>
+                <property name="serviceType" column="ServiceType" type="string"/>
+                <property name="consentStatus" column="ConsentStatus" type="string"/>
+                <property name="dateTime" column="Datetime" type="string"/>
+			
+	</class>
+	
+</hibernate-mapping>

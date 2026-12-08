@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.AgentLoanCollectionPaymentIDGenerator" table="Agent_loancollection_PaymentID_generator">
+		<id name="paymentID" unsaved-value="null" >
+			<column name="Payment_ID" not-null="true" />
+			<generator class="identity" />
+		</id>
+                
+                <property name="fetchRefID" column="Fetch_RefID"/>
+                <property name="datetime" column="Datetime" type="string"/>
+	
+	</class>
+	
+</hibernate-mapping>

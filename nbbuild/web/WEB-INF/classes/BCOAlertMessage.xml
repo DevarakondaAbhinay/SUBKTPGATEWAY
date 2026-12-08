@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.BCOAlertMessage" table="BCO_Alert_Message">
+		<id name="messageId" unsaved-value="null" >
+			<column name="Message_Id" not-null="true" />
+			<generator class="identity" />
+		</id>
+                <property name="bcoID" column="BCO_ID" />
+                <property name="message" column="Message" type="string"/>
+                <property name="messageType" column="MessageType" type="string"/>
+                <property name="confirmationStatus" column="Confirmation_Status" type="string"/>
+                <property name="confirmationDate" column="Confirmation_Date" type="string"/>
+                <property name="lastSentDate" column="Last_Sent_Date" type="string"/>
+		<property name="messageSentCount" column="Message_Sent_Count" />
+		<property name="sendOnceInADay" column="Send_Once_In_A_Day" type="string"/>
+                <property name="expiryDate" column="Expiry_Date" type="string"/>
+                <property name="createdDate" column="Created_Date" type="string"/>
+		<property name="maxSendCount" column="Max_Send_Count" />
+                <property name="bcResponse" column="BC_Response" type="string"/>	
+	</class>
+	
+</hibernate-mapping>

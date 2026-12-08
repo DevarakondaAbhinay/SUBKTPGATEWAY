@@ -1,0 +1,96 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.sollet.luckydraw;
+
+import java.sql.*;
+import javax.naming.*;
+import javax.sql.*;
+
+/**
+ *
+ * @author 1042
+ */
+public class DBUtil {
+
+    public Connection getConnection() {
+        java.sql.Connection conn = null;
+        DataSource ds = null;
+        Context initCtx = null;
+        Context envCtx = null;
+        String application_name = "SUBKDB";
+        String DSN_Subk = "jdbc/SUBKDB";
+        String dsnName = "jdbc/SUBKDB";
+        // System.out.println("dsnName ::"+dsnName);
+        //System.out.println("Ramakrishna");
+        try {
+            initCtx = new InitialContext();
+        } catch (NamingException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+
+        try {
+            envCtx = (Context) initCtx.lookup("java:comp/env");
+        } catch (NamingException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+        try {
+            ds = (DataSource) envCtx.lookup(dsnName);
+        } catch (NamingException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+
+        try {
+            conn = ds.getConnection();
+            //System.out.println("conn In ::"+conn);
+        } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            System.out.println("ERROR::" + e);
+        }
+
+        //System.out.println("Connection:"+conn);	
+
+        return conn;
+    }
+
+    public static void closeAll(Statement stmt, PreparedStatement pstmt, ResultSet rs, Connection con) {
+
+        try {
+
+            if (stmt != null) {
+                stmt.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (pstmt != null) {
+                pstmt.close();
+
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (rs != null) {
+                rs.close();
+
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (con != null) {
+
+                con.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

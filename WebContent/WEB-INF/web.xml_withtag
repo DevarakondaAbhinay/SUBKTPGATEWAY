@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+   <web-app id="WebApp">
+  
+      <display-name>SUBK-TPV4</display-name>
+      <servlet id="Servlet_1184659235963">
+         <servlet-name>action</servlet-name>
+        <servlet-class>org.apache.struts.action.ActionServlet</servlet-class>
+         <init-param id="InitParam_1184659496948">
+            <param-name>config</param-name>
+           <param-value>/WEB-INF/xml/gateway-config.xml</param-value>
+         </init-param>
+         <init-param id="InitParam_1184659496949">
+            <param-name>debug</param-name>
+            <param-value>2</param-value>
+         </init-param>
+         <init-param id="InitParam_1184659496950">
+            <param-name>detail</param-name>
+            <param-value>2</param-value>
+         </init-param>
+         <init-param id="InitParam_1184659496951">
+            <param-name>validate</param-name>
+            <param-value>true</param-value>
+         </init-param>
+         <load-on-startup>1</load-on-startup>
+      </servlet>  
+      
+      <servlet-mapping id="ServletMapping_1184659496948">
+         <servlet-name>action</servlet-name>
+         <url-pattern>*.do</url-pattern>
+      </servlet-mapping>
+	 <welcome-file-list id="WelcomeFileList_1184659496958">
+       <welcome-file>index.html</welcome-file>
+      </welcome-file-list>
+      
+      <jsp-config>
+      <taglib id="TagLibRef_1184659496958">
+         <taglib-uri>/includes/struts-bean.tld</taglib-uri>
+         <taglib-location>/WEB-INF/includes/struts-bean.tld</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496959">
+         <taglib-uri>/includes/struts-html.tld</taglib-uri>
+         <taglib-location>/WEB-INF/includes/struts-html.tld</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496960">
+         <taglib-uri>/includes/struts-logic.tld</taglib-uri>
+         <taglib-location>/WEB-INF/includes/struts-logic.tld</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496961">
+         <taglib-uri>/includes/struts-nested.tld</taglib-uri>
+         <taglib-location>/WEB-INF/includes/struts-nested.tld</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496962">
+         <taglib-uri>/includes/struts-template.tld</taglib-uri>
+         <taglib-location>/WEB-INF/includes/struts-template.tld</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496963">
+         <taglib-uri>/includes/struts-tiles.tld</taglib-uri>
+         <taglib-location>/WEB-INF/includes/struts-tiles.tld</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496964">
+         <taglib-uri>http://jakarta.apache.org/taglibs/i18n-1.0</taglib-uri>
+         <taglib-location>/WEB-INF/lib/org-netbeans-modules-i18n.jar</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496965">
+         <taglib-uri>http://jakarta.apache.org/taglibs/datetime-1.0</taglib-uri>
+         <taglib-location>/WEB-INF/lib/taglibs-datetime.jar</taglib-location>
+      </taglib>
+      <taglib id="TagLibRef_1184659496966">
+         <taglib-uri>http://jakarta.apache.org/taglibs/string-1.0.1</taglib-uri>
+         <taglib-location>/WEB-INF/lib/taglibs-string.jar</taglib-location>
+      </taglib>
+     <taglib id="TagLibRef_1184659496968">
+         <taglib-uri>http://jakarta.apache.org/taglibs/mailer-1.1</taglib-uri>
+         <taglib-location>/WEB-INF/lib/taglibs-mailer.jar</taglib-location>
+      </taglib>
+      
+      
+      </jsp-config >
+     <resource-ref>
+		<res-ref-name>jdbc/SUBKDB</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+	</resource-ref>
+	 <resource-ref>
+		<res-ref-name>jdbc/Biometric</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+	</resource-ref>
+	 <session-config>
+        <session-timeout>5</session-timeout>
+    </session-config>
+   </web-app>

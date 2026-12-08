@@ -1,0 +1,37 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.subk.biometric;
+
+/**
+ *
+ * @author suresh
+ */
+public class BiometricRegistrationResponse {
+    
+    private String status;
+    private String reason;
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+
+    @Override
+    public String toString() {
+        return "BiometricRegistrationResponse{" + "status=" + status + ", reason=" + reason + '}';
+    }
+}

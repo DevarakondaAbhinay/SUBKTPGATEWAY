@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.form.FXAppraisalForm" table="FX_Appraisal">
+                <id name="ApplicationId" type="string" column="ApplicationId" >
+                    <generator class="assigned"/>
+                </id>
+               
+                <property name="ApplicantPhoto" column="ApplicantPhoto" type="string"/>
+                <property name="HousePhoto" column="HousePhoto" type="string"/>
+                <property name="IDProofType" column="IDProofType" type="string"/>
+                <property name="IDProofValue" column="IDProofValue" type="string"/>
+                <property name="IDProofUpload" column="IDProofUpload" type="string"/>
+                <property name="AddressProofType" column="AddressProofType" type="string"/>
+                <property name="AddressProofValue" column="AddressProofValue" type="string"/>
+                <property name="AddressProofUpload" column="AddressProofUpload" type="string"/>
+                <!--1:House and Documents Verification
+                //1A:House verification-->
+                <property name="No_of_Dependents" column="No_of_Dependents" type="string"/>
+                <property name="No_of_Adults" column="No_of_Adults" type="string"/>
+                <property name="No_of_Children" column="No_of_Children" type="string"/>
+                <property name="isChildrenGoingToSchool" column="isChildrenGoingToSchool" type="string"/>
+                <property name="Latest_House_Electricity_Payment" column="Latest_House_Electricity_Payment" type="string"/>
+                <property name="House_Ownership" column="House_Ownership" type="string"/>
+                <property name="Owned_Details" column="Owned_Details" type="string"/>
+                <property name="ResidingIn_CurrentHouse_Since" column="ResidingIn_CurrentHouse_Since" type="string"/>
+                <property name="isClient_LivingIn_SameHouse_AsPer_LoanApplication" column="isClient_LivingIn_SameHouse_AsPer_LoanApplication" type="string"/>
+                <!--//1B:Documents verification-Client-->
+                <property name="Original_Client_IdentityProof" column="Original_Client_IdentityProof" type="string"/>
+                <property name="Original_Client_AddressProof" column="Original_Client_AddressProof" type="string"/>
+                <property name="Original_Client_OwnershipProof" column="Original_Client_OwnershipProof" type="string"/>
+                <property name="Original_Client_UtilityBillsProof" column="Original_Client_UtilityBillsProof" type="string"/>
+                <!--//1C:Documents verification-Guarantor-->
+                <property name="Original_Guarantor_IdentityProof" column="Original_Guarantor_IdentityProof" type="string"/>
+                <property name="Original_Guarantor_AddressProof" column="Original_Guarantor_AddressProof" type="string"/>
+                <property name="HousePowerBillPhoto" column="HousePowerBillPhoto" type="string"/>
+                <property name="ShopPowerBillPhoto" column="ShopPowerBillPhoto" type="string"/>
+                <property name="RentAgreementPhoto1" column="RentAgreementPhoto1" type="string"/>
+                <property name="RentAgreementPhoto2" column="RentAgreementPhoto2" type="string"/>
+                <property name="ShopLicencePhoto" column="ShopLicencePhoto" type="string"/>
+                <!--//2:Reference Check
+                //2A:House Location-->
+                <property name="HouseLoc_Ref1_Name" column="HouseLoc_Ref1_Name" type="string"/>
+                <property name="HouseLoc_Ref1_Occupation" column="HouseLoc_Ref1_Occupation" type="string"/>
+                <property name="HouseLoc_Ref1_Relation" column="HouseLoc_Ref1_Relation" type="string"/>
+                <property name="HouseLoc_Ref1_LengthOfTimeKnown" column="HouseLoc_Ref1_LengthOfTimeKnown" type="string"/>
+                <property name="HouseLoc_Ref1_Feedback" column="HouseLoc_Ref1_Feedback" type="string"/>
+                <property name="HouseLoc_Ref2_Name" column="HouseLoc_Ref2_Name" type="string"/>
+                <property name="HouseLoc_Ref2_Occupation" column="HouseLoc_Ref2_Occupation" type="string"/>
+                <property name="HouseLoc_Ref2_Relation" column="HouseLoc_Ref2_Relation" type="string"/>
+                <property name="HouseLoc_Ref2_LengthOfTimeKnown" column="HouseLoc_Ref2_LengthOfTimeKnown" type="string"/>
+                <property name="HouseLoc_Ref2_Feedback" column="HouseLoc_Ref2_Feedback" type="string"/>
+                <property name="HouseLoc_Latitude" column="HouseLoc_Latitude" type="string"/>
+                <property name="HouseLoc_Longitude" column="HouseLoc_Longitude" type="string"/>
+                <!--//2B:Business Location-->
+                <property name="BusinessLoc_Ref1_Name" column="BusinessLoc_Ref1_Name" type="string"/>
+                <property name="BusinessLoc_Ref1_Occupation" column="BusinessLoc_Ref1_Occupation" type="string"/>
+                <property name="BusinessLoc_Ref1_Relation" column="BusinessLoc_Ref1_Relation" type="string"/>
+                <property name="BusinessLoc_Ref1_LengthOfTimeKnown" column="BusinessLoc_Ref1_LengthOfTimeKnown" type="string"/>
+                <property name="BusinessLoc_Ref1_Feedback" column="BusinessLoc_Ref1_Feedback" type="string"/>
+                <property name="BusinessLoc_Ref2_Name" column="BusinessLoc_Ref2_Name" type="string"/>
+                <property name="BusinessLoc_Ref2_Occupation" column="BusinessLoc_Ref2_Occupation" type="string"/>
+                <property name="BusinessLoc_Ref2_Relation" column="BusinessLoc_Ref2_Relation" type="string"/>
+                <property name="BusinessLoc_Ref2_LengthOfTimeKnown" column="BusinessLoc_Ref2_LengthOfTimeKnown" type="string"/>
+                <property name="BusinessLoc_Ref2_Feedback" column="BusinessLoc_Ref2_Feedback" type="string"/>
+                <property name="BusinessLoc_Latitude" column="BusinessLoc_Latitude" type="string"/>
+                <property name="BusinessLoc_Longitude" column="BusinessLoc_Longitude" type="string"/>
+                <!--//2C:Suppliers-->
+                <property name="Supplier1_Name" column="Supplier1_Name" type="string"/>
+                <property name="Supplier1_MobileNo" column="Supplier1_MobileNo" type="string"/>
+                <property name="Supplier1_FrequencyOfPurchasesPerYr" column="Supplier1_FrequencyOfPurchasesPerYr" type="string"/>
+                <property name="Supplier1_ClientSinceKnow" column="Supplier1_ClientSinceKnow" type="string"/>
+                <property name="Supplier1_AvgPurchase_EachTime" column="Supplier1_AvgPurchase_EachTime" type="string"/>
+                <property name="Supplier1_Feedback" column="Supplier1_Feedback" type="string"/>
+                <property name="Supplier2_Name" column="Supplier2_Name" type="string"/>
+                <property name="Supplier2_MobileNo" column="Supplier2_MobileNo" type="string"/>
+                <property name="Supplier2_FrequencyOfPurchasesPerYr" column="Supplier2_FrequencyOfPurchasesPerYr" type="string"/>
+                <property name="Supplier2_ClientSinceKnow" column="Supplier2_ClientSinceKnow" type="string"/>
+                <property name="Supplier2_AvgPurchase_EachTime" column="Supplier2_AvgPurchase_EachTime" type="string"/>
+                <property name="Supplier2_Feedback" column="Supplier2_Feedback" type="string"/>
+                <!--//3:Employee/Worker Details
+                //3A:Full time Employees/Workers-->
+                <property name="No_Of_FullTime_FamilyMembers_AsEmp" column="No_Of_FullTime_FamilyMembers_AsEmp" type="string"/>
+                <property name="No_Of_FullTime_EmpOrWorkers" column="No_Of_FullTime_EmpOrWorkers" type="string"/>
+                <!--<property name="Total_FullTime_EmpOrWorkers" column="Total_FullTime_EmpOrWorkers" type="string"/>-->
+                <!--//3B:Part time Employees/Workers-->
+                <property name="No_Of_PartTime_FamilyMembers_AsEmp" column="No_Of_PartTime_FamilyMembers_AsEmp" type="string"/>
+                <property name="No_Of_PartTime_EmpOrWorkers" column="No_Of_PartTime_EmpOrWorkers" type="string"/>
+                <!--<property name="Total_PartTime_EmpOrWorkers" column="Total_PartTime_EmpOrWorkers" type="string"/>-->
+                <!--//4:Non-Financial Information
+                //4A:Business Non-Financial Information-->
+                <property name="Business_Relocation_Risk" column="Business_Relocation_Risk" type="string"/>
+                <property name="Business_ManagedBy" column="Business_ManagedBy" type="string"/>
+                <property name="isBorrower_having_valid_BusinessDocuments" column="isBorrower_having_valid_BusinessDocuments" type="string"/>
+                <property name="Level_Of_Formalisation" column="Level_Of_Formalisation" type="string"/>
+                <property name="Market_Reputation" column="Market_Reputation" type="string"/>
+                <property name="Social_Reputation" column="Social_Reputation" type="string"/>
+                <property name="Latest_Shop_Electricity_Payment" column="Latest_Shop_Electricity_Payment" type="string"/>
+                <property name="Housekeeping_Of_BusinessPremises" column="Housekeeping_Of_BusinessPremises" type="string"/>
+                <property name="Business_PurchaseRecords" column="Business_PurchaseRecords" type="string"/>
+                <property name="Business_SalesRecords" column="Business_SalesRecords" type="string"/>
+                <property name="Preferred_RepaymentMode" column="Preferred_RepaymentMode" type="string"/>
+                <!--//5:Cash Flows
+                //5A:Monthly business sales-->
+                <property name="Monthly_Main_BusinessSales" column="Monthly_Main_BusinessSales" type="string"/>
+                <property name="Monthly_Other_BusinessSales1" column="Monthly_Other_BusinessSales1" type="string"/>
+                <property name="Monthly_Other_BusinessSales2" column="Monthly_Other_BusinessSales2" type="string"/>
+                <!--<property name="TotalMonthly_BusinessSales" column="TotalMonthly_BusinessSales" type="string"/>-->
+                <!--//5B:Monthly business expenditure-->
+                <property name="Monthly_InputCost_For_MainBusinessExpenditure" column="Monthly_InputCost_For_MainBusinessExpenditure" type="string"/>
+                <property name="Monthly_InputCost_For_OtherBusinessExpenditure" column="Monthly_InputCost_For_OtherBusinessExpenditure" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Salaries" column="Monthly_BusinessExpenditure_Salaries" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Rent" column="Monthly_BusinessExpenditure_Rent" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Utilities" column="Monthly_BusinessExpenditure_Utilities" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Electricity" column="Monthly_BusinessExpenditure_Electricity" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Water" column="Monthly_BusinessExpenditure_Water" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Telephone" column="Monthly_BusinessExpenditure_Telephone" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Internet" column="Monthly_BusinessExpenditure_Internet" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Cable" column="Monthly_BusinessExpenditure_Cable" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Transportation" column="Monthly_BusinessExpenditure_Transportation" type="string"/>
+                <property name="Monthly_BusinessExpenditure_ShopInsurance" column="Monthly_BusinessExpenditure_ShopInsurance" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Tax" column="Monthly_BusinessExpenditure_Tax" type="string"/>
+                <property name="Monthly_BusinessExpenditure_Maintenance" column="Monthly_BusinessExpenditure_Maintenance" type="string"/>
+                <property name="Monthly_BusinessExpenditure_LoanRepayments" column="Monthly_BusinessExpenditure_LoanRepayments" type="string"/>
+                <property name="Monthly_BusinessExpenditure_OtherExpenses" column="Monthly_BusinessExpenditure_OtherExpenses" type="string"/>
+                <!--//5C:Monthly household income-->
+                <property name="Monthly_Household_Income" column="Monthly_Household_Income" type="string"/>
+                <!--//5D:Monthly household expenses-->
+                <property name="Monthly_HouseholdExpenses_Goods" column="Monthly_HouseholdExpenses_Goods" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Rent" column="Monthly_HouseholdExpenses_Rent" type="string"/>
+                <property name="Monthly_HouseholdExpenses_AvgMedicine" column="Monthly_HouseholdExpenses_AvgMedicine" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Education" column="Monthly_HouseholdExpenses_Education" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Electricity" column="Monthly_HouseholdExpenses_Electricity" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Water" column="Monthly_HouseholdExpenses_Water" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Cable" column="Monthly_HouseholdExpenses_Cable" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Communication" column="Monthly_HouseholdExpenses_Communication" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Transportation" column="Monthly_HouseholdExpenses_Transportation" type="string"/>
+                <property name="Monthly_HouseholdExpenses_HealthInsurance" column="Monthly_HouseholdExpenses_HealthInsurance" type="string"/>
+                <property name="Monthly_HouseholdExpenses_LifeInsurance" column="Monthly_HouseholdExpenses_LifeInsurance" type="string"/>
+                <property name="Monthly_HouseholdExpenses_AccidentInsurance" column="Monthly_HouseholdExpenses_AccidentInsurance" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Savings" column="Monthly_HouseholdExpenses_Savings" type="string"/>
+                <property name="Monthly_HouseholdExpenses_FinanSupportToRelatives" column="Monthly_HouseholdExpenses_FinanSupportToRelatives" type="string"/>
+                <property name="Monthly_HouseholdExpenses_LoanRepayments" column="Monthly_HouseholdExpenses_LoanRepayments" type="string"/>
+                <property name="Monthly_HouseholdExpenses_Other" column="Monthly_HouseholdExpenses_Other" type="string"/>
+                <property name="Monthly_HouseholdExpenses_PreferredEMIByCustomerToCSR" column="Monthly_HouseholdExpenses_PreferredEMIByCustomerToCSR" type="string"/>
+                <!--//6:Recommendations
+                //6A:Field Executive(FX)-->
+                <property name="FX_Appraisal_Comments" column="FX_Appraisal_Comments" type="string"/>
+                <property name="FX_Recommended_LoanAmount" column="FX_Recommended_LoanAmount" type="string"/>
+                <property name="FX_Recommended_InstalmentAmount" column="FX_Recommended_InstalmentAmount" type="string"/>
+                <property name="FX_Recommended_NoOfMonths" column="FX_Recommended_NoOfMonths" type="string"/>
+                <!--//6B:Transaction Executive(TE)-->
+                <property name="TE_Appraisal_Comments" column="TE_Appraisal_Comments" type="string"/>
+                <property name="TE_Recommended_LoanAmount" column="TE_Recommended_LoanAmount" type="string"/>
+                <property name="TE_Recommended_InstalmentAmount" column="TE_Recommended_InstalmentAmount" type="string"/>
+                <property name="TE_Recommended_NoOfMonths" column="TE_Recommended_NoOfMonths" type="string"/>
+                <!--//6C:Unit Head(UH)-->
+                <property name="UH_Appraisal_Comments" column="UH_Appraisal_Comments" type="string"/>
+                <property name="UH_Recommended_LoanAmount" column="UH_Recommended_LoanAmount" type="string"/>
+                <property name="UH_Recommended_InstalmentAmount" column="UH_Recommended_InstalmentAmount" type="string"/>
+                <property name="UH_Recommended_NoOfMonths" column="UH_Recommended_NoOfMonths" type="string"/>
+                <!--//7:Cash-Flow Addendum
+                //7A:Traders-->
+                <property name="TypeOfBusiness" column="TypeOfBusiness" type="string"/>
+                <property name="Traders" column="Traders" type="string"/>
+                <!--//7B:Manufacturing_Units-->
+                <property name="Manufacturing_Units" column="Manufacturing_Units" type="string"/>
+                <!--//7C:MovableAssets-->
+                <property name="MovableAssets" column="MovableAssets" type="string"/>
+                <property name="RawMaterials" column="RawMaterials" type="string"/>
+                <property name="ImMovableAssets" column="ImMovableAssets" type="string"/>
+                <!--//7D:Upload Pictures-->
+                <property name="InsidePicture1" column="InsidePicture1" type="string"/>
+                <property name="InsidePicture2" column="InsidePicture2" type="string"/>
+                <property name="OutsidePicture1" column="OutsidePicture1" type="string"/>
+                <property name="OutsidePicture2" column="OutsidePicture2" type="string"/>
+                <property name="PurchaseBillPhoto1" column="PurchaseBillPhoto1" type="string"/>
+                <property name="PurchaseBillPhoto2" column="PurchaseBillPhoto2" type="string"/>
+                <property name="SalesBillPhoto1" column="SalesBillPhoto1" type="string"/>
+                <property name="SalesBillPhoto2" column="SalesBillPhoto2" type="string"/>
+                <!--//8:Additional Information-->
+                <property name="BusinessSector" column="BusinessSector" type="string"/>
+                <property name="BusinessPremise_Ownership" column="BusinessPremise_Ownership" type="string"/>
+                <property name="IfRented_Since_HowManyYears" column="IfRented_Since_HowManyYears" type="string"/>
+                <property name="BusinessLocation" column="BusinessLocation" type="string"/>
+                <property name="LoanPurpose" column="LoanPurpose" type="string"/>
+                <property name="AlternateIncome" column="AlternateIncome" type="string"/>
+                <property name="BankingTransactions" column="BankingTransactions" type="string"/>
+                <property name="CreditBeureau_History" column="CreditBeureau_History" type="string"/>
+                <property name="Appraisal_SourcedFrom" column="Appraisal_SourcedFrom" type="string"/>
+                <!--//9:Guarantor details
+                //9A:Guarantor details-->
+                <property name="TypeOfApplication" column="TypeOfApplication" type="string"/>
+                <property name="GroupName" column="Group_name" type="string"/>
+                <property name="TypeOfGuarantor" column="TypeOfGuarantor" type="string"/>
+                <property name="GuarantorName" column="GuarantorName" type="string"/>
+                <property name="GuarantorPhoto" column="GuarantorPhoto" type="string"/>
+                <property name="GuarantorIDProofType" column="GuarantorIDProofType" type="string"/>
+                <property name="GuarantorIDProofValue" column="GuarantorIDProofValue" type="string"/>
+                <property name="GuarantorIDProofUpload" column="GuarantorIDProofUpload" type="string"/>
+                <property name="GuarantorAddressProofType" column="GuarantorAddressProofType" type="string"/>
+                <property name="GuarantorAddressProofValue" column="GuarantorAddressProofValue" type="string"/>
+                <property name="GuarantorAddressProofUpload" column="GuarantorAddressProofUpload" type="string"/>
+                <property name="GuarantorAadharBackUpload" column="GuarantorAadharBackUpload" type="string"/>
+                <property name="GuarantorIncomeOrAssertValue" column="GuarantorIncomeOrAssertValue" type="string"/>
+                <property name="GuarantorIncomeOrAssertUpload" column="GuarantorIncomeOrAssertUpload" type="string"/>
+                <property name="GuarantorProfessional" column="GuarantorProfessional" type="string"/>
+                <property name="GuarantorContactNo" column="GuarantorContactNo" type="string"/>
+                <property name="GuarantorRelationshipWithApplicant" column="GuarantorRelationshipWithApplicant" type="string"/>
+                <property name="GuarantorIdCardUpload" column="GuarantorIdCardUpload" type="string"/>
+                <property name="GuarantorITRLastYear1Upload" column="GuarantorITRLastYear1Upload" type="string"/>
+                <property name="GuarantorITRLastYear2Upload" column="GuarantorITRLastYear2Upload" type="string"/>
+                <property name="GuarantorBankStatementUpload" column="GuarantorBankStatementUpload" type="string"/>
+                <property name="GuarantorCibil" column="GuarantorCibil" type="string"/>
+                <property name="GuarantorCibilUpload" column="GuarantorCibilUpload" type="string"/>
+                <!--//9B:Current Address (Residence)-->
+                <property name="GuarantorCurrentAddressHNo" column="GuarantorCurrentAddressHNo" type="string"/>
+                <property name="GuarantorCurrentAddressFloor" column="GuarantorCurrentAddressFloor" type="string"/>
+                <property name="GuarantorCurrentAddressStreet" column="GuarantorCurrentAddressStreet" type="string"/>
+                <property name="GuarantorCurrentAddressLocality" column="GuarantorCurrentAddressLocality" type="string"/>
+                <property name="GuarantorCurrentAddressLandmark" column="GuarantorCurrentAddressLandmark" type="string"/>
+                <property name="GuarantorCurrentAddressPlace" column="GuarantorCurrentAddressPlace" type="string"/>
+                <property name="GuarantorCurrentAddressDist" column="GuarantorCurrentAddressDist" type="string"/>
+                <property name="GuarantorCurrentAddressPin" column="GuarantorCurrentAddressPin" type="string"/>
+                <!--//9C:Business Address-->
+                <property name="GuarantorBusinessAddressShopName" column="GuarantorBusinessAddressShopName" type="string"/>
+                <property name="GuarantorBusinessAddressHNo" column="GuarantorBusinessAddressHNo" type="string"/>
+                <property name="GuarantorBusinessAddressFloor" column="GuarantorBusinessAddressFloor" type="string"/>
+                <property name="GuarantorBusinessAddressStreet" column="GuarantorBusinessAddressStreet" type="string"/>
+                <property name="GuarantorBusinessAddressLocality" column="GuarantorBusinessAddressLocality" type="string"/>
+                <property name="GuarantorBusinessAddressLandmark" column="GuarantorBusinessAddressLandmark" type="string"/>
+                <property name="GuarantorBusinessAddressPlace" column="GuarantorBusinessAddressPlace" type="string"/>
+                <property name="GuarantorBusinessAddressDist" column="GuarantorBusinessAddressDist" type="string"/>
+                <property name="GuarantorBusinessAddressPin" column="GuarantorBusinessAddressPin" type="string"/>
+                <!--//9D:Permanent Address-->
+                <property name="GuarantorPermanentAddressHNo" column="GuarantorPermanentAddressHNo" type="string"/>
+                <property name="GuarantorPermanentAddressFloor" column="GuarantorPermanentAddressFloor" type="string"/>
+                <property name="GuarantorPermanentAddressStreet" column="GuarantorPermanentAddressStreet" type="string"/>
+                <property name="GuarantorPermanentAddressLocality" column="GuarantorPermanentAddressLocality" type="string"/>
+                <property name="GuarantorPermanentAddressLandmark" column="GuarantorPermanentAddressLandmark" type="string"/>
+                <property name="GuarantorPermanentAddressPlace" column="GuarantorPermanentAddressPlace" type="string"/>
+                <property name="GuarantorPermanentAddressDist" column="GuarantorPermanentAddressDist" type="string"/>
+                <property name="GuarantorPermanentAddressPin" column="GuarantorPermanentAddressPin" type="string"/>
+                
+                <property name="submission" column="Submission" type="string"/>
+                <property name="Credit_Score" column="subkcreditscore" type="string"/>
+                
+                <property name="Applicant_ITRfy_1" column="Applicant_ITRfy_1" type="string"/>
+                <property name="Applicant_ITRfy_2" column="Applicant_ITRfy_2" type="string"/>
+                <property name="Applicant_ITRfy_3" column="Applicant_ITRfy_3" type="string"/>
+                
+                <property name="Applicant_ITRfy_1upload" column="Applicant_ITRfy_1upload" type="string"/>
+                <property name="Applicant_ITRfy_2upload" column="Applicant_ITRfy_2upload" type="string"/>
+                <property name="Applicant_ITRfy_3upload" column="Applicant_ITRfy_3upload" type="string"/>
+	</class>
+</hibernate-mapping>

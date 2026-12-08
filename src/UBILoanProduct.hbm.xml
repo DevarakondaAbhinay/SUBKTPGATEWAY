@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.form.UBILoanProduct" table="Master_Product">
+                <id name="productCode" type="long" column="product_code" >
+                    <generator class="assigned"/>
+                </id>
+               
+                <property name="productName" column="product_name" type="string"/>
+                <property name="minLoanAmount" column="min_loan_amount"/>
+                <property name="maxLoanAmount" column="max_loan_amount"/>
+                <property name="minLoanPeriod" column="min_loan_period"/>
+                <property name="maxLoanPeriod" column="max_loan_period"/>
+                <property name="mclr" column="mclr"/>
+                <property name="maleInterest" column="male_interest"/>
+                <property name="femaleInterest" column="female_interest"/>
+                <property name="createDateTime" column="create_date_time" type="string"/>
+                <property name="updateDateTime" column="update_date_time" type="string"/>
+                <property name="status" column="status" type="string"/>
+               
+
+	</class>
+</hibernate-mapping>

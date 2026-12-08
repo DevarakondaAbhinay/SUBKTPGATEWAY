@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.subk.form.BCOAlertType" table="BCO_Alert_Type">
+		<id name="id" unsaved-value="null" >
+			<column name="Id" not-null="true" />
+			<generator class="identity" />
+		</id>
+                <property name="category" column="Category" type="string"/>
+                <property name="type" column="Type" type="string"/>	
+                <property name="positiveButton" column="PositiveButton" type="string"/>
+                <property name="negativeButton" column="NegativeButton" type="string"/>
+                <property name="negativeButtonDesc" column="NegativeButton_Desc" type="string"/>
+	</class>
+	
+</hibernate-mapping>

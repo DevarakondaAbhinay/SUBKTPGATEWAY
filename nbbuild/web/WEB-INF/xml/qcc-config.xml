@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN"
+                               "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+	<!-- Data Sources -->
+	<data-sources>
+	</data-sources>
+	<!-- Form Beans -->
+	<form-beans>
+		<form-bean name="loginForm" type="qcc.entity.LoggerEntity" />
+	</form-beans>
+	<!-- Global Exceptions -->
+	<global-exceptions>
+	</global-exceptions>
+	<!-- Global Forwards -->
+	<global-forwards>
+	</global-forwards>
+	<!-- Action Mappings -->
+	<action-mappings>
+		<action path="/login" input="Home.jsp" type="qcc.action.LoginAction" scope="request" name="loginForm">
+			<forward name="LOGOUT" path="LoginLayout" />
+			<forward name="LOGIN-SUCCESS" path="LoginRedirect" />
+			<forward name="LOGIN-FAIL" path="LoginLayout" />
+		</action>
+	</action-mappings>
+	
+	
+</struts-config>

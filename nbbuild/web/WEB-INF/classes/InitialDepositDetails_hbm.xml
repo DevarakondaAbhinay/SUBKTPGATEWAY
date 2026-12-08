@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="com.subk.form.InitialDepositDetailsForm" table="InitialDeposit_details">
+		<id name="id" type="string" unsaved-value="null">
+			<column name="ID" not-null="true"/>
+                        <generator class="identity" />
+		</id>
+		<property name="cusMobileNo" column="cusMobileNo" type="string"/> 
+                <property name="acType" column="AcType" type="string"/> 
+                <property name="amount" column="amount" /> 
+                <property name="bankName" column="BankName" type="string"/> 
+                <property name="depositDateTime" column="DepositDateTime" type="string"/> 
+                <property name="downloadDateTime" column="DownloadDateTime" type="string"/> 
+                <property name="acStatus" column="AcStatus" type="string"/> 
+                <property name="refundStatus" column="RefundStatus" type="string"/> 
+                <property name="remarks" column="Remarks" type="string"/> 
+                <property name="transID" column="Trans_ID" /> 
+                <property name="bcoID" column="BCO_ID" /> 
+                <property name="stan" column="STAN" /> 
+                
+                
+                
+   </class>
+
+
+</hibernate-mapping>

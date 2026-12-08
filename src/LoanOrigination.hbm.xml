@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated Dec 5, 2016 12:36:38 AM by Hibernate Tools 3.4.0.CR1 -->
+<hibernate-mapping>
+    <class name="com.subk.form.LoanOrigination" table="LoanOrigination">
+        <id name="applicationId" type="java.lang.Long">
+            <column name="ApplicationId" />
+            <generator class="assigned" />
+        </id>
+        <property name="applicationStatus" type="java.lang.String">
+            <column name="ApplicationStatus" />
+        </property>
+        <property name="bCVerificationStatus" type="java.lang.String">
+            <column name="BCVerificationStatus" />
+        </property>
+        <property name="bCUpdatedDatetime" type="java.lang.String">
+            <column name="BCUpdatedDatetime" />
+        </property>
+        <property name="hdVerificationStatus" type="java.lang.String">
+            <column name="hdVerificationStatus" />
+        </property>
+        <property name="hdUpdatedDatetime" type="java.lang.String">
+            <column name="hdUpdatedDatetime" />
+        </property>
+        <property name="cmVerificationStatus" type="java.lang.String">
+            <column name="cmVerificationStatus" />
+        </property>
+        <property name="cmUpdatedDatetime" type="java.lang.String">
+            <column name="cmUpdatedDatetime" />
+        </property>
+        <property name="opVerificationStatus" type="java.lang.String">
+            <column name="opVerificationStatus" />
+        </property>
+        <property name="opUpdatedDatetime" type="java.lang.String">
+            <column name="opUpdatedDatetime" />
+        </property>
+        <property name="fXVerificationStatus" type="java.lang.String">
+            <column name="FXVerificationStatus" />
+        </property>
+        <property name="fxUpdatedDatetime" type="java.lang.String">
+            <column name="FxUpdatedDatetime" />
+        </property>
+		<property name="fXAppraisalVerificationStatus" type="java.lang.String">
+            <column name="FXAppraisalVerificationStatus" />
+        </property>
+		<property name="fxAppraisalUpdatedDatetime" type="java.lang.String">
+            <column name="FxAppraisalUpdatedDatetime" />
+        </property>
+		<property name="tEVerificationStatus" type="java.lang.String">
+            <column name="TEVerificationStatus" />
+        </property>
+		<property name="tEUpdatedDatetime" type="java.lang.String">
+            <column name="TEUpdatedDatetime" />
+        </property>
+		<property name="uHVerificationStatus" type="java.lang.String">
+            <column name="UHVerificationStatus" />
+        </property>
+		<property name="uHUpdatedDatetime" type="java.lang.String">
+            <column name="UHUpdatedDatetime" />
+        </property>
+		<property name="HOLCVerificationStatus" type="java.lang.String">
+            <column name="HOLCVerificationStatus" />
+        </property>
+		<property name="HOLCUpdatedDatetime" type="java.lang.String">
+            <column name="HOLCUpdatedDatetime" />
+        </property>
+		<property name="bankVerificationStatus" type="java.lang.String">
+            <column name="BankVerificationStatus" />
+        </property>
+		<property name="bankUpdatedDatetime" type="java.lang.String">
+            <column name="BankUpdatedDatetime" />
+        </property>
+        <property name="pickedByHelpDeskId" type="java.lang.String">
+            <column name="HelpDeskUserName" />
+        </property>
+        <property name="solId" type="java.lang.String">
+            <column name="SolID_CODE" />
+        </property>
+        <property name="mobileNoUpdationFlag" type="java.lang.String">
+            <column name="mobileNoUpdationFlag" />
+        </property>
+        <property name="callDataReviewFlag" type="java.lang.String">
+            <column name="callDataReviewFlag" />
+        </property>
+        <property name="subkId" type="java.lang.String">
+            <column name="SubkId" />
+        </property>
+        <property name="interestRate" type="java.lang.String">
+            <column name="InterestRate" />
+        </property>
+        <property name="activityCode" type="java.lang.String">
+            <column name="Activity_CODE" />
+        </property>
+        <property name="productCode" type="java.lang.String">
+            <column name="product_code" />
+        </property>
+<!--        <one-to-one name="loanPreacquisition" class="com.subk.form.LoanPreacquisition" cascade="save-update">
+            <column name="ApplicationId" />
+        </one-to-one>-->
+        <one-to-one name="loanPreacquisition" class="com.subk.form.LoanPreacquisition"
+			cascade="save-update"></one-to-one>
+    </class>
+</hibernate-mapping>

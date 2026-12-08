@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.ErrorUCIDFormTrans" table="Transaction_details">
+		<id name="transID" unsaved-value="null" type="long" >
+			<column name="Trans_ID" not-null="true"  />
+			<generator class="identity" />
+		</id>
+		<property name="bcoID" column="BCO_ID" type="long" update="false"/> 
+		<property name="cusMobile" column="CusMobileNo" type="string" update="false"/> 
+		<property name="bank" column="Service_Provider_name" type="string" update="false"/>
+		<property name="ucid" column="UCID" type="long" update="false"/>
+		<property name="stan" column="SysTraceAuditNo" type="long"/>
+		<property name="tranIDStatus" column="Trans_Status" type="string"/> 
+		</class>
+	
+</hibernate-mapping>

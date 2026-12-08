@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.BCOLoginForm" table="BCO_Profile">
+		<id name="bcoMobile" type="string" unsaved-value="null">
+			<column name="BCO_MobileNo" not-null="true"/>
+		</id>
+		<property name="bcoPin" column="Auth_PIN" type="string"/> 
+		<property name="bcoDistrict" column="District" type="string"/>
+		<property name="bcoID" column="BCO_ID" type="integer"/> 
+		<property name="bcoName" column="BCO_Name" type="string"/>
+		<property name="bcoLocation" column="Town_Village" type="string"/>
+		<property name="bcoState" column="State" type="string"/>
+		<property name="bcoBank" column="Bank_Associated" type="string"/>
+		<property name="bcoStatus" column="Status" type="string"/>
+		<property name="fsAuthRequired" column="FS_Auth_Required" type="string"/>
+                <property name="villageID" column="BD_Village_ID" type="string" />
+                <property name="lastCustID" column="lastCustID" type="string" />
+                <property name="branchID" column="Branch_ID" type="string" />
+                <property name="branchID_sno" column="BranchID_sno" type="string" />
+                
+	</class>
+</hibernate-mapping>

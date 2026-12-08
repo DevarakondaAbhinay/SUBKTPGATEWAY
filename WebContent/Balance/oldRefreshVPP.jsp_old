@@ -1,0 +1,111 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<%@page import="javax.naming.*,javax.sql.*,java.sql.*"%>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+
+
+<% 
+
+final String outDialUCID = (String)session.getAttribute("ucid");
+final String authtype = (String)session.getAttribute("authtype");
+System.out.println("outDialUCID :"+outDialUCID);
+System.out.println("authtype :"+authtype);
+if(!authtype.equalsIgnoreCase("VB"))
+{
+	response.sendRedirect("http://localhost:8081/SUBKTPGATEWAY/startBal.do?ucid="+outDialUCID+"");
+}
+else
+{
+%>
+
+<script type="text/JavaScript">
+
+function timedRefresh(timeoutPeriod) {
+	setTimeout("location.reload(true);",timeoutPeriod);
+}
+
+</script>
+
+<body onload="JavaScript:timedRefresh(15000);">
+<%
+//String outDialUCID =request.getParameter("ucid");
+//String outDialUCID ="123456";
+Connection conn =null;
+Statement ps =null;
+ResultSet rs =null;
+try{
+Context initCtx = new InitialContext();
+Context envCtx = (Context) initCtx.lookup("java:comp/env");
+DataSource ds = (DataSource)
+envCtx.lookup("jdbc/Biometric");
+System.out.println("DS :  "+ds);
+System.out.println("DS123 : "+ds.toString());
+conn= ds.getConnection();
+System.out.println("conn"+conn);
+ps=conn.createStatement();
+ 
+ //rs =ps.executeQuery("Select * from OutDail where UCID ='"+outDialUCID+"' and IsLocked=1");
+String Query = "Select * from tbl_transaction where unique_id ='"+outDialUCID+"' and retCode is  not null and  vScore is not null and Trans_type='z'";
+System.out.println("Query"+Query);
+ 
+rs =ps.executeQuery(Query);
+ //if(authtype.equalsIgnoreCase("VB"))
+ //{
+ if(rs.next())
+{
+	 int rescode = rs.getInt("retCode");
+	 System.out.println("rescode"+rescode);
+	 String vscore = rs.getString("vScore");
+	 //String vscore1 = rs.get;
+	 System.out.println("vscore"+vscore);
+	  //int score =Integer.valueOf(vscore);
+	  Long score = Long.parseLong(vscore.trim());
+	  System.out.println("score"+score);
+	//out.println(rs.getString(1));
+	if( score >=500 && rescode==0)
+	{
+	response.sendRedirect("http://localhost:8081/SUBKTPGATEWAY/startBal.do?ucid="+outDialUCID+"");
+	}
+	else
+	{
+		response.sendRedirect("http://localhost:8081/SUBKTPGATEWAY/AuthFailed.jsp");
+	}
+}
+else
+{
+	
+	out.println("please wait.... you will get a call");
+	}
+ /*}//main if
+ else
+ {
+	 response.sendRedirect("http://localhost:8081/SUBKTPGATEWAY/startBal.do?ucid="+outDialUCID+"");
+ }*/
+}//try
+
+
+
+catch(Exception e)
+{
+	out.println(e);
+}
+finally
+{
+	
+		if(rs!=null)
+	rs.close();
+	if(ps!=null)
+	ps.close();
+	if(conn!=null)
+	conn.close();
+}
+}
+%>
+
+</body>
+</html>

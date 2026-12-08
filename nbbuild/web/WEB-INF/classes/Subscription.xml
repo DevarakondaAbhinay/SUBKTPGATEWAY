@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.Subscription_Form" table="Subscription">
+		<id name="mobilemNumber" type="string">
+			<column name="MobileNumber" not-null="true"/>
+			<generator class="identity"></generator>
+		</id>
+		<property name="isReg" column="IsReg"/> 
+		<property name="pinscrReg" column="PinReg"/>
+		<property name="optscrLang" column="Opt_Lang"/>
+                
+                <property name="registeredBy" column="RegisteredBY" />
+                <property name="reEnrollAccess" column="ReEnroll_Access"/>
+                <property name="phrase" column ="Phrase" />
+                <property name="registeredDatetime" column="RegisteredDateTime"/>
+		
+	</class>
+	
+</hibernate-mapping>

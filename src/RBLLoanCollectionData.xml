@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.subk.form.RBLLoanCollectionData" table="RBLLoanCollectionData">
+                <id name="loanAccountNo" type="string" column="LaonAccountNo" >
+                    <generator class="assigned"/>
+                </id>
+               
+                <property name="cusName" column="CusName" type="string"/>
+                <property name="cusId" column="Customer_Id" type="string"/>
+                <property name="cusMobile" column="Customer_Mobile" type="string"/>
+                
+                <property name="csrId" column="CSR_ID" type="string"/>
+                <property name="csrName" column="CSR_Name" type="string"/>
+                <property name="loanAmount" column="LoanAmount" type="float"/>
+                <property name="branchCode" column="Branch_code" type="string"/>
+                <property name="branchName" column="Branch_name" type="string"/>
+                <property name="bcBranch" column="Bc_branch" type="string"/>
+                <property name="groupName" column="Groupname" type="string"/>
+                <property name="centerName" column="Center_name" type="string"/>
+                <property name="installmentAmount" column="Installment_Amount" type="string"/>
+	</class>
+</hibernate-mapping>

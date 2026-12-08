@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping
+PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.uniphore.forms.StartBalTransactionForm" table="ISO_Request">
+		<id name="bcoMobile" type="string" unsaved-value="null">
+			<column name="BCO_MobileNo" not-null="true"/>
+		</id>
+		<property name="bcoPin" column="Auth_PIN" type="string"/> 
+		<property name="bcoDistrict" column="District" type="string"/>
+		<property name="bcoID" column="BCO_ID" /> 
+		<property name="bcoName" column="BCO_Name" type="string"/>
+		<property name="bcoLocation" column="Town_Village" type="string"/>
+		<property name="bcoState" column="State" type="string"/>
+		<property name="bcoBank" column="Bank_Associated" type="string"/>
+		<property name="bcoStatus" column="Status" type="string"/>
+	</class>
+	
+</hibernate-mapping>
